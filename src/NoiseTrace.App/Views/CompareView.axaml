@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:vw="using:NoiseTrace.App.Views"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.CompareView"
+             x:DataType="vm:CompareViewModel">
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="vm:Choice">
+      <TextBlock Text="{Binding Text}" ToolTip.Tip="{Binding Text}" TextTrimming="CharacterEllipsis" />
+    </DataTemplate>
+  </UserControl.DataTemplates>
+  <Panel>
+    <c:EmptyState IsVisible="{Binding HasTooFew}" Icon="{StaticResource Icon.git-compare}" Title="{l:T compare.empty.title}" Message="{l:T compare.empty.text}" />
+
+    <ScrollViewer IsVisible="{Binding HasEnough}">
+      <StackPanel Margin="24" Spacing="12" MaxWidth="1200">
+        <c:Section>
+          <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="12">
+            <StackPanel Spacing="4">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <Ellipse Width="8" Height="8" Fill="{DynamicResource NtAccentBrush}" />
+                <TextBlock Classes="Small Secondary" Text="{l:T compare.a}" />
+              </StackPanel>
+              <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Sessions}" SelectedItem="{Binding SelectedA}" AutomationProperties.Name="{l:T compare.a}" />
+            </StackPanel>
+            <Button Grid.Column="1" Classes="Icon" VerticalAlignment="Bottom" Command="{Binding SwapCommand}" ToolTip.Tip="{l:T compare.swap}" AutomationProperties.Name="{l:T compare.swap}">
+              <c:Icon Data="{StaticResource Icon.refresh}" />
+            </Button>
+            <StackPanel Grid.Column="2" Spacing="4">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <Ellipse Width="8" Height="8" Fill="{DynamicResource NtVioletBrush}" />
+                <TextBlock Classes="Small Secondary" Text="{l:T compare.b}" />
+              </StackPanel>
+              <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Sessions}" SelectedItem="{Binding SelectedB}" AutomationProperties.Name="{l:T compare.b}" />
+            </StackPanel>
+          </Grid>
+        </c:Section>
+
+        <ProgressBar IsIndeterminate="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HorizontalAlignment="Stretch" />
+
+        <c:InfoBar Kind="Attention" Message="{Binding Problem}" IsVisible="{Binding Problem, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <c:InfoBar Kind="Violet" Title="{l:T session.simulated}" Message="{l:T compare.simulated}" IsVisible="{Binding ShowsSimulatedData, FallbackValue=False, TargetNullValue=False}" />
+
+        <ContentControl Content="{Binding Result}" HorizontalContentAlignment="Stretch" IsVisible="{Binding HasResult}">
+          <ContentControl.ContentTemplate>
+            <DataTemplate x:DataType="vm:ComparisonResult">
+              <vw:ComparisonView />
+            </DataTemplate>
+          </ContentControl.ContentTemplate>
+        </ContentControl>
+      </StackPanel>
+    </ScrollViewer>
+  </Panel>
+</UserControl>

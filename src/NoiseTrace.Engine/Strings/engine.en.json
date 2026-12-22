@@ -1,0 +1,71 @@
+{
+  "engine.test.electrical.title": "Electrical whine or buzz",
+  "engine.test.electrical.description": "A whistle, hiss or buzz that seems to change with what the PC is doing. Compares the idle PC with a busy one.",
+  "engine.test.electrical.idle": "Close demanding programs and leave the PC alone on the desktop.",
+  "engine.test.electrical.load": "Start something demanding, such as a game or a video export, and leave it running.",
+
+  "engine.test.gpu.title": "Graphics card whine",
+  "engine.test.gpu.description": "A high-pitched sound during games. Also checks whether limiting the frame rate changes it.",
+  "engine.test.gpu.idle": "Close the game and wait on the desktop.",
+  "engine.test.gpu.uncapped": "Start a game without a frame rate limit and go to a scene where you hear the noise.",
+  "engine.test.gpu.capped": "Limit the frame rate to 60 in the game or the graphics driver, and stay in the same scene.",
+
+  "engine.test.charger.title": "Laptop charger noise",
+  "engine.test.charger.description": "A buzz that appears while the laptop is charging. Compares running on battery with running on the charger.",
+  "engine.test.charger.ac-off": "Unplug the charger. Keep the microphone and the laptop where they are.",
+  "engine.test.charger.ac-on": "Plug the charger in again.",
+
+  "engine.test.fan.title": "Fan noise",
+  "engine.test.fan.description": "Humming, rattling or a tone that rises and falls. Listens while the fans speed up and slow down.",
+  "engine.test.fan.idle": "Leave the PC idle until the fans are quiet.",
+  "engine.test.fan.load": "Start something demanding so that the fans speed up.",
+  "engine.test.fan.cooldown": "Close the demanding program and let the fans slow down.",
+
+  "engine.test.periodic.title": "Ticking, clicking or knocking",
+  "engine.test.periodic.description": "A sound that repeats. Measures how regular it is and compares it with fan speeds.",
+  "engine.test.periodic.steady": "Wait until you can hear the ticking, then keep everything as it is.",
+
+  "engine.test.game.title": "Noise while gaming",
+  "engine.test.game.description": "You just play. NoiseTrace listens in the background and compares the sound with the hardware readings.",
+  "engine.test.game.idle": "Leave the PC idle on the desktop.",
+  "engine.test.game.game": "Start the game and play as usual. Wear headphones so that the game's sound is not recorded.",
+
+  "engine.test.custom.title": "Your own comparison",
+  "engine.test.custom.description": "Compare any two situations, for example case open and case closed.",
+  "engine.test.custom.phase": "Set up this situation: {0}",
+
+  "engine.layout.tower": "Desktop tower",
+  "engine.layout.sff": "Small desktop",
+  "engine.layout.laptop": "Laptop",
+  "engine.layout.custom": "Own layout",
+
+  "engine.position.front": "Front",
+  "engine.position.top": "Top",
+  "engine.position.rear": "Back",
+  "engine.position.side": "Side panel",
+  "engine.position.cpu": "Outside, at the processor cooler",
+  "engine.position.gpu": "Outside, at the graphics card",
+  "engine.position.psu": "Outside, at the power supply",
+  "engine.position.hingeLeft": "Hinge, left",
+  "engine.position.hingeRight": "Hinge, right",
+  "engine.position.keyboard": "Above the keyboard",
+  "engine.position.left": "Left edge",
+  "engine.position.right": "Right edge",
+  "engine.position.frontEdge": "Front edge",
+  "engine.position.charger": "Charging port",
+
+  "engine.condition.idle": "Idle",
+  "engine.condition.load": "Under load",
+  "engine.condition.uncapped": "Game, no frame limit",
+  "engine.condition.capped": "Game, frame limit on",
+  "engine.condition.ac-off": "On battery",
+  "engine.condition.ac-on": "Charger connected",
+  "engine.condition.cooldown": "Cooling down",
+  "engine.condition.steady": "Steady",
+  "engine.condition.game": "Gaming",
+
+  "interval.a": "Part A ({0} to {1})",
+  "interval.b": "Part B ({0} to {1})",
+  "interval.short": "At least one part is shorter than ten seconds. A longer stretch gives a more reliable result.",
+  "interval.single": "Each part was measured only once. The comparison shows how they differ, not why."
+}

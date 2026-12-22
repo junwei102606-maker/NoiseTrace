@@ -1,0 +1,24 @@
+﻿check,title,from_version,to_version,data,devices_with_both,better,same,worse
+system.hardware,"Processor, graphics card, memory",0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+system.windows,Windows,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+audio.buffer,Sound arrives in time,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+audio.capture,Opening the microphone,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+audio.clock,Clock of the microphone,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+audio.continuous,Long recording,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+audio.devices,Microphones,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+audio.quality,Sound quality,0.12.0,0.13.0-sample,with_simulated,1,0,0,1
+audio.samplerates,Other sample rates,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+audio.sync,Sound and readings at the same time,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+signal.spectrum,Pitch and loudness,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+load.change,Reaction to a program,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+sensors.failure,A reading that fails,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+sensors.list,Available readings,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+sensors.refresh,Readings keep coming,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+performance.background,Minimised window,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+performance.basic,Speed of this PC,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+performance.load,Load during the recording,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+performance.memory,Opening the microphone many times,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+storage.disk,Disk space and speed,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+storage.exports,Exported files,0.12.0,0.13.0-sample,with_simulated,1,0,0,1
+storage.replay,Opening and playing back,0.12.0,0.13.0-sample,with_simulated,1,0,1,0
+storage.session,Saving and report,0.12.0,0.13.0-sample,with_simulated,1,0,1,0

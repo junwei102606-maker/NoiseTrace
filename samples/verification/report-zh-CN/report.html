@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"/>
+<meta name="robots" content="noindex"/>
+<title>模拟数据 · 验证包汇总</title>
+<style>
+:root{color-scheme:light;--page:#f4f5f7;--surface:#fff;--text:#161a1e;--secondary:#4a545e;--border:#dce0e4;--strong:#bec6cd;--accent:#09796b;--accent-bg:#d8f3ee;--idle:#bec6cd;
+--violet:#4a37b8;--violet-bg:#e7e3fb;--orange:#8f500b;--orange-bg:#faebd9;--red:#b02436;--red-bg:#fadde0;--blue:#1a68ae;--blue-bg:#ddecf9;--gray-bg:#e7eaed;--bar-a:#d07a1c;--bar-f:#b92c3c}
+@media screen and (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0e1114;--surface:#14181c;--text:#e7ebee;--secondary:#a5afb8;--border:#262e35;--strong:#38424b;--accent:#3fd9c1;--accent-bg:#143b37;--idle:#48525a;
+--violet:#b3a6ff;--violet-bg:#272447;--orange:#f2a65a;--orange-bg:#3a2a19;--red:#f58490;--red-bg:#3d1c21;--blue:#5ab0f2;--blue-bg:#162c3f;--gray-bg:#222930;--bar-a:#f2a65a;--bar-f:#f0616d}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--text);font:14px/1.5 Inter,"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+.page{max-width:1120px;margin:24px auto;padding:36px 44px;background:var(--surface);border:1px solid var(--border);border-radius:6px}
+.origin{position:sticky;top:0;z-index:1;padding:7px 16px;text-align:center;font-weight:600;letter-spacing:.04em;background:#5e4ad4;color:#fff}
+header{display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.mark{flex:none}
+.title{flex:1;min-width:0}
+h1{margin:0;font-size:22px;font-weight:600;line-height:1.3}
+.session{margin:2px 0 0;color:var(--secondary);font-size:15px}
+.meta{flex:none;display:flex;flex-direction:column;text-align:right;font-size:12px;color:var(--secondary)}
+.wordmark{font-size:14px;font-weight:600;color:var(--text)}
+.wordmark b{font-weight:600;color:var(--accent)}
+h2{display:flex;align-items:center;gap:10px;margin:36px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border);font-size:18px;font-weight:600;line-height:1.35}
+h3{margin:22px 0 4px;font-size:15px;font-weight:600;line-height:1.4}
+p{margin:0 0 8px;overflow-wrap:anywhere}
+.muted,small{color:var(--secondary);font-size:12.5px}
+ul{margin:4px 0 10px;padding-left:20px}
+li{margin:3px 0}
+code{font:12px/1.5 "Cascadia Mono",Consolas,monospace;overflow-wrap:anywhere}
+.badge{display:inline-block;padding:1px 7px;border-radius:4px;font-size:12px;font-weight:600;line-height:1.6;white-space:nowrap}
+.good{background:var(--accent-bg);color:var(--accent)}
+.neutral{background:var(--gray-bg);color:var(--secondary)}
+.info{background:var(--blue-bg);color:var(--blue)}
+.attention{background:var(--orange-bg);color:var(--orange)}
+.critical{background:var(--red-bg);color:var(--red)}
+.simulated{background:var(--violet-bg);color:var(--violet)}
+.callout{margin:20px 0 12px;padding:10px 14px;border:1px solid currentColor;border-radius:6px}
+.callout p{margin:2px 0 0;color:var(--text)}
+.scroll{overflow-x:auto;margin:8px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45}
+th,td{padding:6px 14px 6px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);overflow-wrap:break-word}
+th:last-child,td:last-child{padding-right:0}
+thead th{vertical-align:bottom;border-bottom-color:var(--strong);font-size:12px;font-weight:600;color:var(--secondary)}
+.r{text-align:right}
+.r+td:not(.r),.r+th:not(.r){padding-left:14px}
+.data td{min-width:64px}
+.data td:first-child{min-width:150px}
+.facts th{width:30%;font-weight:400;color:var(--secondary)}
+.again,.zero{color:var(--secondary)}
+small{display:block}
+.bar{display:flex;gap:2px;width:110px;height:8px;margin-top:6px}
+.bar i,.legend i{display:block;min-width:3px;border-radius:2px;background:var(--idle)}
+.bar i{flex:0 1 0}
+.bar .p,.legend .p{background:var(--accent)}
+.bar .a,.legend .a{background:var(--bar-a)}
+.bar .f,.legend .f{background:var(--bar-f)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--secondary)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--secondary)}
+footer p{margin:0 0 2px}
+@media screen and (max-width:720px){
+.page{margin:0;padding:20px 16px;border:0;border-radius:0}
+header{flex-wrap:wrap}
+.meta{width:100%;text-align:left}
+.data,.data tbody,.data tr,.data td{display:block;width:auto}
+.data thead{display:none}
+.data tr{padding:8px 0;border-bottom:1px solid var(--strong)}
+.data td,.data .r+td:not(.r){display:flex;justify-content:space-between;gap:16px;min-width:0;padding:2px 0;border:0;text-align:right}
+.data td::before{content:attr(data-head);flex:none;max-width:45%;color:var(--secondary);text-align:left}
+.data td:first-child{display:block;font-weight:600;text-align:left}
+.data td:first-child::before{content:none}
+.data td:first-child small{font-weight:400}
+.data td.none{display:none}
+.data td>div{min-width:0;overflow-wrap:anywhere}
+.bar{width:160px}
+.facts th{width:40%}
+}
+@page{size:A4 landscape;margin:14mm}
+@media print{
+body{background:#fff;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{max-width:none;margin:0;padding:0;border:0}
+.origin{position:static;margin-bottom:14px}
+table{font-size:9pt}
+small,.muted{font-size:8.5pt}
+.scroll{overflow:visible}
+h2,h3{break-after:avoid}
+tr,.callout{break-inside:avoid}
+thead{display:table-header-group}
+}
+</style>
+</head>
+<body>
+<div class="origin">模拟数据</div>
+<div class="page">
+<header>
+<svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="44" height="44" aria-hidden="true"><rect width="256" height="256" rx="56" fill="#101418"/><path d="M76 184 V84 L180 184 V98" fill="none" stroke="#3FD9C1" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><circle cx="180" cy="72" r="16" fill="none" stroke="#3FD9C1" stroke-width="10"/></svg>
+<div class="title">
+<h1>验证包汇总</h1>
+<p class="session">6 次验证，来自约 3 台设备</p>
+</div>
+<div class="meta"><span class="wordmark">Noise<b>Trace</b></span><span>生成于 2026-12-21</span><span>VerifyTool 0.12.0</span></div>
+</header>
+<main>
+<div class="callout simulated" role="note"><strong>本报告统计了模拟的验证包</strong>
+<p>这些数据不是在真实硬件上测得的，只用来展示报告的样子，不能说明任何真实设备的情况。</p>
+</div>
+<h2 id="overview"><span>概览</span></h2>
+<table class="facts"><tbody>
+<tr><th scope="row">验证次数</th><td>6（共 6 个文件，重复发送的同一次验证只计一次）</td></tr>
+<tr><th scope="row">大约的设备数量</th><td>3</td></tr>
+<tr><th scope="row">NoiseTrace 版本</th><td>0.13.0-sample、0.12.0</td></tr>
+<tr><th scope="row">时间范围</th><td>2026-12-20 – 2026-12-21</td></tr>
+<tr><th scope="row">验证类型</th><td>快速验证 2、完整验证 2、真实异响验证 2</td></tr>
+<tr><th scope="row">模拟的验证包</th><td>6 个，已计入</td></tr>
+</tbody></table>
+<h3>如何理解这些数字</h3>
+<ul>
+<li>是否发送验证包由用户自己决定。遇到问题的人更可能发送，因此这些数字不代表所有电脑。</li>
+<li>验证包特意不含任何能识别设备的编号。处理器、显卡、内存和电脑类型都相同的，算作一台设备。因此两台同型号的电脑会被看成一台，换过显卡的电脑会被看成两台。</li>
+<li>无论一台设备发来多少个验证包，每个检查项目只按最新的结果计一次。</li>
+<li>至少有 5 台设备时才显示百分比，不足时只显示数量。</li>
+<li>“通过”“需要注意”“失败”只针对实际执行了检查的设备。未连接、权限不足、不支持、未执行和未判定单独列出，不会算作通过。</li>
+</ul>
+<h2 id="checks"><span>各检查项目的结果</span><span class="badge simulated">模拟数据</span></h2>
+<p class="muted">NoiseTrace 的各个部分在用户的设备上能否正常工作？</p>
+<div class="scroll"><table class="data">
+<thead><tr><th scope="col">检查项目</th><th scope="col" class="r">设备</th><th scope="col" class="r">通过</th><th scope="col" class="r">需要注意</th><th scope="col" class="r">失败</th><th scope="col">无结果</th></tr></thead>
+<tbody>
+<tr><td data-head="检查项目"><div>处理器、显卡和内存<small>system.hardware</small></div></td><td class="r" data-head="设备"><div>3<small>来自 4 个验证包</small></div></td><td class="r" data-head="通过"><div>3 / 3</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 3</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 3</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>Windows<small>system.windows</small></div></td><td class="r" data-head="设备"><div>3<small>来自 4 个验证包</small></div></td><td class="r" data-head="通过"><div>3 / 3</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 3</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 3</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>声音处理是否及时<small>audio.buffer</small></div></td><td class="r" data-head="设备"><div>3<small>来自 4 个验证包</small></div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div>2 / 3<small>未连接 1、权限不足 1</small></div></td></tr>
+<tr><td data-head="检查项目"><div>打开麦克风<small>audio.capture</small></div></td><td class="r" data-head="设备"><div>3<small>来自 4 个验证包</small></div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div>2 / 3<small>未连接 1、权限不足 1</small></div></td></tr>
+<tr><td data-head="检查项目"><div>麦克风的时钟<small>audio.clock</small></div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>长时间录制<small>audio.continuous</small></div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>麦克风<small>audio.devices</small></div></td><td class="r" data-head="设备"><div>3<small>来自 4 个验证包</small></div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div>2 / 3<small>未连接 1、权限不足 1</small></div></td></tr>
+<tr><td data-head="检查项目"><div>声音质量<small>audio.quality</small></div></td><td class="r" data-head="设备"><div>3<small>来自 4 个验证包</small></div></td><td class="r" data-head="通过"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="需要注意"><div>1 / 1</div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div>2 / 3<small>未连接 1、权限不足 1</small></div></td></tr>
+<tr><td data-head="检查项目"><div>其他采样率<small>audio.samplerates</small></div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>更换麦克风<small>audio.switch</small></div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>声音与读数同步<small>audio.sync</small></div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>拔下麦克风<small>audio.unplug</small></div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>音高与响度<small>signal.spectrum</small></div></td><td class="r" data-head="设备"><div>3<small>来自 4 个验证包</small></div></td><td class="r" data-head="通过"><div>3 / 3</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 3</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 3</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>读数对程序的反应<small>load.change</small></div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>某个读数失效时<small>sensors.failure</small></div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>可用的读数<small>sensors.list</small></div></td><td class="r" data-head="设备"><div>3<small>来自 4 个验证包</small></div></td><td class="r" data-head="通过"><div>2 / 3</div></td><td class="r" data-head="需要注意"><div>1 / 3</div></td><td class="r" data-head="失败"><div><span class="zero">0 / 3</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>读数更新<small>sensors.refresh</small></div></td><td class="r" data-head="设备"><div>3<small>来自 4 个验证包</small></div></td><td class="r" data-head="通过"><div>3 / 3</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 3</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 3</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>最小化窗口<small>performance.background</small></div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>这台电脑的速度<small>performance.basic</small></div></td><td class="r" data-head="设备"><div>3<small>来自 4 个验证包</small></div></td><td class="r" data-head="通过"><div>3 / 3</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 3</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 3</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>录制期间的占用率<small>performance.load</small></div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>反复打开麦克风<small>performance.memory</small></div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>磁盘空间与速度<small>storage.disk</small></div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>导出文件<small>storage.exports</small></div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div>1 / 1</div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>重新打开与回放<small>storage.replay</small></div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>保存与报告<small>storage.session</small></div></td><td class="r" data-head="设备"><div>3<small>来自 4 个验证包</small></div></td><td class="r" data-head="通过"><div>3 / 3</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 3</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 3</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>分析录音<small>noise.analysis</small></div></td><td class="r" data-head="设备"><div>2</div></td><td class="r" data-head="通过"><div>2 / 2</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 2</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 2</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>录下异响<small>noise.record</small></div></td><td class="r" data-head="设备"><div>2</div></td><td class="r" data-head="通过"><div>2 / 2</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 2</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 2</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+</tbody></table></div>
+<h2 id="classes"><span>各类设备的结果</span><span class="badge simulated">模拟数据</span></h2>
+<p class="muted">这里把所有检查合在一起，最后一列提示应该先看哪里。每个检查项目的完整表格在 devices-by-class.csv 中。</p>
+<h3>处理器</h3>
+<div class="scroll"><table class="data">
+<colgroup><col style="width:18%"/><col style="width:13%"/><col style="width:10%"/><col style="width:10%"/><col style="width:9%"/><col style="width:19%"/><col style="width:21%"/></colgroup>
+<thead><tr><th scope="col">类别</th><th scope="col" class="r">设备</th><th scope="col" class="r">通过</th><th scope="col" class="r">需要注意</th><th scope="col" class="r">失败</th><th scope="col">无结果</th><th scope="col">最常未通过的项目</th></tr></thead>
+<tbody>
+<tr><td data-head="类别"><div>Intel</div></td><td class="r" data-head="设备"><div>2<small>来自 3 个验证包</small></div></td><td class="r" data-head="通过"><div>15 / 16</div></td><td class="r" data-head="需要注意"><div>1 / 16</div></td><td class="r" data-head="失败"><div><span class="zero">0 / 16</span></div></td><td data-head="无结果"><div>8 / 24<small>未连接 4、权限不足 4</small></div></td><td data-head="最常未通过的项目"><div><div>可用的读数 1 / 2</div></div></td></tr>
+<tr><td data-head="类别"><div>AMD</div></td><td class="r" data-head="设备"><div>1<small>来自 3 个验证包</small></div></td><td class="r" data-head="通过"><div>25 / 27</div></td><td class="r" data-head="需要注意"><div>1 / 27</div></td><td class="r" data-head="失败"><div>1 / 27</div></td><td data-head="无结果"><div><span class="zero">0</span></div></td><td data-head="最常未通过的项目"><div><div>声音质量 1 / 1</div><div>导出文件 1 / 1</div></div></td></tr>
+</tbody></table></div>
+<h3>显卡厂商</h3>
+<div class="scroll"><table class="data">
+<colgroup><col style="width:18%"/><col style="width:13%"/><col style="width:10%"/><col style="width:10%"/><col style="width:9%"/><col style="width:19%"/><col style="width:21%"/></colgroup>
+<thead><tr><th scope="col">类别</th><th scope="col" class="r">设备</th><th scope="col" class="r">通过</th><th scope="col" class="r">需要注意</th><th scope="col" class="r">失败</th><th scope="col">无结果</th><th scope="col">最常未通过的项目</th></tr></thead>
+<tbody>
+<tr><td data-head="类别"><div>AMD</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>7 / 7</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 7</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 7</span></div></td><td data-head="无结果"><div>4 / 11<small>权限不足 4</small></div></td><td data-head="最常未通过的项目"><div>–</div></td></tr>
+<tr><td data-head="类别"><div>Intel</div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>8 / 9</div></td><td class="r" data-head="需要注意"><div>1 / 9</div></td><td class="r" data-head="失败"><div><span class="zero">0 / 9</span></div></td><td data-head="无结果"><div>4 / 13<small>未连接 4</small></div></td><td data-head="最常未通过的项目"><div><div>可用的读数 1 / 1</div></div></td></tr>
+<tr><td data-head="类别"><div>NVIDIA</div></td><td class="r" data-head="设备"><div>1<small>来自 3 个验证包</small></div></td><td class="r" data-head="通过"><div>25 / 27</div></td><td class="r" data-head="需要注意"><div>1 / 27</div></td><td class="r" data-head="失败"><div>1 / 27</div></td><td data-head="无结果"><div><span class="zero">0</span></div></td><td data-head="最常未通过的项目"><div><div>声音质量 1 / 1</div><div>导出文件 1 / 1</div></div></td></tr>
+</tbody></table></div>
+<h3>显卡型号</h3>
+<div class="scroll"><table class="data">
+<colgroup><col style="width:18%"/><col style="width:13%"/><col style="width:10%"/><col style="width:10%"/><col style="width:9%"/><col style="width:19%"/><col style="width:21%"/></colgroup>
+<thead><tr><th scope="col">类别</th><th scope="col" class="r">设备</th><th scope="col" class="r">通过</th><th scope="col" class="r">需要注意</th><th scope="col" class="r">失败</th><th scope="col">无结果</th><th scope="col">最常未通过的项目</th></tr></thead>
+<tbody>
+<tr><td data-head="类别"><div>AMD Radeon RX 6600 (simulated)</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>7 / 7</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 7</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 7</span></div></td><td data-head="无结果"><div>4 / 11<small>权限不足 4</small></div></td><td data-head="最常未通过的项目"><div>–</div></td></tr>
+<tr><td data-head="类别"><div>Intel Iris Xe Graphics (simulated)</div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>8 / 9</div></td><td class="r" data-head="需要注意"><div>1 / 9</div></td><td class="r" data-head="失败"><div><span class="zero">0 / 9</span></div></td><td data-head="无结果"><div>4 / 13<small>未连接 4</small></div></td><td data-head="最常未通过的项目"><div><div>可用的读数 1 / 1</div></div></td></tr>
+<tr><td data-head="类别"><div>NVIDIA GeForce RTX 4070 (simulated)</div></td><td class="r" data-head="设备"><div>1<small>来自 3 个验证包</small></div></td><td class="r" data-head="通过"><div>25 / 27</div></td><td class="r" data-head="需要注意"><div>1 / 27</div></td><td class="r" data-head="失败"><div>1 / 27</div></td><td data-head="无结果"><div><span class="zero">0</span></div></td><td data-head="最常未通过的项目"><div><div>声音质量 1 / 1</div><div>导出文件 1 / 1</div></div></td></tr>
+</tbody></table></div>
+<h3>Windows 版本</h3>
+<div class="scroll"><table class="data">
+<colgroup><col style="width:18%"/><col style="width:13%"/><col style="width:10%"/><col style="width:10%"/><col style="width:9%"/><col style="width:19%"/><col style="width:21%"/></colgroup>
+<thead><tr><th scope="col">类别</th><th scope="col" class="r">设备</th><th scope="col" class="r">通过</th><th scope="col" class="r">需要注意</th><th scope="col" class="r">失败</th><th scope="col">无结果</th><th scope="col">最常未通过的项目</th></tr></thead>
+<tbody>
+<tr><td data-head="类别"><div>Windows 10 19045</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>7 / 7</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 7</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 7</span></div></td><td data-head="无结果"><div>4 / 11<small>权限不足 4</small></div></td><td data-head="最常未通过的项目"><div>–</div></td></tr>
+<tr><td data-head="类别"><div>Windows 11 22631</div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>8 / 9</div></td><td class="r" data-head="需要注意"><div>1 / 9</div></td><td class="r" data-head="失败"><div><span class="zero">0 / 9</span></div></td><td data-head="无结果"><div>4 / 13<small>未连接 4</small></div></td><td data-head="最常未通过的项目"><div><div>可用的读数 1 / 1</div></div></td></tr>
+<tr><td data-head="类别"><div>Windows 11 26100</div></td><td class="r" data-head="设备"><div>1<small>来自 3 个验证包</small></div></td><td class="r" data-head="通过"><div>25 / 27</div></td><td class="r" data-head="需要注意"><div>1 / 27</div></td><td class="r" data-head="失败"><div>1 / 27</div></td><td data-head="无结果"><div><span class="zero">0</span></div></td><td data-head="最常未通过的项目"><div><div>声音质量 1 / 1</div><div>导出文件 1 / 1</div></div></td></tr>
+</tbody></table></div>
+<h3>麦克风类型</h3>
+<div class="scroll"><table class="data">
+<colgroup><col style="width:18%"/><col style="width:13%"/><col style="width:10%"/><col style="width:10%"/><col style="width:9%"/><col style="width:19%"/><col style="width:21%"/></colgroup>
+<thead><tr><th scope="col">类别</th><th scope="col" class="r">设备</th><th scope="col" class="r">通过</th><th scope="col" class="r">需要注意</th><th scope="col" class="r">失败</th><th scope="col">无结果</th><th scope="col">最常未通过的项目</th></tr></thead>
+<tbody>
+<tr><td data-head="类别"><div>麦克风</div></td><td class="r" data-head="设备"><div>2<small>来自 4 个验证包</small></div></td><td class="r" data-head="通过"><div>13 / 14</div></td><td class="r" data-head="需要注意"><div>1 / 14</div></td><td class="r" data-head="失败"><div><span class="zero">0 / 14</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td><td data-head="最常未通过的项目"><div><div>声音质量 1 / 1</div></div></td></tr>
+<tr><td data-head="类别"><div>耳麦</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>–</div></td><td class="r" data-head="需要注意"><div>–</div></td><td class="r" data-head="失败"><div>–</div></td><td data-head="无结果"><div>4 / 4<small>权限不足 4</small></div></td><td data-head="最常未通过的项目"><div>–</div></td></tr>
+<tr><td data-head="类别"><div>没有麦克风</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>–</div></td><td class="r" data-head="需要注意"><div>–</div></td><td class="r" data-head="失败"><div>–</div></td><td data-head="无结果"><div>4 / 4<small>未连接 4</small></div></td><td data-head="最常未通过的项目"><div>–</div></td></tr>
+</tbody></table></div>
+<h3>Windows 中的麦克风格式</h3>
+<div class="scroll"><table class="data">
+<colgroup><col style="width:18%"/><col style="width:13%"/><col style="width:10%"/><col style="width:10%"/><col style="width:9%"/><col style="width:19%"/><col style="width:21%"/></colgroup>
+<thead><tr><th scope="col">类别</th><th scope="col" class="r">设备</th><th scope="col" class="r">通过</th><th scope="col" class="r">需要注意</th><th scope="col" class="r">失败</th><th scope="col">无结果</th><th scope="col">最常未通过的项目</th></tr></thead>
+<tbody>
+<tr><td data-head="类别"><div>16000 Hz / 16-bit / 1 ch</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>–</div></td><td class="r" data-head="需要注意"><div>–</div></td><td class="r" data-head="失败"><div>–</div></td><td data-head="无结果"><div>4 / 4<small>权限不足 4</small></div></td><td data-head="最常未通过的项目"><div>–</div></td></tr>
+<tr><td data-head="类别"><div>48000 Hz / 32-bit float / 2 ch</div></td><td class="r" data-head="设备"><div>1<small>来自 3 个验证包</small></div></td><td class="r" data-head="通过"><div>11 / 12</div></td><td class="r" data-head="需要注意"><div>1 / 12</div></td><td class="r" data-head="失败"><div><span class="zero">0 / 12</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td><td data-head="最常未通过的项目"><div><div>声音质量 1 / 1</div></div></td></tr>
+<tr><td data-head="类别"><div>48000 Hz / 32-bit float / 4 ch</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>2 / 2</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 2</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 2</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td><td data-head="最常未通过的项目"><div>–</div></td></tr>
+<tr><td data-head="类别"><div>没有麦克风</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>–</div></td><td class="r" data-head="需要注意"><div>–</div></td><td class="r" data-head="失败"><div>–</div></td><td data-head="无结果"><div>4 / 4<small>未连接 4</small></div></td><td data-head="最常未通过的项目"><div>–</div></td></tr>
+</tbody></table></div>
+<h3>硬件读数</h3>
+<div class="scroll"><table class="data">
+<colgroup><col style="width:18%"/><col style="width:13%"/><col style="width:10%"/><col style="width:10%"/><col style="width:9%"/><col style="width:19%"/><col style="width:21%"/></colgroup>
+<thead><tr><th scope="col">类别</th><th scope="col" class="r">设备</th><th scope="col" class="r">通过</th><th scope="col" class="r">需要注意</th><th scope="col" class="r">失败</th><th scope="col">无结果</th><th scope="col">最常未通过的项目</th></tr></thead>
+<tbody>
+<tr><td data-head="类别"><div>包括风扇转速</div></td><td class="r" data-head="设备"><div>2<small>来自 4 个验证包</small></div></td><td class="r" data-head="通过"><div>8 / 8</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 8</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 8</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td><td data-head="最常未通过的项目"><div>–</div></td></tr>
+<tr><td data-head="类别"><div>只有占用率</div></td><td class="r" data-head="设备"><div>1<small>来自 2 个验证包</small></div></td><td class="r" data-head="通过"><div>3 / 4</div></td><td class="r" data-head="需要注意"><div>1 / 4</div></td><td class="r" data-head="失败"><div><span class="zero">0 / 4</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td><td data-head="最常未通过的项目"><div><div>可用的读数 1 / 1</div></div></td></tr>
+</tbody></table></div>
+<h2 id="readings"><span>可用的硬件读数</span><span class="badge simulated">模拟数据</span></h2>
+<p class="muted">在注明了该项读数情况的设备中，至少有一个可用读数的设备数量。没有管理员权限时，部分读数会缺少。</p>
+<div class="scroll"><table class="data">
+<thead><tr><th scope="col">读数</th><th scope="col" class="r">可用</th><th scope="col">读取途径（设备数）</th><th scope="col">缺少的原因（设备数）</th></tr></thead>
+<tbody>
+<tr><td data-head="读数"><div>CPU 占用率</div></td><td class="r" data-head="可用"><div>3 / 3</div></td><td data-head="读取途径（设备数）"><div>Windows 3</div></td><td class="none" data-head="缺少的原因（设备数）"><div></div></td></tr>
+<tr><td data-head="读数"><div>CPU 温度</div></td><td class="r" data-head="可用"><div>1 / 3</div></td><td data-head="读取途径（设备数）"><div>LibreHardwareMonitor 1</div></td><td data-head="缺少的原因（设备数）"><div>需要管理员权限 1、需要驱动 1</div></td></tr>
+<tr><td data-head="读数"><div>CPU 功耗</div></td><td class="r" data-head="可用"><div>1 / 1</div></td><td data-head="读取途径（设备数）"><div>LibreHardwareMonitor 1</div></td><td class="none" data-head="缺少的原因（设备数）"><div></div></td></tr>
+<tr><td data-head="读数"><div>CPU 风扇转速</div></td><td class="r" data-head="可用"><div>1 / 2</div></td><td data-head="读取途径（设备数）"><div>LibreHardwareMonitor 1</div></td><td data-head="缺少的原因（设备数）"><div>固件未开放 1</div></td></tr>
+<tr><td data-head="读数"><div>显卡占用率</div></td><td class="r" data-head="可用"><div>1 / 1</div></td><td data-head="读取途径（设备数）"><div>NVML 1</div></td><td class="none" data-head="缺少的原因（设备数）"><div></div></td></tr>
+<tr><td data-head="读数"><div>显卡温度</div></td><td class="r" data-head="可用"><div>1 / 1</div></td><td data-head="读取途径（设备数）"><div>NVML 1</div></td><td class="none" data-head="缺少的原因（设备数）"><div></div></td></tr>
+<tr><td data-head="读数"><div>显卡功耗</div></td><td class="r" data-head="可用"><div>2 / 3</div></td><td data-head="读取途径（设备数）"><div>ADLX 1、NVML 1</div></td><td data-head="缺少的原因（设备数）"><div>厂商接口不可用 1</div></td></tr>
+<tr><td data-head="读数"><div>显卡风扇转速</div></td><td class="r" data-head="可用"><div>1 / 1</div></td><td data-head="读取途径（设备数）"><div>ADLX 1</div></td><td class="none" data-head="缺少的原因（设备数）"><div></div></td></tr>
+<tr><td data-head="读数"><div>显卡风扇转速百分比</div></td><td class="r" data-head="可用"><div>1 / 1</div></td><td data-head="读取途径（设备数）"><div>NVML 1</div></td><td class="none" data-head="缺少的原因（设备数）"><div></div></td></tr>
+<tr><td data-head="读数"><div>机箱风扇转速</div></td><td class="r" data-head="可用"><div>1 / 1</div></td><td data-head="读取途径（设备数）"><div>LibreHardwareMonitor 1</div></td><td class="none" data-head="缺少的原因（设备数）"><div></div></td></tr>
+<tr><td data-head="读数"><div>水泵转速</div></td><td class="r" data-head="可用"><div><span class="zero">0 / 1</span></div></td><td class="none" data-head="读取途径（设备数）"><div></div></td><td data-head="缺少的原因（设备数）"><div>无此硬件 1</div></td></tr>
+<tr><td data-head="读数"><div>电池电量</div></td><td class="r" data-head="可用"><div>1 / 1</div></td><td data-head="读取途径（设备数）"><div>Windows 1</div></td><td class="none" data-head="缺少的原因（设备数）"><div></div></td></tr>
+<tr><td data-head="读数"><div>外接电源</div></td><td class="r" data-head="可用"><div>1 / 1</div></td><td data-head="读取途径（设备数）"><div>Windows 1</div></td><td class="none" data-head="缺少的原因（设备数）"><div></div></td></tr>
+</tbody></table></div>
+<h2 id="versions"><span>版本对比</span><span class="badge simulated">模拟数据</span></h2>
+<p class="muted">不同版本的验证包可能来自不同的人和设备。数字上的差别只是线索，不能作为证明。</p>
+<div class="scroll"><table class="data">
+<thead><tr><th scope="col">检查项目</th><th scope="col">版本</th><th scope="col" class="r">设备</th><th scope="col" class="r">通过</th><th scope="col" class="r">需要注意</th><th scope="col" class="r">失败</th><th scope="col">无结果</th></tr></thead>
+<tbody>
+<tr><td data-head="检查项目"><div>处理器、显卡和内存</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">处理器、显卡和内存</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>3</div></td><td class="r" data-head="通过"><div>3 / 3</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 3</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 3</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>Windows</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">Windows</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>3</div></td><td class="r" data-head="通过"><div>3 / 3</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 3</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 3</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>声音处理是否及时</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">声音处理是否及时</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>3</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div>2 / 3<small>未连接 1、权限不足 1</small></div></td></tr>
+<tr><td data-head="检查项目"><div>打开麦克风</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">打开麦克风</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>3</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div>2 / 3<small>未连接 1、权限不足 1</small></div></td></tr>
+<tr><td data-head="检查项目"><div>麦克风的时钟</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">麦克风的时钟</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>长时间录制</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">长时间录制</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>麦克风</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">麦克风</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>3</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div>2 / 3<small>未连接 1、权限不足 1</small></div></td></tr>
+<tr><td data-head="检查项目"><div>声音质量</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="需要注意"><div>1 / 1</div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">声音质量</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>3</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div>2 / 3<small>未连接 1、权限不足 1</small></div></td></tr>
+<tr><td data-head="检查项目"><div>其他采样率</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">其他采样率</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>更换麦克风</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>–</div></td><td class="r" data-head="需要注意"><div>–</div></td><td class="r" data-head="失败"><div>–</div></td><td data-head="无结果"><div>1 / 1<small>未执行 1</small></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">更换麦克风</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>声音与读数同步</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">声音与读数同步</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>拔下麦克风</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>–</div></td><td class="r" data-head="需要注意"><div>–</div></td><td class="r" data-head="失败"><div>–</div></td><td data-head="无结果"><div>1 / 1<small>未执行 1</small></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">拔下麦克风</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>音高与响度</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">音高与响度</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>3</div></td><td class="r" data-head="通过"><div>3 / 3</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 3</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 3</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>读数对程序的反应</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">读数对程序的反应</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>某个读数失效时</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">某个读数失效时</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>可用的读数</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">可用的读数</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>3</div></td><td class="r" data-head="通过"><div>2 / 3</div></td><td class="r" data-head="需要注意"><div>1 / 3</div></td><td class="r" data-head="失败"><div><span class="zero">0 / 3</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>读数更新</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">读数更新</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>3</div></td><td class="r" data-head="通过"><div>3 / 3</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 3</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 3</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>最小化窗口</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">最小化窗口</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>这台电脑的速度</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">这台电脑的速度</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>3</div></td><td class="r" data-head="通过"><div>3 / 3</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 3</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 3</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>录制期间的占用率</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">录制期间的占用率</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>反复打开麦克风</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">反复打开麦克风</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>磁盘空间与速度</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">磁盘空间与速度</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>导出文件</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div>1 / 1</div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">导出文件</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>重新打开与回放</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">重新打开与回放</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div>保存与报告</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="通过"><div>1 / 1</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 1</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+<tr><td data-head="检查项目"><div><span class="again">保存与报告</span></div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>3</div></td><td class="r" data-head="通过"><div>3 / 3</div></td><td class="r" data-head="需要注意"><div><span class="zero">0 / 3</span></div></td><td class="r" data-head="失败"><div><span class="zero">0 / 3</span></div></td><td data-head="无结果"><div><span class="zero">0</span></div></td></tr>
+</tbody></table></div>
+<h3>同一批设备：0.12.0 与 0.13.0-sample</h3>
+<p class="muted">这是这里最公平的对比：只看两个版本都执行过该检查的设备。</p>
+<div class="scroll"><table class="data">
+<thead><tr><th scope="col">检查项目</th><th scope="col" class="r">两个版本都有的设备</th><th scope="col" class="r">变好</th><th scope="col" class="r">不变</th><th scope="col" class="r">变差</th></tr></thead>
+<tbody>
+<tr><td data-head="检查项目"><div>处理器、显卡和内存</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>Windows</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>声音处理是否及时</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>打开麦克风</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>麦克风的时钟</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>长时间录制</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>麦克风</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>声音质量</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>0</div></td><td class="r" data-head="变差"><div>1</div></td></tr>
+<tr><td data-head="检查项目"><div>其他采样率</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>声音与读数同步</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>音高与响度</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>读数对程序的反应</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>某个读数失效时</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>可用的读数</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>读数更新</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>最小化窗口</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>这台电脑的速度</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>录制期间的占用率</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>反复打开麦克风</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>磁盘空间与速度</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>导出文件</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>0</div></td><td class="r" data-head="变差"><div>1</div></td></tr>
+<tr><td data-head="检查项目"><div>重新打开与回放</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+<tr><td data-head="检查项目"><div>保存与报告</div></td><td class="r" data-head="两个版本都有的设备"><div>1</div></td><td class="r" data-head="变好"><div>0</div></td><td class="r" data-head="不变"><div>1</div></td><td class="r" data-head="变差"><div>0</div></td></tr>
+</tbody></table></div>
+<h2 id="problems"><span>最常见的问题</span><span class="badge simulated">模拟数据</span></h2>
+<p class="muted">这里统计所有验证包，而不只是每台设备最新的一个，这样时有时无的问题也能看到。</p>
+<div class="scroll"><table class="data">
+<thead><tr><th scope="col">问题</th><th scope="col">检查项目</th><th scope="col">结果</th><th scope="col" class="r">设备</th><th scope="col">版本</th></tr></thead>
+<tbody>
+<tr><td data-head="问题"><div>… 种文件中有 … 种无法导出或打开。</div></td><td data-head="检查项目"><div>导出文件</div></td><td data-head="结果"><div><span class="badge critical">失败</span></div></td><td class="r" data-head="设备"><div>1</div></td><td data-head="版本"><div>0.13.0-sample</div></td></tr>
+<tr><td data-head="问题"><div>麦克风音量很小，轻微的异响可能会被它自身的底噪淹没。</div></td><td data-head="检查项目"><div>声音质量</div></td><td data-head="结果"><div><span class="badge attention">需要注意</span></div></td><td class="r" data-head="设备"><div>1</div></td><td data-head="版本"><div>0.13.0-sample</div></td></tr>
+<tr><td data-head="问题"><div>有 … 项读数可用，但没有温度、功耗或风扇转速。NoiseTrace 可以描述异响，但很难指出具体部件。</div></td><td data-head="检查项目"><div>可用的读数</div></td><td data-head="结果"><div><span class="badge attention">需要注意</span></div></td><td class="r" data-head="设备"><div>1</div></td><td data-head="版本"><div>0.12.0</div></td></tr>
+</tbody></table></div>
+<h3>检查没有结果的原因</h3>
+<p class="muted">通常不是 NoiseTrace 的问题：没有连接设备、没有权限，或用户跳过了检查。</p>
+<div class="scroll"><table class="data">
+<thead><tr><th scope="col">原因</th><th scope="col">结果</th><th scope="col">检查项目</th><th scope="col" class="r">设备</th></tr></thead>
+<tbody>
+<tr><td data-head="原因"><div>Windows 不允许程序使用麦克风。</div></td><td data-head="结果"><div><span class="badge critical">权限不足</span></div></td><td data-head="检查项目"><div>声音处理是否及时、打开麦克风、声音质量</div></td><td class="r" data-head="设备"><div>1</div></td></tr>
+<tr><td data-head="原因"><div>没有连接麦克风。</div></td><td data-head="结果"><div><span class="badge neutral">未连接</span></div></td><td data-head="检查项目"><div>声音处理是否及时、打开麦克风、声音质量</div></td><td class="r" data-head="设备"><div>1</div></td></tr>
+<tr><td data-head="原因"><div>Windows 不允许程序使用麦克风。</div></td><td data-head="结果"><div><span class="badge critical">权限不足</span></div></td><td data-head="检查项目"><div>麦克风</div></td><td class="r" data-head="设备"><div>1</div></td></tr>
+<tr><td data-head="原因"><div>没有连接麦克风。</div></td><td data-head="结果"><div><span class="badge neutral">未连接</span></div></td><td data-head="检查项目"><div>麦克风</div></td><td class="r" data-head="设备"><div>1</div></td></tr>
+<tr><td data-head="原因"><div>已跳过。</div></td><td data-head="结果"><div><span class="badge neutral">未执行</span></div></td><td data-head="检查项目"><div>更换麦克风</div></td><td class="r" data-head="设备"><div>1</div></td></tr>
+<tr><td data-head="原因"><div>已跳过。</div></td><td data-head="结果"><div><span class="badge neutral">未执行</span></div></td><td data-head="检查项目"><div>拔下麦克风</div></td><td class="r" data-head="设备"><div>1</div></td></tr>
+</tbody></table></div>
+<h3>程序错误</h3>
+<div class="scroll"><table class="data">
+<thead><tr><th scope="col">错误</th><th scope="col">检查项目</th><th scope="col" class="r">设备</th><th scope="col">版本</th></tr></thead>
+<tbody>
+<tr><td data-head="错误"><div><code>IOException 0x80070070</code></div></td><td data-head="检查项目"><div>导出文件</div></td><td class="r" data-head="设备"><div>1</div></td><td data-head="版本"><div>0.13.0-sample</div></td></tr>
+</tbody></table></div>
+<h2 id="performance"><span>速度和内存</span><span class="badge simulated">模拟数据</span></h2>
+<p class="muted">各设备的典型值（中位数），下方是最低值和最高值。</p>
+<div class="scroll"><table class="data">
+<thead><tr><th scope="col">版本</th><th scope="col" class="r">设备</th><th scope="col" class="r">处理器（单个核心）</th><th scope="col" class="r">内存占用</th><th scope="col" class="r">有声音丢失的验证</th><th scope="col" class="r">有声音中断的验证</th></tr></thead>
+<tbody>
+<tr><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="处理器（单个核心）"><div>9.06 %</div></td><td class="r" data-head="内存占用"><div>280 MB</div></td><td class="r" data-head="有声音丢失的验证"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="有声音中断的验证"><div><span class="zero">0 / 1</span></div></td></tr>
+<tr><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>3<small>来自 5 个验证包</small></div></td><td class="r" data-head="处理器（单个核心）"><div>6.88 %<small>5.92 至 7.94</small></div></td><td class="r" data-head="内存占用"><div>264 MB<small>256 至 272</small></div></td><td class="r" data-head="有声音丢失的验证"><div><span class="zero">0 / 5</span></div></td><td class="r" data-head="有声音中断的验证"><div><span class="zero">0 / 5</span></div></td></tr>
+</tbody></table></div>
+<div class="scroll"><table class="data">
+<thead><tr><th scope="col">测量项目</th><th scope="col">检查项目</th><th scope="col">版本</th><th scope="col" class="r">设备</th><th scope="col" class="r">典型值</th></tr></thead>
+<tbody>
+<tr><td data-head="测量项目"><div>最长处理延迟</div></td><td data-head="检查项目"><div>声音处理是否及时</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="典型值"><div>24 ms</div></td></tr>
+<tr><td data-head="测量项目"><div>最长处理延迟</div></td><td data-head="检查项目"><div>声音处理是否及时</div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="典型值"><div>24 ms</div></td></tr>
+<tr><td data-head="测量项目"><div>收到第一段声音的时间</div></td><td data-head="检查项目"><div>打开麦克风</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="典型值"><div>180 ms</div></td></tr>
+<tr><td data-head="测量项目"><div>收到第一段声音的时间</div></td><td data-head="检查项目"><div>打开麦克风</div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="典型值"><div>180 ms</div></td></tr>
+<tr><td data-head="测量项目"><div>缺失的比例</div></td><td data-head="检查项目"><div>长时间录制</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="典型值"><div>0 %</div></td></tr>
+<tr><td data-head="测量项目"><div>缺失的比例</div></td><td data-head="检查项目"><div>长时间录制</div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="典型值"><div>0 %</div></td></tr>
+<tr><td data-head="测量项目"><div>NoiseTrace 占用的内存</div></td><td data-head="检查项目"><div>这台电脑的速度</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="典型值"><div>230 MB</div></td></tr>
+<tr><td data-head="测量项目"><div>NoiseTrace 占用的内存</div></td><td data-head="检查项目"><div>这台电脑的速度</div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>3</div></td><td class="r" data-head="典型值"><div>230 MB</div></td></tr>
+<tr><td data-head="测量项目"><div>相对实时的速度</div></td><td data-head="检查项目"><div>这台电脑的速度</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="典型值"><div>144 x</div></td></tr>
+<tr><td data-head="测量项目"><div>相对实时的速度</div></td><td data-head="检查项目"><div>这台电脑的速度</div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>3</div></td><td class="r" data-head="典型值"><div>144 x<small>54 至 144</small></div></td></tr>
+<tr><td data-head="测量项目"><div>NoiseTrace 占用单个核心的比例</div></td><td data-head="检查项目"><div>录制期间的占用率</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="典型值"><div>5 %</div></td></tr>
+<tr><td data-head="测量项目"><div>NoiseTrace 占用单个核心的比例</div></td><td data-head="检查项目"><div>录制期间的占用率</div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="典型值"><div>5 %</div></td></tr>
+<tr><td data-head="测量项目"><div>内存增长</div></td><td data-head="检查项目"><div>录制期间的占用率</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="典型值"><div>3 MB</div></td></tr>
+<tr><td data-head="测量项目"><div>内存增长</div></td><td data-head="检查项目"><div>录制期间的占用率</div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="典型值"><div>3 MB</div></td></tr>
+<tr><td data-head="测量项目"><div>内存增长</div></td><td data-head="检查项目"><div>反复打开麦克风</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="典型值"><div>1 MB</div></td></tr>
+<tr><td data-head="测量项目"><div>内存增长</div></td><td data-head="检查项目"><div>反复打开麦克风</div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="典型值"><div>1 MB</div></td></tr>
+<tr><td data-head="测量项目"><div>生成报告用时</div></td><td data-head="检查项目"><div>保存与报告</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="典型值"><div>320 ms</div></td></tr>
+<tr><td data-head="测量项目"><div>生成报告用时</div></td><td data-head="检查项目"><div>保存与报告</div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>3</div></td><td class="r" data-head="典型值"><div>320 ms</div></td></tr>
+<tr><td data-head="测量项目"><div>保存用时</div></td><td data-head="检查项目"><div>保存与报告</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td class="r" data-head="设备"><div>1</div></td><td class="r" data-head="典型值"><div>41 ms</div></td></tr>
+<tr><td data-head="测量项目"><div>保存用时</div></td><td data-head="检查项目"><div>保存与报告</div></td><td data-head="版本"><div>0.12.0</div></td><td class="r" data-head="设备"><div>3</div></td><td class="r" data-head="典型值"><div>41 ms</div></td></tr>
+</tbody></table></div>
+<h2 id="feedback"><span>诊断结论与用户反馈</span><span class="badge simulated">模拟数据</span></h2>
+<p class="muted">用户总是在诊断完成之后才回答。这些只是用户自愿发来的个别案例，不能说明 NoiseTrace 的判断有多准确。</p>
+<p>有结论的异响检测：2 次。其中用户作了回答：2 次。来源已知：1 次。</p>
+<h3>来源已知的声音</h3>
+<p class="muted">只包括通过对照测试、由维修人员或事先就能确定来源的声音。“某个风扇”与具体的风扇视为一致。</p>
+<div class="scroll"><table class="data">
+<thead><tr><th scope="col">实际来源</th><th scope="col" class="r">异响检测次数</th><th scope="col" class="r">排在第一位</th><th scope="col" class="r">排在后面</th><th scope="col" class="r">只提到其他来源</th><th scope="col" class="r">没有提到来源</th></tr></thead>
+<tbody>
+<tr><td data-head="实际来源"><div>显卡上的电子元件</div></td><td class="r" data-head="异响检测次数"><div>1</div></td><td class="r" data-head="排在第一位"><div>1 / 1</div></td><td class="r" data-head="排在后面"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="只提到其他来源"><div><span class="zero">0 / 1</span></div></td><td class="r" data-head="没有提到来源"><div><span class="zero">0 / 1</span></div></td></tr>
+</tbody></table></div>
+<div class="scroll"><table class="data">
+<thead><tr><th scope="col">验证包</th><th scope="col">实际来源</th><th scope="col">确认依据</th><th scope="col">NoiseTrace 给出的来源</th><th scope="col">对声音的判断</th></tr></thead>
+<tbody>
+<tr><td data-head="验证包"><div>05560db536e8<small>0.12.0</small></div></td><td data-head="实际来源"><div>显卡上的电子元件</div></td><td data-head="确认依据"><div>对照测试：停下或更换了该部件</div></td><td data-head="NoiseTrace 给出的来源"><div>显卡上的电子元件（较强）、电源内的电子元件（较弱）</div></td><td data-head="对声音的判断"><div>值得进一步观察</div></td></tr>
+</tbody></table></div>
+<h3>个人看法</h3>
+<p class="muted">猜测和没有依据的回答，只反映用户的想法，不会用来评判诊断的对错。</p>
+<div class="scroll"><table class="data">
+<thead><tr><th scope="col">用户的看法</th><th scope="col" class="r">异响检测次数</th></tr></thead>
+<tbody>
+<tr><td data-head="用户的看法"><div>认为结论错误</div></td><td class="r" data-head="异响检测次数"><div>1</div></td></tr>
+</tbody></table></div>
+<h2 id="devices"><span>按硬件区分的设备</span><span class="badge simulated">模拟数据</span></h2>
+<p class="muted">验证包按以下方式归为同一台设备。</p>
+<div class="scroll"><table class="data">
+<thead><tr><th scope="col">处理器</th><th scope="col">显卡</th><th scope="col" class="r">线程数</th><th scope="col" class="r">内存</th><th scope="col" class="r">验证包</th><th scope="col">版本</th></tr></thead>
+<tbody>
+<tr><td data-head="处理器"><div>AMD Ryzen 7 7700X (simulated)<small>台式电脑</small></div></td><td data-head="显卡"><div>NVIDIA GeForce RTX 4070 (simulated)</div></td><td class="r" data-head="线程数"><div>16</div></td><td class="r" data-head="内存"><div>32 GB</div></td><td class="r" data-head="验证包"><div>3</div></td><td data-head="版本"><div>0.13.0-sample、0.12.0</div></td></tr>
+<tr><td data-head="处理器"><div>Intel Core i7-1260P (simulated)<small>带电池</small></div></td><td data-head="显卡"><div>Intel Iris Xe Graphics (simulated)</div></td><td class="r" data-head="线程数"><div>16</div></td><td class="r" data-head="内存"><div>16 GB</div></td><td class="r" data-head="验证包"><div>2</div></td><td data-head="版本"><div>0.12.0</div></td></tr>
+<tr><td data-head="处理器"><div>Intel Core i5-9500 (simulated)<small>台式电脑</small></div></td><td data-head="显卡"><div>AMD Radeon RX 6600 (simulated)</div></td><td class="r" data-head="线程数"><div>6</div></td><td class="r" data-head="内存"><div>16 GB</div></td><td class="r" data-head="验证包"><div>1</div></td><td data-head="版本"><div>0.12.0</div></td></tr>
+</tbody></table></div>
+<h2 id="simulated"><span>模拟的验证包</span><span class="badge simulated">模拟数据</span></h2>
+<p class="muted">不是在真实硬件上测得，按要求计入了统计。</p>
+<div class="scroll"><table class="data">
+<thead><tr><th scope="col">验证包</th><th scope="col">日期</th><th scope="col">版本</th><th scope="col">验证类型</th><th scope="col">结果</th><th scope="col">设备</th></tr></thead>
+<tbody>
+<tr><td data-head="验证包"><div><code>72e3e97900c3</code></div></td><td data-head="日期"><div>2026-12-21</div></td><td data-head="版本"><div>0.13.0-sample</div></td><td data-head="验证类型"><div>完整验证</div></td><td data-head="结果"><div><span class="badge critical">失败</span> <span class="badge simulated">模拟数据</span></div></td><td data-head="设备"><div>AMD Ryzen 7 7700X (simulated)<small>NVIDIA GeForce RTX 4070 (simulated)</small></div></td></tr>
+<tr><td data-head="验证包"><div><code>afa04f7de370</code></div></td><td data-head="日期"><div>2026-12-21</div></td><td data-head="版本"><div>0.12.0</div></td><td data-head="验证类型"><div>真实异响验证</div></td><td data-head="结果"><div><span class="badge neutral">未判定</span> <span class="badge simulated">模拟数据</span></div></td><td data-head="设备"><div>Intel Core i7-1260P (simulated)<small>Intel Iris Xe Graphics (simulated)</small></div></td></tr>
+<tr><td data-head="验证包"><div><code>05560db536e8</code></div></td><td data-head="日期"><div>2026-12-21</div></td><td data-head="版本"><div>0.12.0</div></td><td data-head="验证类型"><div>真实异响验证</div></td><td data-head="结果"><div><span class="badge good">通过</span> <span class="badge simulated">模拟数据</span></div></td><td data-head="设备"><div>AMD Ryzen 7 7700X (simulated)<small>NVIDIA GeForce RTX 4070 (simulated)</small></div></td></tr>
+<tr><td data-head="验证包"><div><code>20fdb23da029</code></div></td><td data-head="日期"><div>2026-12-20</div></td><td data-head="版本"><div>0.12.0</div></td><td data-head="验证类型"><div>快速验证</div></td><td data-head="结果"><div><span class="badge critical">权限不足</span> <span class="badge simulated">模拟数据</span></div></td><td data-head="设备"><div>Intel Core i5-9500 (simulated)<small>AMD Radeon RX 6600 (simulated)</small></div></td></tr>
+<tr><td data-head="验证包"><div><code>d3b28780679a</code></div></td><td data-head="日期"><div>2026-12-20</div></td><td data-head="版本"><div>0.12.0</div></td><td data-head="验证类型"><div>快速验证</div></td><td data-head="结果"><div><span class="badge attention">需要注意</span> <span class="badge simulated">模拟数据</span></div></td><td data-head="设备"><div>Intel Core i7-1260P (simulated)<small>Intel Iris Xe Graphics (simulated)</small></div></td></tr>
+<tr><td data-head="验证包"><div><code>f01b97ca764b</code></div></td><td data-head="日期"><div>2026-12-20</div></td><td data-head="版本"><div>0.12.0</div></td><td data-head="验证类型"><div>完整验证</div></td><td data-head="结果"><div><span class="badge good">通过</span> <span class="badge simulated">模拟数据</span></div></td><td data-head="设备"><div>AMD Ryzen 7 7700X (simulated)<small>NVIDIA GeForce RTX 4070 (simulated)</small></div></td></tr>
+</tbody></table></div>
+</main>
+<footer>
+<p>本报告在这台电脑上离线生成，不包含用户写的文字和文件夹名称。</p>
+</footer>
+</div>
+</body>
+</html>

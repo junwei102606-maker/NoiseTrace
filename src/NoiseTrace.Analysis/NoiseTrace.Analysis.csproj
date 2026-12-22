@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>NoiseTrace.Analysis</RootNamespace>
+    <!-- Numeric loops: analysis time must stay acceptable in Debug builds and tests too (same choice as NoiseTrace.Dsp). -->
+    <Optimize>true</Optimize>
+    <Description>Session-level analysis: tone tracking, statistics, association tests, comparisons, findings.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Statistics\NoiseTrace.Statistics.csproj" />
+    <!-- FFT and critical-band formulas. -->
+    <ProjectReference Include="..\NoiseTrace.Dsp\NoiseTrace.Dsp.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Numeric helpers under Common\ are internal; the test project checks them directly. -->
+    <InternalsVisibleTo Include="NoiseTrace.Analysis.Tests" />
+    <InternalsVisibleTo Include="NoiseTrace.Evaluation" />
+  </ItemGroup>
+</Project>

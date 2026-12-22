@@ -1,0 +1,22 @@
+{
+  "hardware.windows.detail.needs_driver": "Needs the open-source PawnIO driver (pawnio.eu), installed separately, and NoiseTrace started as administrator.",
+  "hardware.windows.detail.needs_elevation": "PawnIO {0} is installed. Start NoiseTrace as administrator to read this value.",
+  "hardware.windows.detail.driver_blocked": "PawnIO {0} is installed, but Windows does not let it be opened (error {1}).",
+  "hardware.windows.detail.cpu_not_supported": "The sensor library does not support this processor yet.",
+  "hardware.windows.detail.board_not_recognised": "The monitoring chip of this motherboard does not report this value.",
+  "hardware.windows.detail.gpu_not_reported": "The graphics driver does not report this value for {0}.",
+  "hardware.windows.detail.gpu_group_failed": "The graphics driver interface could not be opened.",
+  "hardware.windows.detail.no_gpu": "No graphics card with a vendor driver was found.",
+  "hardware.windows.detail.fan_percent_nvidia_only": "The fan level in percent can only be read from NVIDIA cards. Its speed in RPM is read where the driver reports it.",
+  "hardware.windows.detail.nvml_missing": "NVIDIA's management library was not found. It is installed with the NVIDIA driver.",
+  "hardware.windows.detail.nvml_failed": "NVIDIA's management library did not start (code {0}).",
+  "hardware.windows.detail.no_energy_meter": "Windows offers no power meter for this processor.",
+  "hardware.windows.detail.no_platform_meter": "This PC has no meter for its total power draw. A wall-socket power meter can measure it.",
+  "hardware.windows.detail.counter_missing": "The Windows performance counter is not available ({0}).",
+  "hardware.windows.detail.disk_temperature_not_read": "NoiseTrace does not query disk temperatures, because the query can wake a sleeping disk and cause noise of its own.",
+  "hardware.windows.detail.rtss_not_running": "Start RivaTuner Statistics Server (it comes with MSI Afterburner) to see the frame rate.",
+  "hardware.windows.detail.rtss_layout": "The installed version of RivaTuner Statistics Server uses an unknown data format.",
+  "hardware.windows.detail.no_battery": "This PC has no battery.",
+  "hardware.windows.detail.windows_error": "Windows reported error {0}.",
+  "hardware.windows.detail.gpu_only": "Graphics card only. CPU temperature, fan headers and motherboard sensors also need PawnIO and administrator rights."
+}

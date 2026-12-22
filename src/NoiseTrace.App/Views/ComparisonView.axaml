@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="using:System"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:ch="using:NoiseTrace.Charts"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.ComparisonView"
+             x:DataType="vm:ComparisonResult">
+  <!-- Result of a comparison: used for two recordings and for two parts of one. -->
+  <StackPanel Spacing="12">
+    <c:Section>
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="24">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="Title Wrap" Text="{Binding Headline}" />
+          <TextBlock Classes="Body Secondary Numeric" Text="{Binding Interval}" IsVisible="{Binding Interval, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Classes="Small Secondary" Text="{l:T report.confidence}" VerticalAlignment="Center" />
+            <c:StrengthBar Level="{Binding ConfidenceLevelValue}" />
+            <TextBlock Classes="Small" Text="{Binding ConfidenceText}" VerticalAlignment="Center" />
+          </StackPanel>
+          <ItemsControl ItemsSource="{Binding Notes}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="s:String">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="0,2">
+                  <c:Icon Data="{StaticResource Icon.info}" Size="14" Foreground="{DynamicResource NtTextMutedBrush}" VerticalAlignment="Top" Margin="0,2,0,0" />
+                  <TextBlock Grid.Column="1" Classes="Small Secondary Wrap" Text="{Binding}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+        <c:Readout Grid.Column="1" Classes="Display" Label="{l:T compare.delta}" Value="{Binding Delta}" Unit="dB" VerticalAlignment="Center" />
+      </Grid>
+    </c:Section>
+
+    <c:Section Header="{l:T compare.bands}">
+      <c:Section.Actions>
+        <ToggleButton Classes="Compact" Content="{l:T compare.difference}" IsChecked="{Binding ShowDifference}" />
+      </c:Section.Actions>
+      <ch:BandBarsView AutomationProperties.Name="{l:T compare.bands}" Height="280" Bands="{Binding Bands}" Levels="{Binding FirstLevels}" CompareLevels="{Binding SecondLevels}" Label="{Binding FirstLabel}" CompareLabel="{Binding SecondLabel}" Mode="{Binding Mode}" ShowPeaks="False" />
+    </c:Section>
+
+    <c:Section Header="{l:T compare.tones}" IsVisible="{Binding HasTones}">
+      <StackPanel>
+        <Grid ColumnDefinitions="3*,3*,3*,3*,5*" ColumnSpacing="12" Margin="0,0,0,4">
+          <TextBlock Classes="Small Secondary Wrap" Text="{l:T compare.tone.frequency}" />
+          <TextBlock Grid.Column="1" Classes="Small Secondary Wrap" Text="{Binding LevelHeaderA}" />
+          <TextBlock Grid.Column="2" Classes="Small Secondary Wrap" Text="{Binding LevelHeaderB}" />
+          <TextBlock Grid.Column="3" Classes="Small Secondary Wrap" Text="{l:T compare.delta}" />
+        </Grid>
+        <ItemsControl ItemsSource="{Binding Tones}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ToneRow">
+              <Grid ColumnDefinitions="3*,3*,3*,3*,5*" ColumnSpacing="12" MinHeight="28">
+                <TextBlock Classes="Body Numeric" Text="{Binding Frequency}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Classes="Body Numeric" Text="{Binding LevelA}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="2" Classes="Body Numeric" Text="{Binding LevelB}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="3" Classes="BodyStrong Numeric" Text="{Binding Delta}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="4" Classes="Small Secondary Wrap" Text="{Binding Note}" VerticalAlignment="Center" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </c:Section>
+  </StackPanel>
+</UserControl>

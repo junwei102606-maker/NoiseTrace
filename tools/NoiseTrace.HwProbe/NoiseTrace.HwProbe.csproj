@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Developer tool, not shipped. Prints what the hardware layer can read on this PC. See Program.cs for the options. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>NoiseTrace.HwProbe</RootNamespace>
+    <AssemblyName>NoiseTrace.HwProbe</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <Description>Prints machine info, provider status, sensor coverage and live readings.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Hardware\NoiseTrace.Hardware.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Hardware.Windows\NoiseTrace.Hardware.Windows.csproj" />
+  </ItemGroup>
+</Project>

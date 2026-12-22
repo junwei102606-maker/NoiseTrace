@@ -1,0 +1,152 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.VerificationHomeView"
+             x:DataType="vm:VerificationViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="12" MaxWidth="1000">
+      <!-- The one thing most people come for, next to the PC it is about -->
+      <c:Section>
+        <Grid ColumnDefinitions="*,304" ColumnSpacing="24">
+          <StackPanel VerticalAlignment="Center" Spacing="8">
+            <TextBlock Classes="Small Secondary" Text="{l:T verifyview.name}" />
+            <TextBlock Classes="Title Wrap" Text="{l:T verifyview.title}" />
+            <TextBlock Classes="Body Secondary Wrap" Text="{l:T verifyview.text}" />
+            <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,8,0,4">
+              <Button Classes="Primary Large" Content="{l:T verify.mode.Quick}" Command="{Binding QuickCommand}" c:WhenDisabled.Reason="{Binding StartObstacle}" MinWidth="160" />
+              <TextBlock Classes="Body Secondary" Text="{Binding QuickDuration}" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Classes="Small Muted Wrap" Text="{l:T verifyview.quick.hint}" />
+          </StackPanel>
+          <Border Grid.Column="1" Background="{DynamicResource NtSurfaceRaisedBrush}" CornerRadius="6" Padding="16,12">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="BodyStrong" Text="{l:T verify.group.System}" />
+              <ItemsControl ItemsSource="{Binding Facts}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:DetailLine">
+                    <StackPanel Margin="0,3">
+                      <TextBlock Classes="Small Secondary" Text="{Binding Label}" />
+                      <TextBlock Classes="Body Wrap" Text="{Binding Value}" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </c:Section>
+      <c:InfoBar Kind="Attention" Message="{Binding StartObstacle}" IsVisible="{Binding HasStartObstacle}" />
+
+      <!-- Microphone, phone, sensors -->
+      <ItemsControl ItemsSource="{Binding Setup}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <c:Tiles MinColumnWidth="228" MaxColumns="3" Spacing="12" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:SetupItem">
+            <c:Section VerticalAlignment="Stretch">
+              <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8">
+                  <c:Icon Data="{Binding Icon}" Foreground="{DynamicResource NtTextSecondaryBrush}" VerticalAlignment="Center" />
+                  <TextBlock Classes="Small Secondary" Text="{Binding Title}" VerticalAlignment="Center" />
+                </StackPanel>
+                <Button DockPanel.Dock="Bottom" Classes="Link" Content="{Binding ActionText}" Command="{Binding Action}" IsVisible="{Binding HasAction}" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,8,0,0" />
+                <StackPanel Spacing="4" Margin="0,8,0,0">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                    <c:Icon Data="{Binding Mark}" Kind="{Binding Kind}" VerticalAlignment="Top" Margin="0,1,0,0" />
+                    <TextBlock Grid.Column="1" Classes="BodyStrong Wrap" Text="{Binding State}" />
+                  </Grid>
+                  <TextBlock Classes="Small Secondary Wrap" Text="{Binding Hint}" />
+                </StackPanel>
+              </DockPanel>
+            </c:Section>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <!-- What was found last time -->
+      <c:Section Header="{l:T verifyview.latest}" IsVisible="{Binding HasLatest}">
+        <ContentControl Content="{Binding Latest}" HorizontalContentAlignment="Stretch">
+          <ContentControl.ContentTemplate>
+            <DataTemplate x:DataType="vm:RunItem">
+              <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                <c:Icon Data="{Binding Icon}" Kind="{Binding Kind}" Size="24" VerticalAlignment="Top" />
+                <StackPanel Grid.Column="1" Spacing="4">
+                  <TextBlock Classes="Subtitle Wrap" Text="{Binding Headline}" />
+                  <TextBlock Classes="Small Secondary Wrap Numeric"><Run Text="{Binding Title, Mode=OneWay}" /><Run Text="  ·  " /><Run Text="{Binding When, Mode=OneWay}" /></TextBlock>
+                  <TextBlock Classes="Small Secondary Wrap Numeric" Text="{Binding Counts}" />
+                  <c:StatusChip Kind="Violet" Content="{l:T session.simulated}" IsVisible="{Binding IsSimulated}" Margin="0,4,0,0" />
+                  <ItemsControl ItemsSource="{Binding Findings}" Margin="0,4,0,0">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:CheckRow">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="0,3">
+                          <c:Icon Data="{Binding Icon}" Kind="{Binding Kind}" VerticalAlignment="Top" Margin="0,1,0,0" />
+                          <TextBlock Grid.Column="1" Classes="Body Wrap" Text="{Binding Summary}" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+                <Button Grid.Column="2" Content="{l:T recording.showResult}" VerticalAlignment="Top" CommandParameter="{Binding}"
+                        Command="{Binding $parent[UserControl].((vm:VerificationViewModel)DataContext).OpenRunCommand}" />
+              </Grid>
+            </DataTemplate>
+          </ContentControl.ContentTemplate>
+        </ContentControl>
+      </c:Section>
+
+      <!-- Everything beyond the quick validation -->
+      <c:Section Classes="Flush" Header="{l:T verifyview.more}">
+        <ItemsControl ItemsSource="{Binding Modes}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ModeItem">
+              <Button Classes="Ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="16,12" IsEnabled="{Binding IsAvailable}" c:WhenDisabled.Reason="{Binding Note}"
+                      AutomationProperties.Name="{Binding Title}" Command="{Binding $parent[UserControl].((vm:VerificationViewModel)DataContext).OpenModeCommand}" CommandParameter="{Binding}">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="16">
+                  <c:Icon Data="{Binding Icon}" Size="20" VerticalAlignment="Center" />
+                  <StackPanel Grid.Column="1" Spacing="2">
+                    <TextBlock Classes="BodyStrong Primary Wrap" Text="{Binding Title}" />
+                    <TextBlock Classes="Small Secondary Wrap" Text="{Binding Text}" />
+                    <TextBlock Classes="Small Muted Wrap" Text="{Binding Note}" IsVisible="{Binding HasNote}" />
+                  </StackPanel>
+                  <TextBlock Grid.Column="2" Classes="Small Muted" Text="{Binding Duration}" VerticalAlignment="Center" />
+                  <c:Icon Grid.Column="3" Data="{StaticResource Icon.chevron-right}" VerticalAlignment="Center" />
+                </Grid>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </c:Section>
+
+      <c:Section Classes="Flush" Header="{l:T verifyview.history}" IsVisible="{Binding HasEarlier}">
+        <StackPanel>
+          <ItemsControl ItemsSource="{Binding Earlier}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:RunItem">
+                <Button Classes="Ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="16,10" CommandParameter="{Binding}" AutomationProperties.Name="{Binding Name}"
+                        Command="{Binding $parent[UserControl].((vm:VerificationViewModel)DataContext).OpenRunCommand}">
+                  <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="16">
+                    <c:Icon Data="{Binding Icon}" Kind="{Binding Kind}" Size="20" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Spacing="2">
+                      <TextBlock Classes="Body Primary Wrap" Text="{Binding Headline}" />
+                      <TextBlock Classes="Small Secondary Wrap Numeric"><Run Text="{Binding Title, Mode=OneWay}" /><Run Text="  ·  " /><Run Text="{Binding Counts, Mode=OneWay}" /></TextBlock>
+                    </StackPanel>
+                    <c:StatusChip Grid.Column="2" Kind="Violet" Content="{l:T session.simulated}" IsVisible="{Binding IsSimulated}" />
+                    <TextBlock Grid.Column="3" Classes="Small Muted Numeric" Text="{Binding When}" VerticalAlignment="Center" />
+                    <c:Icon Grid.Column="4" Data="{StaticResource Icon.chevron-right}" VerticalAlignment="Center" />
+                  </Grid>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button Classes="Link" Content="{l:T verifyview.history.all}" Command="{Binding ShowAllCommand}" IsVisible="{Binding CanShowAll}" Margin="16,6,16,12" />
+        </StackPanel>
+      </c:Section>
+      <c:InfoBar Kind="Info" Message="{Binding DamagedText}" IsVisible="{Binding HasDamaged}" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

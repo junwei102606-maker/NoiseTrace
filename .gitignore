@@ -1,0 +1,57 @@
+# Build output
+bin/
+obj/
+artifacts/
+.artifacts/
+publish/
+TestResults/
+*.user
+*.suo
+.vs/
+.idea/
+*.DotSettings.user
+
+# Local toolchain (downloaded by build/bootstrap.ps1, never committed)
+.tools/
+
+# Release staging (binaries are attached to releases, not committed)
+release/*
+!release/README.md
+
+# Local data / logs
+*.log
+*.tmp
+coverage*/
+BenchmarkDotNet.Artifacts/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Claude / agent local state
+.claude/
+__pycache__/
+
+# Local captures, databases and credentials (do not publish)
+*.ntsession
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.db-*
+*.pfx
+*.p12
+*.pem
+*.key
+*.jks
+*.keystore
+*.apk
+.env
+.env.*
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ntverify
+!samples/verification/simulated-*.ntverify

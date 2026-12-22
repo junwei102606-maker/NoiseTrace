@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Runs its own self check. The evaluation only uses it as a library. -->
+    <OutputType>Exe</OutputType>
+    <StartupObject>NoiseTrace.Evaluation.Unseen.SelfCheck</StartupObject>
+    <RootNamespace>NoiseTrace.Evaluation.Unseen</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <!-- Versions before 0.12.0 are measured on the same cases but do not know all members of Core. -->
+    <DefineConstants Condition="'$(OlderVersion)' != ''">$(DefineConstants);OLDER</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Concentus" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NoiseTrace.Evaluation.Cases\NoiseTrace.Evaluation.Cases.csproj" />
+  </ItemGroup>
+</Project>

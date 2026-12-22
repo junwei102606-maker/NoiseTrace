@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>NoiseTrace.Reporting.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Reporting\NoiseTrace.Reporting.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Dsp\NoiseTrace.Dsp.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Analysis\NoiseTrace.Analysis.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Simulation\NoiseTrace.Simulation.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

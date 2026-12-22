@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>NoiseTrace.Verification.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Verification\NoiseTrace.Verification.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Verification.Engine\NoiseTrace.Verification.Engine.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Dsp\NoiseTrace.Dsp.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Analysis\NoiseTrace.Analysis.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Simulation\NoiseTrace.Simulation.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Engine\NoiseTrace.Engine.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Storage\NoiseTrace.Storage.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Audio\NoiseTrace.Audio.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Hardware\NoiseTrace.Hardware.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Hardware.Windows\NoiseTrace.Hardware.Windows.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Audio.Wasapi\NoiseTrace.Audio.Wasapi.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Reporting\NoiseTrace.Reporting.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Probe\NoiseTrace.Probe.csproj" />
+    <ProjectReference Include="..\..\tools\NoiseTrace.VerifyTool\NoiseTrace.VerifyTool.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <!-- The scripted phone of the probe tests plays the phone here as well. -->
+  <ItemGroup>
+    <Compile Include="..\NoiseTrace.Probe.Tests\TestPhone.cs;..\NoiseTrace.Probe.Tests\NativePhone.cs;..\NoiseTrace.Probe.Tests\ScriptedApp.cs" LinkBase="Phone\Shared" />
+  </ItemGroup>
+</Project>

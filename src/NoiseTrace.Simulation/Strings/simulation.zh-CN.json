@@ -1,0 +1,41 @@
+{
+  "simulation.hardware.microphone": "演示麦克风（模拟）",
+  "simulation.hardware.cpu": "模拟处理器",
+  "simulation.hardware.gpu": "模拟显卡",
+  "simulation.hardware.board": "模拟主板",
+  "simulation.hardware.memory": "模拟内存",
+  "simulation.hardware.disk": "模拟磁盘",
+  "simulation.hardware.battery": "模拟电池",
+  "simulation.hardware.system": "模拟电脑",
+
+  "simulation.device.Tower": "台式机",
+  "simulation.device.Laptop": "笔记本电脑",
+
+  "simulation.workload.Idle": "空闲",
+  "simulation.workload.Game": "游戏",
+  "simulation.workload.CpuWork": "处理器负载",
+  "simulation.workload.FullLoad": "满载",
+
+  "simulation.processing.None": "不处理",
+  "simulation.processing.AutomaticGain": "自动增益",
+  "simulation.processing.NoiseSuppression": "降噪",
+
+  "simulation.scenario.gpu-coil-whine.name": "显卡电感啸叫",
+  "simulation.scenario.gpu-coil-whine.description": "游戏反复启动和退出。8 kHz 附近的高音随显卡功耗立即出现或消失，风扇则要过一阵才有反应。",
+  "simulation.scenario.laptop-charger-buzz.name": "笔记本充电器滋滋声",
+  "simulation.scenario.laptop-charger-buzz.description": "充电器每 15 秒插拔一次，只有接通电源时才有滋滋声。",
+  "simulation.scenario.fan-resonance.name": "风扇共振",
+  "simulation.scenario.fan-resonance.description": "机箱风扇逐渐加速再减速，转到 1270 RPM 左右时侧板随之共振，嗡嗡声明显变大。",
+  "simulation.scenario.idle-hum.name": "空闲时的低频嗡声",
+  "simulation.scenario.idle-hum.description": "电脑空闲时，电源、水泵和机械硬盘各自发出稳定的低音，混在一起。",
+  "simulation.scenario.periodic-tick.name": "风扇哒哒声",
+  "simulation.scenario.periodic-tick.description": "线缆碰到处理器风扇，每转一圈响一下；风扇转得越快，响得越密。",
+  "simulation.scenario.quiet-baseline.name": "安静的电脑",
+  "simulation.scenario.quiet-baseline.description": "没有异常：风扇低速运转，房间安静，适合作为对比基准。",
+  "simulation.scenario.confounded-load.name": "各项同步变化",
+  "simulation.scenario.confounded-load.description": "显卡功耗、处理器负载和风扇转速同时升降，仅凭这些数据无法判断噪声由哪一项引起。",
+  "simulation.scenario.unrelated-tone.name": "其他设备的声音",
+  "simulation.scenario.unrelated-tone.description": "房间里另一台设备持续发出 2.4 kHz 的声音。电脑负载在变，这个声音始终不变。",
+  "simulation.scenario.external-noise.name": "环境杂音",
+  "simulation.scenario.external-noise.description": "房间里不时传来敲击等声响，电脑本身很安静。"
+}

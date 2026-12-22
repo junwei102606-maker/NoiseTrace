@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>NoiseTrace.MicProbe</RootNamespace>
+    <AssemblyName>micprobe</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <Description>Console diagnostics for microphone capture.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Audio\NoiseTrace.Audio.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Audio.Wasapi\NoiseTrace.Audio.Wasapi.csproj" />
+  </ItemGroup>
+</Project>

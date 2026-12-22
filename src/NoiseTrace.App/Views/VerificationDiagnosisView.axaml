@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.VerificationDiagnosisView"
+             x:DataType="vm:DiagnosisItem">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://NoiseTrace/Views/VerificationTemplates.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+  <!-- Three statements kept apart: how unusual it is, where it may come from, and how sure that is. -->
+  <StackPanel Spacing="10">
+    <TextBlock Classes="Subtitle Wrap" Text="{Binding Headline}" />
+    <StackPanel Spacing="6" IsVisible="{Binding HasState}">
+      <c:StatusChip Kind="{Binding Kind}" Content="{Binding StateText}" />
+      <TextBlock Classes="Body Secondary Wrap" Text="{Binding StateMeaning}" />
+    </StackPanel>
+    <TextBlock Classes="Body Secondary Wrap" IsVisible="{Binding HasSound}"><Run Text="{l:T verifyview.sound}" /><Run Text=" " /><Run Text="{Binding SoundText, Mode=OneWay}" /></TextBlock>
+
+    <StackPanel>
+      <TextBlock Classes="Heading" Text="{l:T report.sources}" />
+      <TextBlock Classes="Body Secondary Wrap" Text="{l:T verifyview.sources.none}" IsVisible="{Binding HasNoSources}" />
+      <ItemsControl ItemsSource="{Binding Sources}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:SourceRow">
+            <Grid ColumnDefinitions="*,Auto,72" ColumnSpacing="10" Margin="0,4">
+              <TextBlock Classes="Body Wrap" Text="{Binding Name}" VerticalAlignment="Center" />
+              <c:StrengthBar Grid.Column="1" Level="{Binding Level}" />
+              <TextBlock Grid.Column="2" Classes="Small Secondary Wrap" Text="{Binding LevelText}" VerticalAlignment="Center" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+    <Grid ColumnDefinitions="*,Auto,72" ColumnSpacing="10">
+      <TextBlock Classes="Body Secondary Wrap" Text="{l:T report.confidence}" VerticalAlignment="Center" />
+      <c:StrengthBar Grid.Column="1" Level="{Binding ConfidenceLevel}" />
+      <TextBlock Grid.Column="2" Classes="Small Secondary Wrap" Text="{Binding ConfidenceText}" VerticalAlignment="Center" />
+    </Grid>
+
+    <Expander Header="{l:T verifyview.tones}" IsVisible="{Binding HasTones}" HorizontalAlignment="Stretch">
+      <ItemsControl ItemsSource="{Binding Tones}" ItemTemplate="{StaticResource VerifyLine}" />
+    </Expander>
+  </StackPanel>
+</UserControl>

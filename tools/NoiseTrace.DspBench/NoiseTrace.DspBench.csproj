@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>NoiseTrace.DspBench</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <Description>Measures the processing cost of NoiseTrace.Dsp on this machine. Developer tool, not shipped.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Dsp\NoiseTrace.Dsp.csproj" />
+  </ItemGroup>
+</Project>

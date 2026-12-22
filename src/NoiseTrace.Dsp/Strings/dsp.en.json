@@ -1,0 +1,41 @@
+{
+  "dsp.health.noSignal.title": "Signal present",
+  "dsp.health.noSignal.unknown": "No audio has been received yet.",
+  "dsp.health.noSignal.ok": "The microphone is delivering a signal.",
+  "dsp.health.noSignal.detected": "The input did not change at all for {0} s. The microphone is probably muted, blocked or switched off.",
+
+  "dsp.health.levelTooLow.title": "Input level",
+  "dsp.health.levelTooLow.unknown": "Not enough audio yet to judge the level.",
+  "dsp.health.levelTooLow.ok": "The typical level is {0} dBFS.",
+  "dsp.health.levelTooLow.detected": "The typical level is only {0} dBFS. Move the microphone closer or raise the input volume, otherwise quiet noises are lost in the noise of the microphone itself.",
+
+  "dsp.health.clipping.title": "Clipping",
+  "dsp.health.clipping.unknown": "No audio has been received yet.",
+  "dsp.health.clipping.ok": "No clipping found.",
+  "dsp.health.clipping.suspected": "A few samples look clipped ({0} % of the audio). Lower the input volume if this continues.",
+  "dsp.health.clipping.detected": "The input is clipping ({0} % of the audio). This creates false tones. Lower the input volume or move the microphone away.",
+
+  "dsp.health.dcOffset.title": "DC offset",
+  "dsp.health.dcOffset.unknown": "Not enough audio yet to measure the offset.",
+  "dsp.health.dcOffset.ok": "The signal is centred (offset {0} % of full scale).",
+  "dsp.health.dcOffset.detected": "The signal has a constant offset of {0} % of full scale. The analysis removes it, but it points to a faulty or cheap input and makes clipping more likely.",
+
+  "dsp.health.bandwidthLimited.title": "Frequency range",
+  "dsp.health.bandwidthLimited.unknown": "Not enough audio yet to estimate the usable frequency range.",
+  "dsp.health.bandwidthLimited.ok": "No cut-off found; the input covers the range up to {0} kHz.",
+  "dsp.health.bandwidthLimited.suspected": "The input seems to carry little above about {0} kHz (the spectrum drops by {1} dB there). Higher noises may be missed.",
+  "dsp.health.bandwidthLimited.detected": "The input carries nothing above about {0} kHz (the spectrum drops by {1} dB there). Noises above that cannot be detected. Bluetooth microphones and voice processing are common causes.",
+
+  "dsp.health.automaticGain.title": "Automatic gain control",
+  "dsp.health.automaticGain.unknown": "Cannot be judged without a sudden change in loudness. Clap your hands once or twice to check.",
+  "dsp.health.automaticGain.ok": "The level did not drift back after {2} sudden changes in loudness; no sign of automatic gain control.",
+  "dsp.health.automaticGain.suspected": "The level drifted back by about {0} dB after {1} of {2} sudden changes in loudness. Automatic gain control may be active, which makes level comparisons unreliable.",
+  "dsp.health.automaticGain.detected": "The level drifted back by about {0} dB after {1} of {2} sudden changes in loudness. Automatic gain control is most likely active; level comparisons are unreliable until it is switched off.",
+
+  "dsp.health.noiseSuppression.title": "Noise suppression",
+  "dsp.health.noiseSuppression.unknown": "Not enough audio yet to look for noise suppression.",
+  "dsp.health.noiseSuppression.ok": "No sign of noise suppression. Some methods leave no trace, so check the microphone settings as well.",
+  "dsp.health.noiseSuppression.suspected": "Parts of the noise switch on and off unnaturally ({0} % of the spectrum cells). Noise suppression may be active and may be hiding the noise you are looking for.",
+  "dsp.health.noiseSuppression.detected": "Parts of the noise switch on and off unnaturally ({0} % of the spectrum cells). Noise suppression is most likely active and may be removing the noise you are looking for. Switch it off in the microphone settings.",
+  "dsp.health.noiseSuppression.fade": "The background noise faded by {0} dB shortly after the start, the way noise suppression does while it adapts. A device spinning down would look similar."
+}

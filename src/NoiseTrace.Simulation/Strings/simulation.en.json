@@ -1,0 +1,41 @@
+{
+  "simulation.hardware.microphone": "Demo microphone (simulated)",
+  "simulation.hardware.cpu": "Simulated processor",
+  "simulation.hardware.gpu": "Simulated graphics card",
+  "simulation.hardware.board": "Simulated mainboard",
+  "simulation.hardware.memory": "Simulated memory",
+  "simulation.hardware.disk": "Simulated disk",
+  "simulation.hardware.battery": "Simulated battery",
+  "simulation.hardware.system": "Simulated PC",
+
+  "simulation.device.Tower": "Desktop PC",
+  "simulation.device.Laptop": "Laptop",
+
+  "simulation.workload.Idle": "Idle",
+  "simulation.workload.Game": "Game",
+  "simulation.workload.CpuWork": "Processor load",
+  "simulation.workload.FullLoad": "Full load",
+
+  "simulation.processing.None": "Unprocessed",
+  "simulation.processing.AutomaticGain": "Automatic gain control",
+  "simulation.processing.NoiseSuppression": "Noise suppression",
+
+  "simulation.scenario.gpu-coil-whine.name": "Coil whine from the graphics card",
+  "simulation.scenario.gpu-coil-whine.description": "A game starts and stops. A high tone near 8 kHz comes and goes at once with GPU power, while the fans follow much later.",
+  "simulation.scenario.laptop-charger-buzz.name": "Buzzing laptop charger",
+  "simulation.scenario.laptop-charger-buzz.description": "The charger is plugged in and out every 15 seconds. The buzz is there only on mains power.",
+  "simulation.scenario.fan-resonance.name": "Fan resonance",
+  "simulation.scenario.fan-resonance.description": "A case fan speeds up and slows down again. Around 1270 RPM the side panel joins in and the hum becomes much louder.",
+  "simulation.scenario.idle-hum.name": "Hum while idle",
+  "simulation.scenario.idle-hum.description": "Power supply, pump and hard disk of an idle PC: several steady low tones that overlap.",
+  "simulation.scenario.periodic-tick.name": "Ticking fan",
+  "simulation.scenario.periodic-tick.description": "A cable touches the processor fan once per turn. The ticking gets faster when the fan speeds up.",
+  "simulation.scenario.quiet-baseline.name": "Quiet PC",
+  "simulation.scenario.quiet-baseline.description": "Nothing unusual: slow fans and a quiet room. A good reference for comparisons.",
+  "simulation.scenario.confounded-load.name": "Everything rises together",
+  "simulation.scenario.confounded-load.description": "GPU power, processor load and fan speed rise and fall at the same time, so the measurements alone cannot tell which one causes the noise.",
+  "simulation.scenario.unrelated-tone.name": "Tone from another device",
+  "simulation.scenario.unrelated-tone.description": "A steady 2.4 kHz tone comes from elsewhere in the room. The PC load changes, the tone does not.",
+  "simulation.scenario.external-noise.name": "Noises in the room",
+  "simulation.scenario.external-noise.description": "Knocks and other sounds in the room at random times. The PC itself is quiet."
+}

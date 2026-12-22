@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window">#F4F5F7</color>
+    <color name="mark">#3FD9C1</color>
+    <color name="tile">#101418</color>
+
+    <!-- Only the moment before the first frame; everything else is drawn by Compose (ui/Theme.kt). -->
+    <style name="Theme.Probe" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window</item>
+        <item name="android:colorAccent">#0B9C89</item>
+    </style>
+</resources>

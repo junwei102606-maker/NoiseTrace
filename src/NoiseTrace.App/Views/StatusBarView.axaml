@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             xmlns:sv="using:NoiseTrace.App.Services"
+             x:Class="NoiseTrace.App.Views.StatusBarView"
+             x:DataType="vm:StatusBarViewModel">
+  <!-- Only the name of the source gives way when there is little room. -->
+  <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto" ColumnSpacing="12">
+    <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding Monitor.IsRunning}">
+      <c:LevelBar x:Name="Meter" Width="96" VerticalAlignment="Center" Level="{Binding Monitor.Level.FastRmsDb}" Peak="{Binding Monitor.Level.PeakHoldDb}" IsClipping="{Binding Monitor.Level.Clipped}" />
+      <TextBlock Classes="Small Secondary Numeric" Text="{Binding LevelText}" VerticalAlignment="Center" Width="76" />
+    </StackPanel>
+    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" IsVisible="{Binding Recording.IsRecording}">
+      <Ellipse Width="8" Height="8" Fill="{DynamicResource NtCriticalBrush}" VerticalAlignment="Center" />
+      <TextBlock Classes="BodyStrong Numeric" Text="{Binding Recording.ElapsedText}" VerticalAlignment="Center" />
+      <Button x:Name="MarkButton" Classes="Compact" ToolTip.Tip="{l:T recording.mark.hint}">
+        <Button.Flyout>
+          <Flyout Placement="BottomEdgeAlignedRight">
+            <StackPanel x:Name="MarkPanel" Width="240" Spacing="8">
+              <ItemsControl ItemsSource="{Binding Recording.Markers}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="sv:MarkerChoice">
+                    <Button Classes="Ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Content="{Binding Text}" Command="{Binding Command}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Border Classes="Divider" />
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <TextBox x:Name="MarkText" MaxLength="80" Text="{Binding Recording.CustomMark}" PlaceholderText="{l:T recording.mark.custom}" AutomationProperties.Name="{l:T recording.mark.custom}" />
+                <Button Grid.Column="1" Classes="Icon" Command="{Binding Recording.MarkCustomCommand}" ToolTip.Tip="{l:T recording.mark.add}" AutomationProperties.Name="{l:T recording.mark.add}">
+                  <c:Icon Data="{StaticResource Icon.plus}" />
+                </Button>
+              </Grid>
+            </StackPanel>
+          </Flyout>
+        </Button.Flyout>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <c:Icon Data="{StaticResource Icon.flag}" Size="14" />
+          <TextBlock Text="{l:T recording.mark}" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+    </StackPanel>
+    <Button Grid.Column="2" Classes="Compact" c:WhenDisabled.Reason="{Binding Monitor.NoSoundReason}" Command="{Binding Recording.ToggleCommand}" AutomationProperties.Name="{Binding Recording.ToggleText}" IsVisible="{Binding Monitor.IsListening}" ToolTip.Tip="{l:T recording.hint}">
+      <StackPanel Orientation="Horizontal" Spacing="6">
+        <c:Icon Data="{StaticResource Icon.record}" Size="14" Foreground="{DynamicResource NtCriticalBrush}" IsVisible="{Binding !Recording.IsRecording}" />
+        <TextBlock Text="{Binding Recording.ToggleText}" VerticalAlignment="Center" />
+      </StackPanel>
+    </Button>
+    <!-- A validation goes on while the user is on another page -->
+    <Button Grid.Column="3" Classes="Compact" Command="{Binding OpenVerification}" IsVisible="{Binding ShowsVerification}" ToolTip.Tip="{l:T verifyview.sign.hint}" AutomationProperties.Name="{Binding Verification.SignText}">
+      <StackPanel Orientation="Horizontal" Spacing="6">
+        <c:Icon Data="{StaticResource Icon.clipboard-check}" Size="14" Kind="{Binding VerificationKind}" />
+        <TextBlock Classes="Numeric" Text="{Binding Verification.SignText}" VerticalAlignment="Center" />
+      </StackPanel>
+    </Button>
+    <c:StatusChip Grid.Column="4" Kind="{Binding Kind}" MaxWidth="260" ToolTip.Tip="{Binding SourceText}">
+      <TextBlock Text="{Binding SourceText}" TextTrimming="CharacterEllipsis" />
+    </c:StatusChip>
+    <Button Grid.Column="5" Classes="Compact" Command="{Binding Monitor.ToggleListeningCommand}" Content="{l:T live.start}" IsVisible="{Binding !Monitor.IsListening}" />
+    <Button Grid.Column="5" Classes="Compact" Command="{Binding Monitor.ToggleListeningCommand}" Content="{l:T live.stop}" IsVisible="{Binding Monitor.IsListening}" />
+  </Grid>
+</UserControl>

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>NoiseTrace.Engine.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Dsp\NoiseTrace.Dsp.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Analysis\NoiseTrace.Analysis.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Simulation\NoiseTrace.Simulation.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Engine\NoiseTrace.Engine.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Storage\NoiseTrace.Storage.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Audio\NoiseTrace.Audio.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Hardware\NoiseTrace.Hardware.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Text keys that sessions stored by version 0.9.0 refer to. -->
+    <EmbeddedResource Include="stored-keys-0.9.0.txt" LogicalName="stored-keys-0.9.0.txt" />
+    <EmbeddedResource Include="stored-keys-0.10.0.txt" LogicalName="stored-keys-0.10.0.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

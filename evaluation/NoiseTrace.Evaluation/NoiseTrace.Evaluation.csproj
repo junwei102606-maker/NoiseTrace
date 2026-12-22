@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>NoiseTrace.Evaluation</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <!-- build\evaluate-baseline.ps1 compiles this with the diagnosis of an older version. -->
+    <DefineConstants Condition="'$(OlderVersion)' == ''">$(DefineConstants);CURRENT</DefineConstants>
+    <!-- The locked cases are not offered while the diagnosis is worked on, so that nobody can run them by accident; only the opened half is. -->
+    <WithUnseen Condition="Exists('..\NoiseTrace.Evaluation.Unseen\NoiseTrace.Evaluation.Unseen.csproj')">true</WithUnseen>
+    <DefineConstants Condition="'$(WithUnseen)' == 'true'">$(DefineConstants);UNSEEN</DefineConstants>
+    <DefineConstants Condition="'$(WithoutLocked)' == ''">$(DefineConstants);LOCKED</DefineConstants>
+    <DefineConstants Condition="'$(OlderVersion)' != 'v0.9.0'">$(DefineConstants);TRAITS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NoiseTrace.Evaluation.Cases\NoiseTrace.Evaluation.Cases.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Evaluation.Blind\NoiseTrace.Evaluation.Blind.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Evaluation.Locked\NoiseTrace.Evaluation.Locked.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Evaluation.Everyday\NoiseTrace.Evaluation.Everyday.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Evaluation.Unseen\NoiseTrace.Evaluation.Unseen.csproj" Condition="'$(WithUnseen)' == 'true'" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Analysis\NoiseTrace.Analysis.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Dsp\NoiseTrace.Dsp.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Simulation\NoiseTrace.Simulation.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NoiseTrace.Evaluation.Tests" />
+  </ItemGroup>
+</Project>

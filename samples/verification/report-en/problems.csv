@@ -1,0 +1,10 @@
+﻿kind,checks,outcome,key,text,data,devices,packages,app_versions
+problem,storage.exports,Failed,verify.result.storage.exports.failed,… of … kinds of files could not be written or read.,with_simulated,1,1,0.13.0-sample
+problem,audio.quality,Attention,verify.result.audio.quality.quiet,The microphone is very quiet. Faint noises may be lost in its own hiss.,with_simulated,1,1,0.13.0-sample
+problem,sensors.list,Attention,verify.result.sensors.list.loadOnly,"… readings are available, but no temperature, power or fan speed. NoiseTrace can describe a noise, but will rarely be able to name the part.",with_simulated,1,1,0.12.0
+no_result,"audio.buffer, audio.capture, audio.quality",PermissionDenied,verify.run.micDenied,Windows does not let programs use the microphone.,with_simulated,1,1,0.12.0
+no_result,"audio.buffer, audio.capture, audio.quality",NotConnected,verify.run.noMicrophone,No microphone is connected.,with_simulated,1,1,0.12.0
+no_result,audio.devices,PermissionDenied,verify.result.audio.devices.denied,Windows does not let programs use the microphone.,with_simulated,1,1,0.12.0
+no_result,audio.devices,NotConnected,verify.result.audio.devices.none,No microphone is connected.,with_simulated,1,1,0.12.0
+no_result,audio.switch,NotRun,verify.result.audio.switch.skipped,You skipped this.,with_simulated,1,1,0.13.0-sample
+no_result,audio.unplug,NotRun,verify.result.audio.unplug.skipped,You skipped this.,with_simulated,1,1,0.13.0-sample

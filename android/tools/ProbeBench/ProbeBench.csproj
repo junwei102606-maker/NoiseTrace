@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Test bench for the Android app: the real probe server of NoiseTrace without the desktop application. Not shipped. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\NoiseTrace.Probe\NoiseTrace.Probe.csproj" />
+    <ProjectReference Include="..\..\..\src\NoiseTrace.Verification.Engine\NoiseTrace.Verification.Engine.csproj" />
+  </ItemGroup>
+</Project>

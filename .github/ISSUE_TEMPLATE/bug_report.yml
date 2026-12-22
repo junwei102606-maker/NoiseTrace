@@ -1,0 +1,37 @@
+name: Bug report / 问题反馈
+description: Something in NoiseTrace does not work / NoiseTrace 功能异常
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not attach raw recordings: they can contain speech. Review the .ntverify privacy preview before saving, and share only a redacted summary in this public issue.
+        请不要上传原始录音，其中可能包含谈话内容。保存 .ntverify 验证包前请检查隐私预览，公开 Issue 中只贴脱敏摘要。
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? / 实际情况与预期结果
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: NoiseTrace version / 软件版本
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Windows version, GPU, microphone / 系统版本、显卡、麦克风
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log lines / 相关日志
+      description: Check for personal information before pasting. / 粘贴前请检查是否含有个人信息。
+      render: text

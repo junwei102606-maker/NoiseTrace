@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Developer tool, not shipped. Regenerates the brand assets (PNG set, multi-resolution .ico, word-mark SVGs)
+    and the Lucide icon resource dictionary of the App. Run from the repository root:
+
+      dotnet run -project tools/NoiseTrace.AssetGen -artifacts-path .artifacts/app  (use double dashes)
+
+    Commands: all (default) | brand | icons.  Option: -preview <file.png> writes an enlarged QA sheet.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>NoiseTrace.AssetGen</RootNamespace>
+    <AssemblyName>NoiseTrace.AssetGen</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <Description>Generates NoiseTrace brand assets and the icon resource dictionary.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- SkiaSharp draws the mark; Avalonia.Fonts.Inter supplies the Inter SemiBold file used to outline the word-mark. -->
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="lucide-icons.txt" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+</Project>

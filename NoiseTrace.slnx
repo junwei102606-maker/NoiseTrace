@@ -1,0 +1,54 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NoiseTrace.Analysis/NoiseTrace.Analysis.csproj" />
+    <Project Path="src/NoiseTrace.App/NoiseTrace.App.csproj" />
+    <Project Path="src/NoiseTrace.Audio.Wasapi/NoiseTrace.Audio.Wasapi.csproj" />
+    <Project Path="src/NoiseTrace.Audio/NoiseTrace.Audio.csproj" />
+    <Project Path="src/NoiseTrace.Charts/NoiseTrace.Charts.csproj" />
+    <Project Path="src/NoiseTrace.Core/NoiseTrace.Core.csproj" />
+    <Project Path="src/NoiseTrace.Dsp/NoiseTrace.Dsp.csproj" />
+    <Project Path="src/NoiseTrace.Engine/NoiseTrace.Engine.csproj" />
+    <Project Path="src/NoiseTrace.Hardware.Windows/NoiseTrace.Hardware.Windows.csproj" />
+    <Project Path="src/NoiseTrace.Hardware/NoiseTrace.Hardware.csproj" />
+    <Project Path="src/NoiseTrace.Probe/NoiseTrace.Probe.csproj" />
+    <Project Path="src/NoiseTrace.Reporting/NoiseTrace.Reporting.csproj" />
+    <Project Path="src/NoiseTrace.Simulation/NoiseTrace.Simulation.csproj" />
+    <Project Path="src/NoiseTrace.Statistics/NoiseTrace.Statistics.csproj" />
+    <Project Path="src/NoiseTrace.Storage/NoiseTrace.Storage.csproj" />
+    <Project Path="src/NoiseTrace.Verification.Engine/NoiseTrace.Verification.Engine.csproj" />
+    <Project Path="src/NoiseTrace.Verification/NoiseTrace.Verification.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NoiseTrace.Analysis.Tests/NoiseTrace.Analysis.Tests.csproj" />
+    <Project Path="tests/NoiseTrace.App.Tests/NoiseTrace.App.Tests.csproj" />
+    <Project Path="tests/NoiseTrace.Audio.Tests/NoiseTrace.Audio.Tests.csproj" />
+    <Project Path="tests/NoiseTrace.Charts.Tests/NoiseTrace.Charts.Tests.csproj" />
+    <Project Path="tests/NoiseTrace.Core.Tests/NoiseTrace.Core.Tests.csproj" />
+    <Project Path="tests/NoiseTrace.Dsp.Tests/NoiseTrace.Dsp.Tests.csproj" />
+    <Project Path="tests/NoiseTrace.Engine.Tests/NoiseTrace.Engine.Tests.csproj" />
+    <Project Path="tests/NoiseTrace.Evaluation.Tests/NoiseTrace.Evaluation.Tests.csproj" />
+    <Project Path="tests/NoiseTrace.Hardware.Tests/NoiseTrace.Hardware.Tests.csproj" />
+    <Project Path="tests/NoiseTrace.Probe.Tests/NoiseTrace.Probe.Tests.csproj" />
+    <Project Path="tests/NoiseTrace.Reporting.Tests/NoiseTrace.Reporting.Tests.csproj" />
+    <Project Path="tests/NoiseTrace.Simulation.Tests/NoiseTrace.Simulation.Tests.csproj" />
+    <Project Path="tests/NoiseTrace.Statistics.Tests/NoiseTrace.Statistics.Tests.csproj" />
+    <Project Path="tests/NoiseTrace.Storage.Tests/NoiseTrace.Storage.Tests.csproj" />
+    <Project Path="tests/NoiseTrace.Verification.Tests/NoiseTrace.Verification.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/NoiseTrace.AssetGen/NoiseTrace.AssetGen.csproj" />
+    <Project Path="tools/NoiseTrace.ChartGallery/NoiseTrace.ChartGallery.csproj" />
+    <Project Path="tools/NoiseTrace.DspBench/NoiseTrace.DspBench.csproj" />
+    <Project Path="tools/NoiseTrace.HwProbe/NoiseTrace.HwProbe.csproj" />
+    <Project Path="tools/NoiseTrace.MicProbe/NoiseTrace.MicProbe.csproj" />
+    <Project Path="tools/NoiseTrace.VerifyTool/NoiseTrace.VerifyTool.csproj" />
+  </Folder>
+  <Folder Name="/evaluation/">
+    <Project Path="evaluation/NoiseTrace.Evaluation.Blind/NoiseTrace.Evaluation.Blind.csproj" />
+    <Project Path="evaluation/NoiseTrace.Evaluation.Cases/NoiseTrace.Evaluation.Cases.csproj" />
+    <Project Path="evaluation/NoiseTrace.Evaluation.Everyday/NoiseTrace.Evaluation.Everyday.csproj" />
+    <Project Path="evaluation/NoiseTrace.Evaluation.Locked/NoiseTrace.Evaluation.Locked.csproj" />
+    <Project Path="evaluation/NoiseTrace.Evaluation.Unseen/NoiseTrace.Evaluation.Unseen.csproj" />
+    <Project Path="evaluation/NoiseTrace.Evaluation/NoiseTrace.Evaluation.csproj" />
+  </Folder>
+</Solution>

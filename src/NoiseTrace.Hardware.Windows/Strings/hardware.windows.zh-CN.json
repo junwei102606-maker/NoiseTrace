@@ -1,0 +1,22 @@
+{
+  "hardware.windows.detail.needs_driver": "需要另行安装开源驱动 PawnIO（pawnio.eu），并以管理员身份启动 NoiseTrace。",
+  "hardware.windows.detail.needs_elevation": "已安装 PawnIO {0}，以管理员身份启动 NoiseTrace 即可读取。",
+  "hardware.windows.detail.driver_blocked": "已安装 PawnIO {0}，但 Windows 不允许打开它（错误 {1}）。",
+  "hardware.windows.detail.cpu_not_supported": "传感器库暂不支持这款处理器。",
+  "hardware.windows.detail.board_not_recognised": "这块主板的监控芯片没有提供这项数据。",
+  "hardware.windows.detail.gpu_not_reported": "显卡驱动没有提供 {0} 的这项数据。",
+  "hardware.windows.detail.gpu_group_failed": "无法打开显卡驱动接口。",
+  "hardware.windows.detail.no_gpu": "没有找到装有厂商驱动的显卡。",
+  "hardware.windows.detail.fan_percent_nvidia_only": "只有 NVIDIA 显卡能读取风扇转速百分比；驱动提供转速时，仍会显示 RPM。",
+  "hardware.windows.detail.nvml_missing": "没有找到 NVIDIA 管理库，它随 NVIDIA 显卡驱动一起安装。",
+  "hardware.windows.detail.nvml_failed": "NVIDIA 管理库启动失败（代码 {0}）。",
+  "hardware.windows.detail.no_energy_meter": "Windows 没有为这款处理器提供功耗计量。",
+  "hardware.windows.detail.no_platform_meter": "这台电脑没有整机功耗计量，可以用插座功率计测量。",
+  "hardware.windows.detail.counter_missing": "Windows 性能计数器不可用（{0}）。",
+  "hardware.windows.detail.disk_temperature_not_read": "NoiseTrace 不查询磁盘温度：查询可能唤醒休眠的硬盘，反而带来额外噪声。",
+  "hardware.windows.detail.rtss_not_running": "启动 RivaTuner Statistics Server（随 MSI Afterburner 安装）后即可显示帧率。",
+  "hardware.windows.detail.rtss_layout": "当前版本的 RivaTuner Statistics Server 使用了无法识别的数据格式。",
+  "hardware.windows.detail.no_battery": "这台电脑没有电池。",
+  "hardware.windows.detail.windows_error": "Windows 返回错误 {0}。",
+  "hardware.windows.detail.gpu_only": "目前只读取显卡。CPU 温度、机箱风扇和主板传感器还需要 PawnIO 驱动和管理员权限。"
+}

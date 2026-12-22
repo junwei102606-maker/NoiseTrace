@@ -1,0 +1,108 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Text styles (docs/DESIGN.md section 3). Apply with Classes="Body", Classes="Caption" ... on a TextBlock.
+    Scale (px / weight): Caption 11/500, Small 12/400, Body 13/400, BodyStrong 13/600, Subtitle 15/600,
+    Title 20/600, Display 28/600. Modifier classes: Numeric (tabular figures), Secondary / Muted / Accent /
+    Attention / Critical / Violet / Info (colour), Mono, Wrap.
+    Captions are upper-cased by the control or binding that supplies the text (see TextConverters.Upper).
+  -->
+  <Design.PreviewWith>
+    <Border Padding="24" Background="{DynamicResource NtSurfaceBrush}">
+      <StackPanel Spacing="8">
+        <TextBlock Classes="Display Numeric" Text="-42.7" />
+        <TextBlock Classes="Title" Text="Title 20/600" />
+        <TextBlock Classes="Subtitle" Text="Subtitle 15/600" />
+        <TextBlock Classes="BodyStrong" Text="BodyStrong 13/600" />
+        <TextBlock Classes="Body" Text="Body 13/400" />
+        <TextBlock Classes="Small" Text="Small 12/400" />
+        <TextBlock Classes="Caption" Text="CAPTION 11/500" />
+      </StackPanel>
+    </Border>
+  </Design.PreviewWith>
+
+  <Style Selector="TextBlock.Caption">
+    <Setter Property="FontSize" Value="{DynamicResource NtFontSizeCaption}" />
+    <Setter Property="FontWeight" Value="{StaticResource NtFontWeightMedium}" />
+    <Setter Property="LetterSpacing" Value="{DynamicResource NtCaptionLetterSpacing}" />
+    <Setter Property="Foreground" Value="{DynamicResource NtTextSecondaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.Small">
+    <Setter Property="FontSize" Value="{StaticResource NtFontSizeSmall}" />
+    <Setter Property="FontWeight" Value="{StaticResource NtFontWeightRegular}" />
+  </Style>
+  <Style Selector="TextBlock.Body">
+    <Setter Property="FontSize" Value="{StaticResource NtFontSizeBody}" />
+    <Setter Property="FontWeight" Value="{StaticResource NtFontWeightRegular}" />
+  </Style>
+  <Style Selector="TextBlock.BodyStrong">
+    <Setter Property="FontSize" Value="{StaticResource NtFontSizeBody}" />
+    <Setter Property="FontWeight" Value="{StaticResource NtFontWeightSemibold}" />
+  </Style>
+  <Style Selector="TextBlock.Subtitle">
+    <Setter Property="FontSize" Value="{StaticResource NtFontSizeSubtitle}" />
+    <Setter Property="FontWeight" Value="{StaticResource NtFontWeightSemibold}" />
+  </Style>
+  <Style Selector="TextBlock.Title">
+    <Setter Property="FontSize" Value="{StaticResource NtFontSizeTitle}" />
+    <Setter Property="FontWeight" Value="{StaticResource NtFontWeightSemibold}" />
+    <Setter Property="LetterSpacing" Value="-0.2" />
+  </Style>
+  <Style Selector="TextBlock.Display">
+    <Setter Property="FontSize" Value="{StaticResource NtFontSizeDisplay}" />
+    <Setter Property="FontWeight" Value="{StaticResource NtFontWeightSemibold}" />
+    <Setter Property="LetterSpacing" Value="-0.4" />
+    <Setter Property="FontFeatures" Value="tnum" />
+  </Style>
+
+  <!-- Wrapping prose gets the 1.35 line height; single-line labels keep the natural one so they centre in controls. -->
+  <Style Selector="TextBlock.Wrap">
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.Wrap.Body, TextBlock.Wrap.BodyStrong">
+    <Setter Property="LineHeight" Value="{StaticResource NtLineHeightBody}" />
+  </Style>
+  <Style Selector="TextBlock.Wrap.Small">
+    <Setter Property="LineHeight" Value="{StaticResource NtLineHeightSmall}" />
+  </Style>
+  <Style Selector="TextBlock.Wrap.Subtitle">
+    <Setter Property="LineHeight" Value="{StaticResource NtLineHeightSubtitle}" />
+  </Style>
+
+  <!-- Modifiers -->
+  <Style Selector="TextBlock.Numeric">
+    <Setter Property="FontFeatures" Value="tnum" />
+  </Style>
+  <Style Selector="TextBlock.Mono">
+    <Setter Property="FontFamily" Value="{StaticResource NtMonoFontFamily}" />
+  </Style>
+  <Style Selector="TextBlock.Primary">
+    <Setter Property="Foreground" Value="{DynamicResource NtTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.Secondary">
+    <Setter Property="Foreground" Value="{DynamicResource NtTextSecondaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.Muted">
+    <Setter Property="Foreground" Value="{DynamicResource NtTextMutedBrush}" />
+  </Style>
+  <Style Selector="TextBlock.Accent">
+    <Setter Property="Foreground" Value="{DynamicResource NtAccentBrush}" />
+  </Style>
+  <Style Selector="TextBlock.Violet">
+    <Setter Property="Foreground" Value="{DynamicResource NtVioletBrush}" />
+  </Style>
+  <Style Selector="TextBlock.Attention">
+    <Setter Property="Foreground" Value="{DynamicResource NtAttentionBrush}" />
+  </Style>
+  <Style Selector="TextBlock.Critical">
+    <Setter Property="Foreground" Value="{DynamicResource NtCriticalBrush}" />
+  </Style>
+  <Style Selector="TextBlock.Info">
+    <Setter Property="Foreground" Value="{DynamicResource NtInfoBrush}" />
+  </Style>
+
+  <!-- Same classes on selectable text. -->
+  <Style Selector="SelectableTextBlock">
+    <Setter Property="SelectionBrush" Value="{DynamicResource NtSelectionBrush}" />
+  </Style>
+</Styles>

@@ -1,0 +1,21 @@
+{
+  "charts.paused": "Frozen",
+  "charts.noData": "No data",
+  "charts.trace.live": "Live",
+  "charts.trace.peakHold": "Peak hold",
+  "charts.trace.average": "Average",
+  "charts.trace.reference": "Reference",
+  "charts.clipping": "Too loud",
+  "charts.level.rms": "Average",
+  "charts.level.peak": "Peak",
+  "charts.bars.difference": "Difference",
+  "charts.scatter.trend": "Trend",
+  "charts.scatter.points": "{0} points",
+  "charts.heatmap.estimate": "Estimated from {0} measured points, not measured everywhere",
+  "charts.heatmap.estimated": "estimated",
+  "charts.heatmap.noField": "The area in between can be estimated from two measured points on",
+  "charts.selection": "Selection",
+  "charts.legend.more": "+{0} more",
+  "charts.notMeasured": "not measured",
+  "charts.band": "Focus band"
+}

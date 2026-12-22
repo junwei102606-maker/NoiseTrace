@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>NoiseTrace.Verification.Engine</RootNamespace>
+    <Description>Validation centre: the checks themselves and the runner that carries them out.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Verification\NoiseTrace.Verification.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Dsp\NoiseTrace.Dsp.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Audio\NoiseTrace.Audio.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Engine\NoiseTrace.Engine.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Hardware\NoiseTrace.Hardware.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Reporting\NoiseTrace.Reporting.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Probe\NoiseTrace.Probe.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NoiseTrace.Verification.Tests" />
+  </ItemGroup>
+</Project>

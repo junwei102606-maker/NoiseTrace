@@ -1,0 +1,41 @@
+{
+  "dsp.health.noSignal.title": "是否有信号",
+  "dsp.health.noSignal.unknown": "尚未收到音频。",
+  "dsp.health.noSignal.ok": "麦克风信号正常。",
+  "dsp.health.noSignal.detected": "输入连续 {0} 秒毫无变化，麦克风可能已静音、被禁用或被其他程序拦截。",
+
+  "dsp.health.levelTooLow.title": "输入音量",
+  "dsp.health.levelTooLow.unknown": "音频时长不足，暂时无法判断音量。",
+  "dsp.health.levelTooLow.ok": "典型音量为 {0} dBFS。",
+  "dsp.health.levelTooLow.detected": "典型音量仅 {0} dBFS。请将麦克风靠近声源或调高输入音量，否则微弱的异响会被麦克风自身的底噪淹没。",
+
+  "dsp.health.clipping.title": "削波",
+  "dsp.health.clipping.unknown": "尚未收到音频。",
+  "dsp.health.clipping.ok": "未发现削波。",
+  "dsp.health.clipping.suspected": "有少量采样疑似削波（占 {0}%）。如持续出现，请调低输入音量。",
+  "dsp.health.clipping.detected": "输入信号已削波（占 {0}%），会产生并不存在的音调。请调低输入音量，或让麦克风离声源远一些。",
+
+  "dsp.health.dcOffset.title": "直流偏移",
+  "dsp.health.dcOffset.unknown": "音频时长不足，暂时无法测量偏移。",
+  "dsp.health.dcOffset.ok": "信号居中（偏移为满刻度的 {0}%）。",
+  "dsp.health.dcOffset.detected": "信号存在固定偏移，为满刻度的 {0}%。分析时会将其滤除，但这通常说明输入设备质量较差或有故障，也更容易削波。",
+
+  "dsp.health.bandwidthLimited.title": "频率范围",
+  "dsp.health.bandwidthLimited.unknown": "音频时长不足，暂时无法估计可用的频率范围。",
+  "dsp.health.bandwidthLimited.ok": "未发现频率截止，输入可覆盖至 {0} kHz。",
+  "dsp.health.bandwidthLimited.suspected": "约 {0} kHz 以上的信号似乎很少（频谱在此处下降 {1} dB），可能会漏掉更高频的异响。",
+  "dsp.health.bandwidthLimited.detected": "约 {0} kHz 以上没有信号（频谱在此处下降 {1} dB），无法检测更高频的异响。常见原因是使用了蓝牙麦克风或开启了语音处理。",
+
+  "dsp.health.automaticGain.title": "自动增益",
+  "dsp.health.automaticGain.unknown": "需要出现音量突变才能判断。拍一两下手即可检查。",
+  "dsp.health.automaticGain.ok": "{2} 次音量突变后都保持稳定，未发现自动增益的迹象。",
+  "dsp.health.automaticGain.suspected": "{2} 次音量突变中有 {1} 次在突变后又回调了约 {0} dB，可能开启了自动增益，音量对比结果不可靠。",
+  "dsp.health.automaticGain.detected": "{2} 次音量突变中有 {1} 次在突变后又回调了约 {0} dB，很可能开启了自动增益。关闭之前，音量对比结果不可靠。",
+
+  "dsp.health.noiseSuppression.title": "降噪处理",
+  "dsp.health.noiseSuppression.unknown": "音频时长不足，暂时无法判断是否有降噪处理。",
+  "dsp.health.noiseSuppression.ok": "未发现降噪处理的迹象。有些降噪方式不留痕迹，建议同时检查麦克风设置。",
+  "dsp.health.noiseSuppression.suspected": "部分噪声的通断不自然（占频谱单元的 {0}%），可能开启了降噪，您要找的异响可能因此被掩盖。",
+  "dsp.health.noiseSuppression.detected": "部分噪声的通断不自然（占频谱单元的 {0}%），很可能开启了降噪，您要找的异响可能已被滤除。请在麦克风设置中将其关闭。",
+  "dsp.health.noiseSuppression.fade": "开始后不久背景噪声下降了 {0} dB，与降噪算法自适应时的表现一致；设备停转也可能出现类似现象。"
+}

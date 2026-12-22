@@ -1,0 +1,151 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:NoiseTrace.App.ViewModels"
+        xmlns:c="using:NoiseTrace.App.Controls"
+        xmlns:l="using:NoiseTrace.App.Localization"
+        xmlns:vw="using:NoiseTrace.App.Views"
+        x:Class="NoiseTrace.App.Views.MainWindow"
+        x:DataType="vm:ShellViewModel"
+        Title="NoiseTrace"
+        Icon="/Assets/noisetrace.ico"
+        MinWidth="900" MinHeight="560"
+        Width="1360" Height="840"
+        WindowStartupLocation="CenterScreen">
+  <Panel>
+    <Grid ColumnDefinitions="Auto,*">
+
+      <!-- Navigation rail -->
+      <Border Width="{Binding RailWidth}" BorderBrush="{DynamicResource NtBorderBrush}" BorderThickness="0,0,1,0">
+        <Grid RowDefinitions="Auto,*,Auto" Margin="8,0">
+          <StackPanel Orientation="Horizontal" Height="48" Margin="7,0,0,0" Spacing="10">
+            <Image Source="/Assets/Brand/logo-mark-64.png" Width="24" Height="24" RenderOptions.BitmapInterpolationMode="HighQuality" />
+            <TextBlock VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold" LetterSpacing="-0.2" IsVisible="{Binding IsExpanded}"><Run Text="Noise" /><Run Text="Trace" Foreground="{DynamicResource NtAccentBrush}" /></TextBlock>
+          </StackPanel>
+          <ItemsControl Grid.Row="1" ItemsSource="{Binding Items}" Margin="0,8,0,0">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="2" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:NavItem">
+                <Button Classes="Nav" Classes.Selected="{Binding IsSelected}"
+                        Command="{Binding $parent[Window].((vm:ShellViewModel)DataContext).OpenCommand}" CommandParameter="{Binding}"
+                        ToolTip.Tip="{Binding Hint}" ToolTip.Placement="Right"
+                        AutomationProperties.Name="{Binding Title}">
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <c:Icon Data="{Binding Icon}" Size="20" />
+                    <TextBlock Text="{Binding Title}" VerticalAlignment="Center"
+                               IsVisible="{Binding $parent[Window].((vm:ShellViewModel)DataContext).IsExpanded}" />
+                  </StackPanel>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <StackPanel Grid.Row="2" Spacing="2" Margin="0,0,0,8">
+            <Button Classes="Nav" Classes.Selected="{Binding SettingsItem.IsSelected}"
+                    Command="{Binding OpenCommand}" CommandParameter="{Binding SettingsItem}"
+                    ToolTip.Tip="{Binding SettingsItem.Hint}" ToolTip.Placement="Right"
+                    AutomationProperties.Name="{Binding SettingsItem.Title}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <c:Icon Data="{Binding SettingsItem.Icon}" Size="20" />
+                <TextBlock Text="{Binding SettingsItem.Title}" VerticalAlignment="Center" IsVisible="{Binding IsExpanded}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="Nav" Command="{Binding ToggleRailCommand}" IsVisible="{Binding CanToggleRail}" ToolTip.Tip="{l:T shell.toggleRail}" ToolTip.Placement="Right"
+                    AutomationProperties.Name="{l:T shell.toggleRail}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <c:Icon Data="{StaticResource Icon.panel-left}" Size="20" />
+                <TextBlock Text="{l:T shell.collapse}" VerticalAlignment="Center" IsVisible="{Binding IsExpanded}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Grid Grid.Column="1" RowDefinitions="48,Auto,*">
+        <!-- Top bar -->
+        <Border BorderBrush="{DynamicResource NtBorderBrush}" BorderThickness="0,0,0,1" Padding="24,0,16,0">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+            <TextBlock Classes="Subtitle" Text="{Binding PageTitle}" VerticalAlignment="Center" />
+            <ContentControl Grid.Column="1" x:Name="StatusHost" HorizontalAlignment="Right" VerticalAlignment="Center" />
+          </Grid>
+        </Border>
+        <vw:DemoBarView x:Name="DemoBar" Grid.Row="1" />
+        <ContentControl x:Name="PageHost" Grid.Row="2" />
+      </Grid>
+    </Grid>
+
+    <!-- Toast -->
+    <c:InfoBar x:Name="Toast" AutomationProperties.LiveSetting="Polite" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="24" MaxWidth="420"
+               Kind="{Binding ToastKind}" Message="{Binding ToastMessage}"
+               IsVisible="{Binding ToastMessage, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <Button Content="{Binding ToastActionText}" Command="{Binding RunToastActionCommand}" IsVisible="{Binding ToastActionText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    </c:InfoBar>
+
+    <!-- Shown while files are dragged over the window -->
+    <Panel x:Name="DropHint" IsVisible="False" IsHitTestVisible="False" Background="{DynamicResource NtScrimBrush}">
+      <Border Margin="12" BorderBrush="{DynamicResource NtAccentBrush}" BorderThickness="2" CornerRadius="6" />
+      <Border Background="{DynamicResource NtSurfaceBrush}" BorderBrush="{DynamicResource NtBorderStrongBrush}" BorderThickness="1"
+              CornerRadius="6" Padding="32,24" HorizontalAlignment="Center" VerticalAlignment="Center" BoxShadow="{DynamicResource NtPopupShadow}">
+        <StackPanel Spacing="8">
+          <c:Icon Data="{StaticResource Icon.folder-open}" Size="32" Foreground="{DynamicResource NtAccentBrush}" HorizontalAlignment="Center" />
+          <TextBlock Classes="Subtitle" Text="{l:T files.dropHint}" TextAlignment="Center" />
+          <TextBlock Classes="Body Secondary" Text="{l:T files.private}" TextAlignment="Center" />
+        </StackPanel>
+      </Border>
+    </Panel>
+
+    <!-- Shortcut help -->
+    <Panel IsVisible="{Binding IsShortcutHelpOpen}" Background="{DynamicResource NtScrimBrush}" x:Name="ShortcutScrim" KeyboardNavigation.TabNavigation="Cycle">
+      <Border Background="{DynamicResource NtSurfaceBrush}" BorderBrush="{DynamicResource NtBorderStrongBrush}" BorderThickness="1"
+              CornerRadius="6" Padding="24" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center"
+              BoxShadow="{DynamicResource NtPopupShadow}">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="Subtitle" Text="{l:T shortcuts.title}" />
+          <ItemsControl x:Name="ShortcutList">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ShortcutInfo">
+                <Grid ColumnDefinitions="*,Auto" Height="28">
+                  <TextBlock Classes="Body" Text="{Binding Text}" VerticalAlignment="Center" />
+                  <Border Grid.Column="1" Background="{DynamicResource NtControlBrush}" CornerRadius="3" Padding="8,2" VerticalAlignment="Center">
+                    <TextBlock Classes="Small Numeric" Text="{Binding Keys}" />
+                  </Border>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button Content="{l:T common.close}" Command="{Binding ToggleShortcutHelpCommand}" HorizontalAlignment="Right" />
+        </StackPanel>
+      </Border>
+    </Panel>
+
+    <!-- Dialog -->
+    <Panel x:Name="DialogScrim" KeyboardNavigation.TabNavigation="Cycle" IsVisible="{Binding Dialog, Converter={x:Static ObjectConverters.IsNotNull}}" Background="{DynamicResource NtScrimBrush}">
+      <ContentControl Content="{Binding Dialog}" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <ContentControl.ContentTemplate>
+          <DataTemplate x:DataType="vm:DialogViewModel">
+            <Border Background="{DynamicResource NtSurfaceBrush}" BorderBrush="{DynamicResource NtBorderStrongBrush}" BorderThickness="1"
+                    CornerRadius="6" Padding="24" Width="460" BoxShadow="{DynamicResource NtPopupShadow}">
+              <StackPanel Spacing="12">
+                <TextBlock Classes="Subtitle Wrap" Text="{Binding Title}" />
+                <TextBlock Classes="Body Secondary Wrap" Text="{Binding Message}" />
+                <Expander Header="{l:T common.details}" HorizontalAlignment="Stretch"
+                          IsVisible="{Binding Details, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                  <ScrollViewer MaxHeight="180">
+                    <SelectableTextBlock Text="{Binding Details}" FontFamily="{StaticResource NtMonoFontFamily}" FontSize="12" TextWrapping="Wrap" />
+                  </ScrollViewer>
+                </Expander>
+                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,8,0,0">
+                  <Button Content="{Binding CancelText}" Command="{Binding CancelCommand}" IsVisible="{Binding HasCancel}" IsCancel="True" />
+                  <Button Classes="Primary" Content="{Binding ConfirmText}" Command="{Binding ConfirmCommand}" IsVisible="{Binding IsPlain}" />
+                  <Button Classes="Danger" Content="{Binding ConfirmText}" Command="{Binding ConfirmCommand}" IsVisible="{Binding IsDanger}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ContentControl.ContentTemplate>
+      </ContentControl>
+    </Panel>
+  </Panel>
+</Window>

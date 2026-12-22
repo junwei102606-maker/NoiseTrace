@@ -1,0 +1,101 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:ch="using:NoiseTrace.Charts"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.MapView"
+             x:DataType="vm:MapViewModel">
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="vm:Choice">
+      <TextBlock Text="{Binding Text}" ToolTip.Tip="{Binding Text}" TextTrimming="CharacterEllipsis" />
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <Grid ColumnDefinitions="*,360" ColumnSpacing="12" Margin="16">
+    <!-- Drawing -->
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+      <WrapPanel ItemSpacing="8" LineSpacing="8">
+        <ComboBox Width="180" ItemsSource="{Binding Layouts}" SelectedItem="{Binding Layout}" IsEnabled="{Binding CanChangeLayout}" c:WhenDisabled.Reason="{l:T map.layout.busy}" AutomationProperties.Name="{l:T map.layout}" />
+        <ComboBox Width="220" ItemsSource="{Binding Targets}" SelectedItem="{Binding Target}" AutomationProperties.Name="{l:T map.target}" ToolTip.Tip="{l:T map.target}" />
+        <Button Content="{l:T live.start}" Command="{Binding Monitor.ToggleListeningCommand}" IsVisible="{Binding !Monitor.IsListening}" />
+        <Button Classes="Primary" Content="{l:T map.finish}" Command="{Binding FinishCommand}" IsVisible="{Binding IsSession}" IsEnabled="{Binding CanFinish}" c:WhenDisabled.Reason="{l:T map.busy}" />
+        <Button Content="{l:T map.startOver}" Command="{Binding StartOverCommand}" IsVisible="{Binding IsSession}" />
+      </WrapPanel>
+      <c:Section Grid.Row="1" Classes="Flush">
+        <Panel>
+          <ch:HeatMapView AutomationProperties.Name="{l:T nav.map}" x:Name="HeatMap" Margin="8" DeviceLayout="{Binding Drawing}" Points="{Binding Points}" SelectedId="{Binding SelectedId, Mode=TwoWay}" Caption="{Binding Caption}" />
+          <TextBlock Classes="Body Secondary Wrap" Text="{l:T map.custom.hint}" IsVisible="{Binding HasNoPositions}" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="280" TextAlignment="Center" IsHitTestVisible="False" />
+        </Panel>
+      </c:Section>
+      <TextBlock Grid.Row="2" Classes="Small Muted Wrap" Text="{l:T map.estimate}" />
+    </Grid>
+
+    <!-- Steps and results -->
+    <ScrollViewer Grid.Column="1">
+      <StackPanel Spacing="12">
+        <c:Section IsVisible="{Binding HasResult}">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="Subtitle Wrap" Text="{Binding ResultText}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Classes="Small Secondary" Text="{l:T report.confidence}" VerticalAlignment="Center" />
+              <c:StrengthBar Level="{Binding ConfidenceLevelValue}" />
+              <TextBlock Classes="Small" Text="{Binding ConfidenceText}" VerticalAlignment="Center" />
+            </StackPanel>
+            <ItemsControl ItemsSource="{Binding Warnings}" IsVisible="{Binding HasWarnings}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <c:InfoBar Kind="Attention" Message="{Binding}" Margin="0,4,0,0" x:CompileBindings="False" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </c:Section>
+
+        <c:Section IsVisible="{Binding IsMeasuring}">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="BodyStrong Wrap" Text="{Binding MeasureText}" />
+            <ProgressBar Minimum="0" Maximum="100" Value="{Binding MeasureProgress}" HorizontalAlignment="Stretch" />
+            <Button Content="{l:T common.cancel}" Command="{Binding CancelMeasureCommand}" HorizontalAlignment="Left" />
+          </StackPanel>
+        </c:Section>
+
+        <c:Section Header="{l:T map.positions}" Description="{l:T map.positions.hint}">
+          <ItemsControl ItemsSource="{Binding Positions}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:PositionItem">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,5">
+                  <StackPanel Spacing="2" VerticalAlignment="Center">
+                    <TextBlock Classes="Body Wrap" Text="{Binding Name}" />
+                    <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsMeasured}">
+                      <TextBlock Classes="Small Secondary Numeric" Text="{Binding Value}" />
+                      <TextBlock Classes="Small Accent Numeric" Text="{Binding RankText}" />
+                    </StackPanel>
+                    <TextBlock Classes="Small Attention Wrap" Text="{Binding Note}" IsVisible="{Binding Note, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  </StackPanel>
+                  <Button Grid.Column="1" Classes="Compact" VerticalAlignment="Center" MinWidth="72"
+                          Command="{Binding $parent[UserControl].((vm:MapViewModel)DataContext).MeasureCommand}" CommandParameter="{Binding}"
+                          c:WhenDisabled.Reason="{Binding $parent[UserControl].((vm:MapViewModel)DataContext).MeasureReason}">
+                    <Panel>
+                      <TextBlock Text="{l:T map.measure}" IsVisible="{Binding !IsMeasured}" />
+                      <TextBlock Text="{l:T map.again}" IsVisible="{Binding IsMeasured}" />
+                    </Panel>
+                  </Button>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </c:Section>
+
+        <c:Section Header="{l:T map.tips}">
+          <StackPanel Spacing="6">
+            <TextBlock Classes="Small Secondary Wrap" Text="{l:T map.tip.distance}" />
+            <TextBlock Classes="Small Secondary Wrap" Text="{l:T map.tip.load}" />
+            <TextBlock Classes="Small Secondary Wrap" Text="{l:T map.tip.repeat}" />
+            <TextBlock Classes="Small Secondary Wrap" Text="{l:T map.tip.outside}" />
+          </StackPanel>
+        </c:Section>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

@@ -1,0 +1,107 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:ch="using:NoiseTrace.Charts"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             xmlns:vw="using:NoiseTrace.App.Views"
+             x:Class="NoiseTrace.App.Views.SpectrumPage"
+             x:DataType="vm:SpectrumViewModel">
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="vm:Choice">
+      <TextBlock Text="{Binding Text}" />
+    </DataTemplate>
+  </UserControl.DataTemplates>
+  <UserControl.Styles>
+    <Style Selector="StackPanel.Field > TextBlock">
+      <Setter Property="FontSize" Value="{StaticResource NtFontSizeSmall}" />
+      <Setter Property="Foreground" Value="{DynamicResource NtTextSecondaryBrush}" />
+    </Style>
+    <Style Selector="StackPanel.Field">
+      <Setter Property="Spacing" Value="4" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*" Margin="16" RowSpacing="12">
+    <StackPanel Spacing="8">
+      <WrapPanel ItemSpacing="8" LineSpacing="8">
+        <ToggleButton Content="{l:T spectrum.peakHold}" IsChecked="{Binding PeakHold}" ToolTip.Tip="{l:T spectrum.peakHold.hint}" />
+        <ToggleButton Content="{l:T spectrum.band}" IsChecked="{Binding HasBand}" ToolTip.Tip="{l:T spectrum.band.hint}" />
+        <ToggleButton Content="{l:T live.freeze}" IsChecked="{Binding Monitor.IsPaused}" IsEnabled="{Binding Monitor.IsListening}" ToolTip.Tip="{l:T live.freeze.hint}" c:WhenDisabled.Reason="{Binding Monitor.NoSoundReason}" />
+        <Button Content="{l:T spectrum.resetZoom}" Command="{Binding ResetZoomCommand}" c:WhenDisabled.Reason="{l:T spectrum.resetZoom.none}" />
+        <ToggleButton IsChecked="{Binding ShowsOptions}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <c:Icon Data="{StaticResource Icon.sliders}" />
+            <TextBlock Text="{l:T spectrum.options}" VerticalAlignment="Center" />
+          </StackPanel>
+        </ToggleButton>
+        <Button Classes="Icon" Click="OnSavePicture" IsEnabled="{Binding Monitor.IsListening}" c:WhenDisabled.Reason="{Binding Monitor.NoSoundReason}" ToolTip.Tip="{l:T chart.saveAll}" AutomationProperties.Name="{l:T chart.saveAll}">
+          <c:Icon Data="{StaticResource Icon.camera}" />
+        </Button>
+        <vw:ChartHelp />
+      </WrapPanel>
+      <WrapPanel ItemSpacing="12" LineSpacing="8" IsVisible="{Binding ShowsOptions}">
+        <StackPanel Classes="Field">
+          <TextBlock Text="{l:T spectrum.option.fft}" />
+          <ComboBox Width="104" AutomationProperties.Name="{l:T spectrum.option.fft}" ToolTip.Tip="{l:T settings.fft.hint}" ItemsSource="{Binding FftSizes}" SelectedItem="{Binding FftSize}" />
+        </StackPanel>
+        <StackPanel Classes="Field">
+          <TextBlock Text="{l:T spectrum.option.window}" />
+          <ComboBox Width="168" AutomationProperties.Name="{l:T spectrum.option.window}" ToolTip.Tip="{l:T settings.window.hint}" ItemsSource="{Binding Windows}" SelectedItem="{Binding Window}" />
+        </StackPanel>
+        <StackPanel Classes="Field">
+          <TextBlock Text="{l:T settings.smoothing}" />
+          <ComboBox Width="96" AutomationProperties.Name="{l:T settings.smoothing}" ToolTip.Tip="{l:T settings.smoothing.hint}" ItemsSource="{Binding Smoothings}" SelectedItem="{Binding Smoothing}" />
+        </StackPanel>
+        <StackPanel Classes="Field">
+          <TextBlock Text="{l:T settings.scale}" />
+          <ComboBox Width="128" AutomationProperties.Name="{l:T settings.scale}" ToolTip.Tip="{l:T settings.scale.hint}" ItemsSource="{Binding Scales}" SelectedItem="{Binding Scale}" />
+        </StackPanel>
+        <StackPanel Classes="Field">
+          <TextBlock Text="{l:T settings.colormap}" />
+          <ComboBox Width="120" AutomationProperties.Name="{l:T settings.colormap}" ItemsSource="{Binding Colormaps}" SelectedItem="{Binding Colormap}" />
+        </StackPanel>
+        <StackPanel Classes="Field">
+          <TextBlock Text="{l:T spectrum.span}" />
+          <ComboBox Width="96" AutomationProperties.Name="{l:T spectrum.span}" ItemsSource="{Binding WaterfallSpans}" SelectedItem="{Binding WaterfallSpan}" />
+        </StackPanel>
+      </WrapPanel>
+    </StackPanel>
+
+    <c:Section Grid.Row="1" IsVisible="{Binding !Monitor.IsListening}">
+      <c:EmptyState Icon="{StaticResource Icon.audio-lines}" Title="{l:T live.empty.title}" Message="{l:T live.empty.text}">
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+          <Button Classes="Primary Large" Content="{l:T live.start}" Command="{Binding Monitor.ToggleListeningCommand}" />
+          <Button Classes="Large" Content="{l:T live.usePhone}" Command="{Binding UsePhoneCommand}" />
+          <Button Classes="Large" Content="{l:T demo.enter}" Command="{Binding Demo.EnterCommand}" />
+        </StackPanel>
+      </c:EmptyState>
+    </c:Section>
+
+    <Grid x:Name="Charts" Grid.Row="1" RowDefinitions="3*,2*" ColumnDefinitions="3*,2*" RowSpacing="12" ColumnSpacing="12" IsVisible="{Binding Monitor.IsListening}">
+      <c:Section Grid.ColumnSpan="2" Classes="Flush">
+        <ch:SpectrumView AutomationProperties.Name="{l:T help.spectrum}" Source="{Binding Monitor.Spectrum}"
+                         IsPaused="{Binding Monitor.IsPaused}"
+                         FrequencyScale="{Binding FrequencyScale}"
+                         MaxFrequency="{Binding Monitor.NyquistHz}"
+                         FloorDb="{Binding FloorDb}" CeilingDb="{Binding CeilingDb}"
+                         ViewMinHz="{Binding ViewMinHz, Mode=TwoWay}" ViewMaxHz="{Binding ViewMaxHz, Mode=TwoWay}"
+                         BandLowHz="{Binding BandLowHz, Mode=TwoWay}" BandHighHz="{Binding BandHighHz, Mode=TwoWay}"
+                         ShowPeakHold="{Binding PeakHold}" PeakLabelCount="8" />
+      </c:Section>
+      <c:Section Grid.Row="1" Classes="Flush">
+        <ch:WaterfallView AutomationProperties.Name="{l:T help.waterfall}" Source="{Binding Monitor.Spectrum}"
+                          IsPaused="{Binding Monitor.IsPaused}"
+                          FrequencyScale="{Binding FrequencyScale}"
+                          MaxFrequency="{Binding Monitor.NyquistHz}"
+                          FloorDb="{Binding FloorDb}" CeilingDb="{Binding CeilingDb}"
+                          ViewMinHz="{Binding ViewMinHz, Mode=TwoWay}" ViewMaxHz="{Binding ViewMaxHz, Mode=TwoWay}"
+                          ColorMap="{Binding ColorMapKind}" WindowSeconds="{Binding WaterfallSeconds}" />
+      </c:Section>
+      <c:Section Grid.Row="1" Grid.Column="1" Classes="Flush">
+        <ch:BandBarsView AutomationProperties.Name="{l:T spectrum.bands}" Source="{Binding Monitor.BandLevels}" Bands="{Binding Monitor.Bands}" IsPaused="{Binding Monitor.IsPaused}"
+                         FloorDb="{Binding FloorDb}" CeilingDb="{Binding CeilingDb}" />
+      </c:Section>
+    </Grid>
+  </Grid>
+</UserControl>

@@ -1,0 +1,107 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:vw="using:NoiseTrace.App.Views"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.DevicesView"
+             x:DataType="vm:DevicesViewModel">
+  <TabControl SelectedIndex="{Binding Tab}" Margin="24,12,0,0" Padding="0">
+  <TabItem Header="{l:T devices.tab.pc}">
+  <ScrollViewer>
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,16,24,24" MaxWidth="1400">
+      <StackPanel Spacing="12">
+        <c:InfoBar Title="{l:T verifyview.overview}" Message="{l:T verifyview.devices.text}">
+          <Button Content="{l:T verifyview.devices.open}" Command="{Binding CheckPcCommand}" />
+        </c:InfoBar>
+        <c:Section Header="{l:T devices.microphones}" Description="{l:T devices.microphones.hint}">
+          <c:Section.Actions>
+            <Button Classes="Compact" Content="{l:T live.openSound}" Command="{Binding Monitor.OpenSoundSettingsCommand}" />
+          </c:Section.Actions>
+          <StackPanel>
+            <TextBlock Classes="Body Secondary Wrap" Text="{l:T devices.microphones.none}" IsVisible="{Binding HasNoMicrophone}" />
+            <ItemsControl ItemsSource="{Binding Microphones}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:MicrophoneItem">
+                  <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,8" Opacity="{Binding Opacity}">
+                    <c:Icon Data="{StaticResource Icon.mic}" Foreground="{DynamicResource NtTextSecondaryBrush}" Margin="0,2,12,0" VerticalAlignment="Top" />
+                    <StackPanel Grid.Column="1" Spacing="2">
+                      <TextBlock Classes="Body Wrap" Text="{Binding Name}" />
+                      <TextBlock Classes="Small Secondary Wrap Numeric" Text="{Binding Detail}" />
+                      <TextBlock Classes="Small Attention Wrap" Text="{l:T devices.effects}" IsVisible="{Binding HasEffects}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Top">
+                      <c:StatusChip Kind="Accent" Content="{l:T devices.default}" IsVisible="{Binding IsDefault}" />
+                      <c:StatusChip Content="{l:T devices.disconnected}" IsVisible="{Binding IsMissing}" />
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </c:Section>
+
+        <c:Section Header="{l:T devices.missing}" Description="{l:T devices.missing.hint}" IsVisible="{Binding HasMissing}">
+          <ItemsControl ItemsSource="{Binding Missing}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:MissingSensor">
+                <Grid ColumnDefinitions="170,*" Margin="0,6">
+                  <TextBlock Classes="Body Wrap" Text="{Binding Name}" />
+                  <StackPanel Grid.Column="1" Spacing="2">
+                    <TextBlock Classes="Body Secondary Wrap" Text="{Binding Reason}" />
+                    <TextBlock Classes="Small Muted Wrap" Text="{Binding Hint}" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </c:Section>
+      </StackPanel>
+
+      <c:Section Grid.Column="1" Header="{l:T devices.sensors}" Description="{l:T devices.sensors.hint}" VerticalAlignment="Top">
+        <c:Section.Actions>
+          <Button Classes="Compact" Content="{l:T devices.rescan}" Command="{Binding RescanCommand}" ToolTip.Tip="{l:T devices.rescan.hint}" c:WhenDisabled.Reason="{Binding RescanReason}" />
+        </c:Section.Actions>
+        <StackPanel>
+          <TextBlock Classes="Body Secondary Wrap" Text="{l:T devices.sensors.none}" IsVisible="{Binding HasNoSensors}" />
+          <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,4" IsVisible="{Binding HasSensors}">
+            <TextBlock Classes="Small Muted Wrap" Text="{l:T devices.choose}" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Classes="Ghost Compact" Content="{l:T devices.choose.auto}" Command="{Binding ChooseAutomaticallyCommand}" IsVisible="{Binding HasOwnChoice}" />
+          </Grid>
+          <TextBlock Classes="Body Secondary" Text="{l:T live.hardware.loading}" IsVisible="{Binding IsLoading}" />
+          <ItemsControl ItemsSource="{Binding Groups}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SensorGroup">
+                <StackPanel Margin="0,4,0,12">
+                  <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4">
+                    <c:Icon Data="{Binding Icon}" Foreground="{DynamicResource NtTextSecondaryBrush}" />
+                    <TextBlock Classes="BodyStrong" Text="{Binding Title}" />
+                  </StackPanel>
+                  <ItemsControl ItemsSource="{Binding Sensors}" Margin="24,0,0,0">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:SensorItem">
+                        <Grid ColumnDefinitions="*,Auto,48,Auto" Height="28" ToolTip.Tip="{Binding Hint}" Background="Transparent">
+                          <TextBlock Classes="Body Secondary" Text="{Binding ListName}" ToolTip.Tip="{Binding ListName}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                          <TextBlock Grid.Column="1" Classes="Body Numeric" Text="{Binding Value, TargetNullValue=—}" VerticalAlignment="Center" />
+                          <TextBlock Grid.Column="2" Classes="Small Muted" Text="{Binding Unit}" VerticalAlignment="Center" Margin="6,0,0,0" />
+                          <CheckBox Grid.Column="3" IsChecked="{Binding IsShownLive}" MinWidth="0" Padding="0" VerticalAlignment="Center" AutomationProperties.Name="{Binding ListName}" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </c:Section>
+    </Grid>
+  </ScrollViewer>
+  </TabItem>
+  <TabItem Header="{l:T devices.tab.phone}">
+    <ScrollViewer>
+      <vw:ProbeView DataContext="{Binding Probe}" Margin="0,16,24,24" />
+    </ScrollViewer>
+  </TabItem>
+  </TabControl>
+</UserControl>

@@ -1,0 +1,161 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:v="using:NoiseTrace.Verification"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.VerificationOptionsView"
+             x:DataType="vm:VerificationViewModel">
+  <DockPanel>
+    <!-- Always in reach, also below the long list of checks -->
+    <Border Classes="Footer" DockPanel.Dock="Bottom">
+      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" MaxWidth="820">
+        <Button Classes="Primary Large" Content="{l:T verifyview.start}" Command="{Binding StartCommand}" c:WhenDisabled.Reason="{Binding StartReason}" MinWidth="140" />
+        <TextBlock Grid.Column="1" Classes="Body Secondary Wrap" Text="{Binding PlanText}" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+
+    <ScrollViewer>
+      <StackPanel Margin="24" Spacing="12" MaxWidth="820">
+        <TextBlock Classes="Body Secondary Wrap" Text="{Binding Introduction}" />
+        <c:InfoBar Kind="Attention" Message="{Binding StartObstacle}" IsVisible="{Binding HasStartObstacle}" />
+
+        <!-- Real noise: what the user hears. Compared afterwards, never told to the analysis. -->
+        <c:Section Header="{l:T diagnostics.title}" Description="{l:T verifyview.suspicion.hint}" IsVisible="{Binding IsNoise}">
+          <StackPanel Spacing="12">
+            <ItemsControl ItemsSource="{Binding Suspicions.Items}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <c:Tiles MinColumnWidth="212" MaxColumns="3" Spacing="8" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="{x:Type vm:PickItem, x:TypeArguments=v:NoiseSuspicion}">
+                  <RadioButton Theme="{StaticResource NtTileRadioButton}" GroupName="Suspicion" IsChecked="{Binding IsPicked}" AutomationProperties.Name="{Binding Text}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                      <c:Icon Data="{Binding Icon}" VerticalAlignment="Center" />
+                      <TextBlock Grid.Column="1" Classes="Body Wrap" Text="{Binding Text}" VerticalAlignment="Center" />
+                    </Grid>
+                  </RadioButton>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBox Text="{Binding CustomSuspicion}" MaxLength="120" PlaceholderText="{l:T verifyview.suspicion.custom}" AutomationProperties.Name="{l:T verifyview.suspicion.custom}" IsVisible="{Binding IsCustomSuspicion}" />
+          </StackPanel>
+        </c:Section>
+
+        <!-- Loudspeakers -->
+        <c:Section Header="{l:T verifyview.speaker}" Description="{l:T verifyview.speaker.hint}" IsVisible="{Binding IsSoundChain}">
+          <StackPanel Spacing="12">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{Binding HasSpeaker}">
+              <c:Icon Data="{StaticResource Icon.volume}" Foreground="{DynamicResource NtTextSecondaryBrush}" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Classes="Body" Text="{Binding SpeakerName}" ToolTip.Tip="{Binding SpeakerName}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+            </Grid>
+            <c:InfoBar Kind="Attention" Message="{l:T verifyview.speaker.none}" IsVisible="{Binding IsSpeakerMissing}" />
+            <c:InfoBar Kind="Attention" Message="{l:T verifyview.speaker.headphones}" IsVisible="{Binding IsHeadphones}" />
+            <c:InfoBar Kind="Info" Message="{l:T verifyview.speaker.muted}" IsVisible="{Binding IsMuted}" />
+            <TextBlock Classes="Small Secondary Wrap" Text="{l:T verifyview.speaker.limits}" />
+          </StackPanel>
+        </c:Section>
+
+        <!-- Phone: what will happen; the QR code comes when the run asks for the phone -->
+        <c:Section Header="{l:T verifyview.phone.steps}" IsVisible="{Binding IsPhoneMode}">
+          <StackPanel Spacing="8">
+            <Grid ColumnDefinitions="24,*"><TextBlock Classes="BodyStrong Accent" Text="1" /><TextBlock Grid.Column="1" Classes="Body Wrap" Text="{l:T verifyview.phone.step1}" /></Grid>
+            <Grid ColumnDefinitions="24,*"><TextBlock Classes="BodyStrong Accent" Text="2" /><TextBlock Grid.Column="1" Classes="Body Wrap" Text="{l:T verifyview.phone.step2}" /></Grid>
+            <Grid ColumnDefinitions="24,*"><TextBlock Classes="BodyStrong Accent" Text="3" /><TextBlock Grid.Column="1" Classes="Body Wrap" Text="{l:T verifyview.phone.step3}" /></Grid>
+            <TextBlock Classes="Small Secondary Wrap" Text="{l:T probe.intro.firewall}" Margin="0,4,0,0" />
+            <c:InfoBar Kind="Attention" Message="{l:T probe.intro.trust}" />
+          </StackPanel>
+        </c:Section>
+
+        <c:Section Header="{l:T diagnostics.options}" IsVisible="{Binding !IsPhoneMode}">
+          <StackPanel Spacing="4">
+            <c:SettingRow Label="{l:T live.microphone}" Description="{l:T diagnostics.mic.hint}" IsVisible="{Binding IsNoise}">
+              <Panel>
+                <ComboBox Width="260" IsVisible="{Binding !IsSimulated}" ItemsSource="{Binding Monitor.DeviceChoices}" SelectedItem="{Binding Microphone}" AutomationProperties.Name="{l:T live.microphone}" />
+                <TextBlock Classes="Body Secondary" Text="{l:T simulation.hardware.microphone}" IsVisible="{Binding IsSimulated}" VerticalAlignment="Center" />
+              </Panel>
+            </c:SettingRow>
+            <c:SettingRow Label="{l:T live.microphone}" Description="{l:T verifyview.mic.hint}" IsVisible="{Binding !IsNoise}">
+              <Panel>
+                <ComboBox Width="260" IsVisible="{Binding !IsSimulated}" ItemsSource="{Binding Monitor.DeviceChoices}" SelectedItem="{Binding Microphone}" AutomationProperties.Name="{l:T live.microphone}" />
+                <TextBlock Classes="Body Secondary" Text="{l:T simulation.hardware.microphone}" IsVisible="{Binding IsSimulated}" VerticalAlignment="Center" />
+              </Panel>
+            </c:SettingRow>
+            <c:SettingRow Label="{l:T verifyview.length}" Description="{l:T verifyview.length.hint}" IsVisible="{Binding HasLength}">
+              <ComboBox Width="140" ItemsSource="{Binding Lengths}" SelectedItem="{Binding Length}" />
+            </c:SettingRow>
+            <StackPanel Spacing="4" IsVisible="{Binding IsFull}">
+              <c:SettingRow Label="{l:T verifyview.withSounds}" Description="{l:T verifyview.withSounds.hint}">
+                <ToggleSwitch IsChecked="{Binding WithTestSounds}" OnContent="" OffContent="" />
+              </c:SettingRow>
+              <c:SettingRow Label="{l:T verifyview.withPhone}" Description="{l:T verifyview.withPhone.hint}" IsVisible="{Binding !IsSimulated}">
+                <ToggleSwitch IsChecked="{Binding WithPhone}" OnContent="" OffContent="" />
+              </c:SettingRow>
+            </StackPanel>
+            <StackPanel Spacing="4" IsVisible="{Binding IsNoise}">
+              <c:SettingRow Label="{l:T diagnostics.rounds}" Description="{l:T diagnostics.rounds.hint}">
+                <NumericUpDown x:Name="RoundsBox" Width="120" Minimum="1" Maximum="5" Increment="1" FormatString="0" Value="{Binding Rounds}" />
+              </c:SettingRow>
+              <c:SettingRow Label="{l:T verifyview.keepAudio}" Description="{l:T verifyview.keepAudio.hint}">
+                <ToggleSwitch IsChecked="{Binding KeepAudio}" OnContent="" OffContent="" />
+              </c:SettingRow>
+            </StackPanel>
+          </StackPanel>
+        </c:Section>
+
+        <!-- Own selection -->
+        <c:Section Header="{l:T verifyview.choose}" IsVisible="{Binding IsCustom}">
+          <c:Section.Actions>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Classes="Compact" Content="{l:T verifyview.choose.all}" Command="{Binding ChooseAllCommand}" />
+              <Button Classes="Compact" Content="{l:T verifyview.choose.none}" Command="{Binding ChooseNoneCommand}" />
+            </StackPanel>
+          </c:Section.Actions>
+          <ItemsControl ItemsSource="{Binding Choices}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:CheckChoiceGroup">
+                <StackPanel Margin="0,4,0,12">
+                  <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4">
+                    <c:Icon Data="{Binding Icon}" Foreground="{DynamicResource NtTextSecondaryBrush}" VerticalAlignment="Center" />
+                    <TextBlock Classes="BodyStrong" Text="{Binding Title}" VerticalAlignment="Center" />
+                  </StackPanel>
+                  <ItemsControl ItemsSource="{Binding Checks}" Margin="24,0,0,0">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:CheckChoice">
+                        <CheckBox IsChecked="{Binding IsChosen}" IsEnabled="{Binding IsAvailable}" c:WhenDisabled.Reason="{Binding Obstacle}" AutomationProperties.Name="{Binding Title}" ToolTip.Tip="{Binding Text}"
+                                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16" Margin="0,4">
+                            <TextBlock Classes="Body Wrap" Text="{Binding Title}" />
+                            <TextBlock Grid.Column="1" Classes="Small Muted" Text="{Binding Needs}" VerticalAlignment="Center" />
+                          </Grid>
+                        </CheckBox>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </c:Section>
+
+        <Expander Header="{l:T verifyview.plan.show}" HorizontalAlignment="Stretch" IsVisible="{Binding HasPlan}">
+          <ItemsControl ItemsSource="{Binding PlanGroups}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:PlanGroup">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Margin="0,6">
+                  <c:Icon Data="{Binding Icon}" Foreground="{DynamicResource NtTextSecondaryBrush}" VerticalAlignment="Top" Margin="0,1,0,0" />
+                  <StackPanel Grid.Column="1" Spacing="2">
+                    <TextBlock Classes="BodyStrong" Text="{Binding Title}" />
+                    <TextBlock Classes="Small Secondary Wrap" Text="{Binding Checks}" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Expander>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

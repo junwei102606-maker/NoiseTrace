@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:v="using:NoiseTrace.Verification"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.VerificationFeedbackView"
+             x:DataType="vm:FeedbackViewModel">
+  <StackPanel Spacing="12">
+    <StackPanel Spacing="8">
+      <TextBlock Classes="BodyStrong Wrap" Text="{l:T verifyview.feedback.question}" />
+      <ItemsControl ItemsSource="{Binding Verdicts.Items}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <c:Tiles MinColumnWidth="196" MaxColumns="3" Spacing="8" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="{x:Type vm:PickItem, x:TypeArguments=v:FeedbackVerdict}">
+            <RadioButton Theme="{StaticResource NtTileRadioButton}" GroupName="Verdict" IsChecked="{Binding IsPicked}" AutomationProperties.Name="{Binding Text}">
+              <TextBlock Classes="Body Wrap" Text="{Binding Text}" />
+            </RadioButton>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+
+    <StackPanel Spacing="12" IsVisible="{Binding AsksForSource}">
+      <StackPanel Spacing="8">
+        <TextBlock Classes="BodyStrong Wrap" Text="{l:T verifyview.feedback.source}" />
+        <ComboBox Width="340" HorizontalAlignment="Left" ItemsSource="{Binding Sources}" SelectedItem="{Binding Source}" AutomationProperties.Name="{l:T verifyview.feedback.source}" />
+        <TextBox Text="{Binding SourceText}" MaxLength="200" PlaceholderText="{l:T verifyview.feedback.source.text}" AutomationProperties.Name="{l:T verifyview.feedback.source.text}" />
+      </StackPanel>
+      <StackPanel Spacing="4">
+        <TextBlock Classes="BodyStrong Wrap" Text="{l:T verifyview.feedback.evidence}" />
+        <TextBlock Classes="Small Secondary Wrap" Text="{l:T verifyview.feedback.evidence.hint}" />
+        <ItemsControl ItemsSource="{Binding Evidence.Items}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="{x:Type vm:PickItem, x:TypeArguments=v:SourceEvidence}">
+              <RadioButton GroupName="Evidence" IsChecked="{Binding IsPicked}" AutomationProperties.Name="{Binding Text}">
+                <TextBlock Classes="Body Wrap" Text="{Binding Text}" />
+              </RadioButton>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBox Text="{Binding EvidenceText}" MaxLength="500" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="56" Padding="8,6" VerticalContentAlignment="Top" Margin="0,4,0,0"
+                 PlaceholderText="{l:T verifyview.feedback.evidence.text}" AutomationProperties.Name="{l:T verifyview.feedback.evidence.text}" />
+      </StackPanel>
+    </StackPanel>
+
+    <Button Classes="Primary" Content="{l:T verifyview.feedback.save}" Command="{Binding SaveCommand}" c:WhenDisabled.Reason="{l:T verifyview.feedback.first}" HorizontalAlignment="Left" MinWidth="120" />
+  </StackPanel>
+</UserControl>

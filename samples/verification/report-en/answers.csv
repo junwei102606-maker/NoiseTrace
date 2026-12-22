@@ -1,0 +1,3 @@
+﻿id,origin,started_utc,app_version,kind,evidence,actual_source,verdict,suspicion,comparison,named_1,support_1,named_2,support_2,named_3,support_3,state,confidence
+afa04f7de370,Simulated,2026-12-21T04Z,0.12.0,opinion,Guess,CpuFan,Wrong,Fan,,Airflow,Weak,,,,,Normal,Low
+05560db536e8,Simulated,2026-12-21T01Z,0.12.0,known,ComparisonTest,GpuElectronics,Correct,GpuWhine,first,GpuElectronics,Strong,PowerSupplyElectronics,Weak,,,WorthWatching,Moderate

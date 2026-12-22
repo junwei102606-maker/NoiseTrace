@@ -1,0 +1,167 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:vw="using:NoiseTrace.App.Views"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:ch="using:NoiseTrace.Charts"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.DiagnosticsView"
+             x:DataType="vm:DiagnosticsViewModel">
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="vm:Choice">
+      <TextBlock Text="{Binding Text}" ToolTip.Tip="{Binding Text}" TextTrimming="CharacterEllipsis" />
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <DockPanel>
+    <!-- Where am I, and the way back -->
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Margin="24,16,24,0" IsVisible="{Binding ShowHeader}">
+      <Button Classes="Ghost" Command="{Binding BackCommand}">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <c:Icon Data="{StaticResource Icon.arrow-left}" />
+          <TextBlock Text="{l:T diagnostics.allTests}" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+      <TextBlock Grid.Column="1" Classes="Subtitle" Text="{Binding SelectedTitle}" VerticalAlignment="Center" />
+    </Grid>
+
+    <Panel>
+      <!-- 1. Catalogue -->
+      <ScrollViewer IsVisible="{Binding IsCatalog}">
+        <StackPanel Margin="24" Spacing="16" MaxWidth="900">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="Title Wrap" Text="{l:T diagnostics.title}" />
+            <TextBlock Classes="Body Secondary Wrap" Text="{l:T diagnostics.text}" />
+          </StackPanel>
+          <c:Section Classes="Flush">
+            <ItemsControl ItemsSource="{Binding Tests}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:TestItem">
+                  <Button Classes="Ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="16,12" IsEnabled="{Binding IsAvailable}" c:WhenDisabled.Reason="{Binding Note}"
+                          Command="{Binding $parent[UserControl].((vm:DiagnosticsViewModel)DataContext).ChooseCommand}" CommandParameter="{Binding}">
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="16">
+                      <c:Icon Data="{Binding Icon}" Size="20" VerticalAlignment="Center" />
+                      <StackPanel Grid.Column="1" Spacing="2">
+                        <TextBlock Classes="BodyStrong Primary" Text="{Binding Title}" />
+                        <TextBlock Classes="Small Secondary Wrap" Text="{Binding Description}" />
+                        <TextBlock Classes="Small Muted Wrap" Text="{Binding Note}" IsVisible="{Binding HasNote}" />
+                      </StackPanel>
+                      <TextBlock Grid.Column="2" Classes="Small Muted" Text="{Binding Duration}" VerticalAlignment="Center" />
+                      <c:Icon Grid.Column="3" Data="{StaticResource Icon.chevron-right}" VerticalAlignment="Center" />
+                    </Grid>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </c:Section>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- 2. Prepare -->
+      <ScrollViewer IsVisible="{Binding IsPrepare}">
+        <StackPanel Margin="24" Spacing="12" MaxWidth="820">
+          <c:Section Header="{l:T diagnostics.mic}" Description="{l:T diagnostics.mic.hint}">
+            <StackPanel Spacing="12">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <ComboBox Width="320" IsVisible="{Binding Monitor.CanChooseMicrophone}" ItemsSource="{Binding Monitor.DeviceChoices}" SelectedItem="{Binding Monitor.SelectedDevice}" AutomationProperties.Name="{l:T diagnostics.mic}" />
+                <TextBlock Classes="Body" Text="{Binding Monitor.DeviceName}" IsVisible="{Binding !Monitor.CanChooseMicrophone}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Monitor.DeviceName}" MaxWidth="320" />
+                <Button Content="{l:T live.start}" Command="{Binding Monitor.ToggleListeningCommand}" IsVisible="{Binding !Monitor.IsListening}" />
+                <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding Monitor.IsRunning}">
+                  <c:LevelBar Width="140" VerticalAlignment="Center" Level="{Binding Monitor.Level.FastRmsDb}" Peak="{Binding Monitor.Level.PeakHoldDb}" IsClipping="{Binding Monitor.Level.Clipped}" />
+                </StackPanel>
+              </StackPanel>
+              <c:InfoBar Kind="{Binding Monitor.IssueKind}" IsVisible="{Binding Monitor.HasIssue}" Title="{Binding Monitor.IssueTitle}" Message="{Binding Monitor.IssueHint}" />
+            </StackPanel>
+          </c:Section>
+
+          <c:Section Header="{l:T diagnostics.room}" Description="{l:T diagnostics.room.hint}">
+            <StackPanel Spacing="12">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button Content="{l:T diagnostics.room.check}" Command="{Binding CheckRoomCommand}" IsEnabled="{Binding !IsCheckingRoom}" c:WhenDisabled.Reason="{Binding CheckRoomReason}" />
+                <TextBlock Classes="Body Secondary" Text="{l:T diagnostics.room.listening}" IsVisible="{Binding IsCheckingRoom}" VerticalAlignment="Center" />
+              </StackPanel>
+              <c:InfoBar Kind="{Binding RoomKind}" Title="{Binding RoomTitle}" Message="{Binding RoomText}" IsVisible="{Binding HasRoomResult}" />
+            </StackPanel>
+          </c:Section>
+
+          <c:Section Header="{l:T diagnostics.options}">
+            <StackPanel Spacing="4">
+              <StackPanel IsVisible="{Binding IsCustomSelected}" Spacing="4">
+                <c:SettingRow Label="{l:T diagnostics.custom.a}">
+                  <TextBox Width="240" MaxLength="60" Text="{Binding CustomA}" AutomationProperties.Name="{l:T diagnostics.custom.a}" />
+                </c:SettingRow>
+                <c:SettingRow Label="{l:T diagnostics.custom.b}">
+                  <TextBox Width="240" MaxLength="60" Text="{Binding CustomB}" AutomationProperties.Name="{l:T diagnostics.custom.b}" />
+                </c:SettingRow>
+                <c:SettingRow Label="{l:T diagnostics.custom.seconds}">
+                  <NumericUpDown x:Name="SecondsBox" Width="120" Minimum="10" Maximum="600" Increment="5" FormatString="0" Value="{Binding CustomSeconds}" />
+                </c:SettingRow>
+              </StackPanel>
+              <c:SettingRow Label="{l:T diagnostics.rounds}" Description="{l:T diagnostics.rounds.hint}">
+                <NumericUpDown x:Name="RoundsBox" Width="120" Minimum="1" Maximum="10" Increment="1" FormatString="0" Value="{Binding Rounds}" />
+              </c:SettingRow>
+              <c:SettingRow Label="{l:T settings.saveAudio}" Description="{l:T settings.saveAudio.hint}">
+                <ToggleSwitch IsChecked="{Binding SaveAudio}" OnContent="" OffContent="" />
+              </c:SettingRow>
+            </StackPanel>
+          </c:Section>
+          <c:InfoBar Kind="Info" Message="{Binding MissingSensors}" IsVisible="{Binding HasMissingSensors}" />
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Classes="Primary Large" Content="{l:T diagnostics.start}" Command="{Binding StartCommand}" c:WhenDisabled.Reason="{Binding Monitor.NoSoundReason}" MinWidth="140" />
+            <!-- The microphone is far above when the page is scrolled down to this button. -->
+            <TextBlock Classes="Body Secondary" Text="{l:T live.needsListening}" IsVisible="{Binding !Monitor.IsListening}" VerticalAlignment="Center" />
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- 3. Running -->
+      <Grid IsVisible="{Binding IsRunningStage}" RowDefinitions="Auto,*,Auto" RowSpacing="16" Margin="24" MaxWidth="900">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="Small Secondary Numeric" Text="{Binding StepText}" />
+          <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress}" HorizontalAlignment="Stretch" />
+          <c:InfoBar Kind="{Binding Monitor.IssueKind}" IsVisible="{Binding Monitor.HasIssue}" Title="{Binding Monitor.IssueTitle}" Message="{Binding Monitor.IssueHint}" />
+        </StackPanel>
+        <c:Section Grid.Row="1">
+          <Grid RowDefinitions="*,Auto" RowSpacing="16">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="560" Spacing="12">
+              <TextBlock Classes="Title Wrap" Text="{Binding PhaseTitle}" TextAlignment="Center" />
+              <TextBlock Text="{Binding Countdown}" IsVisible="{Binding IsMeasuring}" FontSize="64" FontWeight="SemiBold" FontFeatures="tnum"
+                         Foreground="{DynamicResource NtAccentBrush}" TextAlignment="Center" />
+              <TextBlock Classes="Subtitle Wrap" FontWeight="Normal" Text="{Binding PhaseText}" TextAlignment="Center" />
+              <TextBlock Classes="Body Secondary Wrap" Text="{l:T diagnostics.waitCharger}" IsVisible="{Binding WaitsForCharger}" TextAlignment="Center" />
+              <Button Classes="Primary Large" Content="{l:T diagnostics.ready}" Command="{Binding ConfirmCommand}" IsVisible="{Binding NeedsConfirm}" HorizontalAlignment="Center" MinWidth="140" />
+            </StackPanel>
+            <ch:SpectrumView AutomationProperties.Name="{l:T help.spectrum}" Grid.Row="1" Height="130" Source="{Binding Monitor.Spectrum}" MaxFrequency="{Binding Monitor.NyquistHz}" ShowPeakHold="False" PeakLabelCount="1" />
+          </Grid>
+        </c:Section>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+          <Button Content="{l:T diagnostics.redo}" Command="{Binding RedoCommand}" IsEnabled="{Binding IsMeasuring}" c:WhenDisabled.Reason="{l:T diagnostics.redo.none}" />
+          <Button Content="{l:T diagnostics.finishEarly}" Command="{Binding FinishEarlyCommand}" />
+        </StackPanel>
+      </Grid>
+
+      <!-- 4. Analysing -->
+      <StackPanel IsVisible="{Binding IsAnalysing}" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
+        <TextBlock Classes="Subtitle" Text="{l:T diagnostics.analysing}" HorizontalAlignment="Center" />
+        <ProgressBar IsIndeterminate="{Binding IsAnalysing}" Width="240" />
+      </StackPanel>
+
+      <!-- 5. Result -->
+      <ScrollViewer IsVisible="{Binding IsResult}">
+        <StackPanel Margin="24" Spacing="12" MaxWidth="980">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="{l:T diagnostics.openRecording}" Command="{Binding OpenRecordingCommand}" />
+            <Button Content="{l:T diagnostics.repeat}" Command="{Binding RepeatCommand}" />
+          </StackPanel>
+          <ContentControl Content="{Binding Report}" HorizontalContentAlignment="Stretch">
+            <ContentControl.ContentTemplate>
+              <DataTemplate x:DataType="vm:ReportViewModel">
+                <vw:ReportView />
+              </DataTemplate>
+            </ContentControl.ContentTemplate>
+          </ContentControl>
+        </StackPanel>
+      </ScrollViewer>
+    </Panel>
+  </DockPanel>
+</UserControl>

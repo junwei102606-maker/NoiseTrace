@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>NoiseTrace.Hardware.Windows</RootNamespace>
+    <Description>Read-only Windows telemetry providers (LibreHardwareMonitor, NVML, performance counters, power state).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Hardware\NoiseTrace.Hardware.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="LibreHardwareMonitorLib" />
+    <PackageReference Include="System.Management" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>NoiseTrace.VerifyTool</RootNamespace>
+    <AssemblyName>NoiseTrace.VerifyTool</AssemblyName>
+    <ApplicationIcon>..\..\assets\brand\noisetrace.ico</ApplicationIcon>
+    <IsPackable>false</IsPackable>
+    <Description>Collects .ntverify packages on this PC and counts what they say.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+    <ProjectReference Include="..\..\src\NoiseTrace.Verification\NoiseTrace.Verification.csproj" />
+  </ItemGroup>
+  <!-- Packages contain keys of sentences. The words come from the tables of the modules that write them, without needing their code. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\src\NoiseTrace.Verification.Engine\Strings\*.json;..\..\src\NoiseTrace.Analysis\Strings\*.json;..\..\src\NoiseTrace.Hardware\Strings\*.json;..\..\src\NoiseTrace.Audio\Strings\*.json"
+                      LogicalName="NoiseTrace.Strings.%(Filename)%(Extension)" WithCulture="false" LinkBase="Strings\Shared" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="NoiseTrace.Verification" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NoiseTrace.Verification.Tests" />
+  </ItemGroup>
+</Project>

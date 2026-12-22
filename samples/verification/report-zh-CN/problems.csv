@@ -1,0 +1,10 @@
+﻿kind,checks,outcome,key,text,data,devices,packages,app_versions
+problem,storage.exports,Failed,verify.result.storage.exports.failed,… 种文件中有 … 种无法导出或打开。,with_simulated,1,1,0.13.0-sample
+problem,audio.quality,Attention,verify.result.audio.quality.quiet,麦克风音量很小，轻微的异响可能会被它自身的底噪淹没。,with_simulated,1,1,0.13.0-sample
+problem,sensors.list,Attention,verify.result.sensors.list.loadOnly,有 … 项读数可用，但没有温度、功耗或风扇转速。NoiseTrace 可以描述异响，但很难指出具体部件。,with_simulated,1,1,0.12.0
+no_result,"audio.buffer, audio.capture, audio.quality",PermissionDenied,verify.run.micDenied,Windows 不允许程序使用麦克风。,with_simulated,1,1,0.12.0
+no_result,"audio.buffer, audio.capture, audio.quality",NotConnected,verify.run.noMicrophone,没有连接麦克风。,with_simulated,1,1,0.12.0
+no_result,audio.devices,PermissionDenied,verify.result.audio.devices.denied,Windows 不允许程序使用麦克风。,with_simulated,1,1,0.12.0
+no_result,audio.devices,NotConnected,verify.result.audio.devices.none,没有连接麦克风。,with_simulated,1,1,0.12.0
+no_result,audio.switch,NotRun,verify.result.audio.switch.skipped,已跳过。,with_simulated,1,1,0.13.0-sample
+no_result,audio.unplug,NotRun,verify.result.audio.unplug.skipped,已跳过。,with_simulated,1,1,0.13.0-sample

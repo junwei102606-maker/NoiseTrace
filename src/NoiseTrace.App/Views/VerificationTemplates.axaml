@@ -1,0 +1,37 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="using:System"
+                    xmlns:vm="using:NoiseTrace.App.ViewModels"
+                    xmlns:c="using:NoiseTrace.App.Controls"
+                    xmlns:l="using:NoiseTrace.App.Localization">
+  <!-- Shared by the views of the validation centre. -->
+
+  <DataTemplate x:Key="VerifyBullet" x:DataType="s:String">
+    <Grid ColumnDefinitions="14,*" Margin="0,2">
+      <Ellipse Width="4" Height="4" Fill="{DynamicResource NtTextMutedBrush}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="2,7,0,0" />
+      <TextBlock Grid.Column="1" Classes="Body Secondary Wrap" Text="{Binding}" />
+    </Grid>
+  </DataTemplate>
+
+  <!-- A name and what belongs to it, both of any length -->
+  <DataTemplate x:Key="VerifyLine" x:DataType="vm:DetailLine">
+    <Grid ColumnDefinitions="2*,3*" ColumnSpacing="16" Margin="0,3">
+      <TextBlock Classes="Small Secondary Wrap" Text="{Binding Label}" />
+      <TextBlock Grid.Column="1" Classes="Small Wrap Numeric" Text="{Binding Value}" />
+    </Grid>
+  </DataTemplate>
+
+  <!-- A check without anything to do: what it was and what came out, with the numbers only for those who want them -->
+  <DataTemplate x:Key="VerifyCheck" x:DataType="vm:CheckRow">
+    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Margin="0,6">
+      <c:Icon Data="{Binding Icon}" Kind="{Binding Kind}" VerticalAlignment="Top" Margin="0,1,0,0" />
+      <StackPanel Grid.Column="1" Spacing="2">
+        <TextBlock Classes="Body Wrap" Text="{Binding Title}" />
+        <TextBlock Classes="Small Secondary Wrap" Text="{Binding Summary}" />
+        <ItemsControl ItemsSource="{Binding Advice}" ItemTemplate="{StaticResource VerifyBullet}" IsVisible="{Binding Advice.Count}" />
+        <ItemsControl ItemsSource="{Binding Numbers}" ItemTemplate="{StaticResource VerifyLine}" IsVisible="{Binding $parent[UserControl].((vm:VerificationResultViewModel)DataContext).ShowsNumbers}" />
+      </StackPanel>
+      <TextBlock Grid.Column="2" Classes="Small Secondary" Text="{Binding OutcomeText}" IsVisible="{Binding !IsPassed}" VerticalAlignment="Top" />
+    </Grid>
+  </DataTemplate>
+</ResourceDictionary>

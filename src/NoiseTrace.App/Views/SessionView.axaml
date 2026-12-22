@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:ch="using:NoiseTrace.Charts"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.SessionView"
+             x:DataType="vm:SessionViewModel">
+  <!-- Charts of one recorded session: timeline and spectrogram share zoom, cursor, selection and playback position. -->
+  <Grid x:Name="ChartRows" RowDefinitions="Auto,3*,2*" RowSpacing="12">
+    <WrapPanel ItemSpacing="12" LineSpacing="6">
+      <Button Command="{Binding TogglePlayCommand}" c:WhenDisabled.Reason="{l:T session.noAudio}" AutomationProperties.Name="{Binding PlayText}" MinWidth="96">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Panel>
+            <c:Icon Data="{StaticResource Icon.play}" IsVisible="{Binding !IsPlaying}" />
+            <c:Icon Data="{StaticResource Icon.pause}" IsVisible="{Binding IsPlaying}" />
+          </Panel>
+          <TextBlock Text="{Binding PlayText}" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+      <TextBlock Classes="Small Secondary" Text="{l:T session.noAudio}" IsVisible="{Binding !HasAudio}" VerticalAlignment="Center" />
+      <TextBlock Classes="Small Secondary Numeric" Text="{Binding SelectionText}" VerticalAlignment="Center" />
+      <TextBlock Classes="Small Muted" Text="{l:T session.select.hint}" IsVisible="{Binding !SelectionFigures.Count}" VerticalAlignment="Center" />
+      <ItemsControl ItemsSource="{Binding SelectionFigures}" VerticalAlignment="Center">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel ItemSpacing="14" LineSpacing="2" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:DetailLine">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <TextBlock Classes="Small Muted" Text="{Binding Label}" />
+              <TextBlock Classes="Small Numeric" Text="{Binding Value}" />
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </WrapPanel>
+
+    <c:Section Grid.Row="1" Classes="Flush" Padding="0,8,0,4">
+      <ScrollViewer>
+        <ch:TimelineView AutomationProperties.Name="{l:T help.timeline}" x:Name="Timeline" TrackHeight="62" Tracks="{Binding Tracks}" Markers="{Binding Markers}" Segments="{Binding Segments}"
+                         FullRange="{Binding FullRangeOrNull}"
+                         ViewStart="{Binding ViewStart, Mode=TwoWay}" ViewEnd="{Binding ViewEnd, Mode=TwoWay}"
+                         CursorTime="{Binding CursorTime, Mode=TwoWay}" Selection="{Binding Selection, Mode=TwoWay}"
+                         PlaybackPosition="{Binding PlaybackPosition}"
+                         PlotMarginLeft="64" PlotMarginRight="64" />
+      </ScrollViewer>
+    </c:Section>
+    <c:Section Grid.Row="2" Classes="Flush" Padding="0,8,0,4">
+      <ch:SpectrogramView AutomationProperties.Name="{l:T help.waterfall}" x:Name="Spectrogram" Spectrogram="{Binding Spectrogram}" Markers="{Binding Markers}"
+                          ToneTracks="{Binding ToneTracks}" HighlightedTrackIds="{Binding HighlightedTrackIds}"
+                          FrequencyScale="{Binding FrequencyScale}" ColorMap="{Binding ColorMapKind}" MaxFrequency="{Binding NyquistHz}"
+                          FullRange="{Binding FullRangeOrNull}"
+                          ViewStart="{Binding ViewStart, Mode=TwoWay}" ViewEnd="{Binding ViewEnd, Mode=TwoWay}"
+                          CursorTime="{Binding CursorTime, Mode=TwoWay}" Selection="{Binding Selection, Mode=TwoWay}"
+                          PlaybackPosition="{Binding PlaybackPosition}"
+                          PlotMarginLeft="64" PlotMarginRight="64" />
+    </c:Section>
+  </Grid>
+</UserControl>

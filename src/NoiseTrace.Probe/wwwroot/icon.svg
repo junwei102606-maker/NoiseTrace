@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="NoiseTrace">
+  <rect width="256" height="256" rx="56" fill="#101418"/>
+  <rect x="0.5" y="0.5" width="255" height="255" rx="55.5" fill="none" stroke="#232B32"/>
+  <path d="M76 184 V84 L180 184 V98" fill="none" stroke="#3FD9C1" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="180" cy="72" r="16" fill="none" stroke="#3FD9C1" stroke-width="10"/>
+  <circle cx="76" cy="184" r="5" fill="#101418"/>
+</svg>

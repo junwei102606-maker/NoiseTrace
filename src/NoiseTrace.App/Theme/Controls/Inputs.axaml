@@ -1,0 +1,553 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:l="using:NoiseTrace.App.Localization">
+  <!--
+    Input family: TextBox, NumericUpDown (+ ButtonSpinner), ComboBox (+ items), Slider.
+    Inputs sit on SurfaceRaised with a 1 px border; hover strengthens the border, focus turns it accent.
+    Default height 32; add Classes="Compact" for 28.
+  -->
+
+  <!-- Localised edit menu for every text box. -->
+  <MenuFlyout x:Key="NtTextBoxContextFlyout">
+    <MenuItem Header="{l:T app.edit.cut}"
+              Command="{Binding $parent[TextBox].Cut}"
+              IsEnabled="{Binding $parent[TextBox].CanCut}"
+              InputGesture="{x:Static TextBox.CutGesture}" />
+    <MenuItem Header="{l:T app.edit.copy}"
+              Command="{Binding $parent[TextBox].Copy}"
+              IsEnabled="{Binding $parent[TextBox].CanCopy}"
+              InputGesture="{x:Static TextBox.CopyGesture}" />
+    <MenuItem Header="{l:T app.edit.paste}"
+              Command="{Binding $parent[TextBox].Paste}"
+              IsEnabled="{Binding $parent[TextBox].CanPaste}"
+              InputGesture="{x:Static TextBox.PasteGesture}" />
+    <MenuItem Header="-" />
+    <MenuItem Header="{l:T app.edit.selectAll}"
+              Command="{Binding $parent[TextBox].SelectAll}" />
+  </MenuFlyout>
+
+  <!-- ============================================================= TextBox -->
+  <ControlTheme x:Key="{x:Type TextBox}" TargetType="TextBox">
+    <Setter Property="Background" Value="{DynamicResource NtSurfaceRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource NtBorderBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource NtTextPrimaryBrush}" />
+    <Setter Property="PlaceholderForeground" Value="{DynamicResource NtTextMutedBrush}" />
+    <Setter Property="CaretBrush" Value="{DynamicResource NtTextPrimaryBrush}" />
+    <Setter Property="SelectionBrush" Value="{DynamicResource NtSelectionBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource NtRadiusControl}" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="MinHeight" Value="{StaticResource NtControlHeight}" />
+    <Setter Property="FontSize" Value="{StaticResource NtFontSizeBody}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Hidden" />
+    <Setter Property="ScrollViewer.IsScrollChainingEnabled" Value="True" />
+    <Setter Property="ContextFlyout" Value="{StaticResource NtTextBoxContextFlyout}" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="PART_BorderElement"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <Border.Transitions>
+            <Transitions>
+              <BrushTransition Property="BorderBrush" Duration="0:0:0.15" Easing="CubicEaseOut" />
+            </Transitions>
+          </Border.Transitions>
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <ContentPresenter Grid.Column="0"
+                              VerticalAlignment="Center"
+                              Content="{TemplateBinding InnerLeftContent}" />
+            <ScrollViewer x:Name="PART_ScrollViewer"
+                          Grid.Column="1"
+                          Margin="{TemplateBinding Padding}"
+                          HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                          VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}"
+                          IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
+                          AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}"
+                          BringIntoViewOnFocusChange="{TemplateBinding (ScrollViewer.BringIntoViewOnFocusChange)}">
+              <Panel>
+                <TextBlock x:Name="Placeholder"
+                           Text="{TemplateBinding PlaceholderText}"
+                           Foreground="{TemplateBinding PlaceholderForeground}"
+                           TextAlignment="{TemplateBinding TextAlignment}"
+                           TextWrapping="{TemplateBinding TextWrapping}"
+                           TextTrimming="CharacterEllipsis"
+                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                  <TextBlock.IsVisible>
+                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                      <Binding ElementName="PART_TextPresenter" Path="PreeditText" Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                      <Binding RelativeSource="{RelativeSource TemplatedParent}" Path="Text" Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                    </MultiBinding>
+                  </TextBlock.IsVisible>
+                </TextBlock>
+                <TextPresenter x:Name="PART_TextPresenter"
+                               Text="{TemplateBinding Text, Mode=TwoWay}"
+                               CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}"
+                               CaretIndex="{TemplateBinding CaretIndex}"
+                               SelectionStart="{TemplateBinding SelectionStart}"
+                               SelectionEnd="{TemplateBinding SelectionEnd}"
+                               TextAlignment="{TemplateBinding TextAlignment}"
+                               TextWrapping="{TemplateBinding TextWrapping}"
+                               LineHeight="{TemplateBinding LineHeight}"
+                               LetterSpacing="{TemplateBinding LetterSpacing}"
+                               PasswordChar="{TemplateBinding PasswordChar}"
+                               RevealPassword="{TemplateBinding RevealPassword}"
+                               SelectionBrush="{TemplateBinding SelectionBrush}"
+                               SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                               CaretBrush="{TemplateBinding CaretBrush}"
+                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+              </Panel>
+            </ScrollViewer>
+            <ContentPresenter Grid.Column="2"
+                              VerticalAlignment="Center"
+                              Content="{TemplateBinding InnerRightContent}" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^.Compact">
+      <Setter Property="MinHeight" Value="{StaticResource NtControlHeightCompact}" />
+      <Setter Property="FontSize" Value="{StaticResource NtFontSizeSmall}" />
+    </Style>
+    <Style Selector="^.Numeric">
+      <Setter Property="FontFeatures" Value="tnum" />
+    </Style>
+    <!-- Multi-line and wrapping text needs padding instead of vertical centring, and must not scroll sideways. -->
+    <Style Selector="^[AcceptsReturn=True]">
+      <Setter Property="Padding" Value="8,6" />
+      <Setter Property="VerticalContentAlignment" Value="Top" />
+    </Style>
+    <Style Selector="^[TextWrapping=Wrap], ^[TextWrapping=WrapWithOverflow]">
+      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+    </Style>
+
+    <Style Selector="^:pointerover">
+      <Setter Property="BorderBrush" Value="{DynamicResource NtBorderStrongBrush}" />
+    </Style>
+    <Style Selector="^:focus-within">
+      <Setter Property="BorderBrush" Value="{DynamicResource NtAccentBrush}" />
+    </Style>
+    <Style Selector="^:error">
+      <Setter Property="BorderBrush" Value="{DynamicResource NtCriticalBrush}" />
+    </Style>
+    <Style Selector="^[IsReadOnly=True]">
+      <Setter Property="Background" Value="{DynamicResource NtSurfaceSunkenBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource NtTextSecondaryBrush}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Background" Value="{DynamicResource NtSurfaceSunkenBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource NtBorderBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource NtTextDisabledBrush}" />
+      <Setter Property="PlaceholderForeground" Value="{DynamicResource NtTextDisabledBrush}" />
+    </Style>
+  </ControlTheme>
+
+  <!-- ======================================================= ButtonSpinner -->
+  <ControlTheme x:Key="NtSpinnerRepeatButton" TargetType="RepeatButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource NtTextSecondaryBrush}" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ContentPresenter x:Name="PART_ContentPresenter"
+                          Background="{TemplateBinding Background}"
+                          Content="{TemplateBinding Content}"
+                          Foreground="{TemplateBinding Foreground}"
+                          HorizontalContentAlignment="Center"
+                          VerticalContentAlignment="Center" />
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource NtControlHoverBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource NtTextPrimaryBrush}" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Background" Value="{DynamicResource NtControlPressedBrush}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource NtTextDisabledBrush}" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type ButtonSpinner}" TargetType="ButtonSpinner">
+    <Setter Property="Background" Value="{DynamicResource NtSurfaceRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource NtBorderBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource NtTextPrimaryBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource NtRadiusControl}" />
+    <Setter Property="MinHeight" Value="{StaticResource NtControlHeight}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="Focusable" Value="True" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                ClipToBounds="True">
+          <DockPanel>
+            <Border x:Name="PART_SpinnerPanel"
+                    DockPanel.Dock="Right"
+                    Width="22"
+                    BorderBrush="{DynamicResource NtBorderBrush}"
+                    BorderThickness="1,0,0,0"
+                    IsVisible="{TemplateBinding ShowButtonSpinner}">
+              <UniformGrid Rows="2" Columns="1">
+                <RepeatButton x:Name="PART_IncreaseButton" Theme="{StaticResource NtSpinnerRepeatButton}">
+                  <Path Data="M1 5 4 2 7 5" Width="8" Height="7"
+                        Stroke="{Binding $parent[RepeatButton].Foreground}"
+                        StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round" />
+                </RepeatButton>
+                <RepeatButton x:Name="PART_DecreaseButton" Theme="{StaticResource NtSpinnerRepeatButton}">
+                  <Path Data="M1 2 4 5 7 2" Width="8" Height="7"
+                        Stroke="{Binding $parent[RepeatButton].Foreground}"
+                        StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round" />
+                </RepeatButton>
+              </UniformGrid>
+            </Border>
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Padding="{TemplateBinding Padding}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </DockPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:left /template/ Border#PART_SpinnerPanel">
+      <Setter Property="DockPanel.Dock" Value="Left" />
+      <Setter Property="BorderThickness" Value="0,0,1,0" />
+    </Style>
+    <Style Selector="^:pointerover">
+      <Setter Property="BorderBrush" Value="{DynamicResource NtBorderStrongBrush}" />
+    </Style>
+    <Style Selector="^:focus-within">
+      <Setter Property="BorderBrush" Value="{DynamicResource NtAccentBrush}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Background" Value="{DynamicResource NtSurfaceSunkenBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource NtBorderBrush}" />
+    </Style>
+  </ControlTheme>
+
+  <!-- ======================================================= NumericUpDown -->
+  <ControlTheme x:Key="{x:Type NumericUpDown}" TargetType="NumericUpDown">
+    <Setter Property="Background" Value="{DynamicResource NtSurfaceRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource NtBorderBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource NtTextPrimaryBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource NtRadiusControl}" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="MinHeight" Value="{StaticResource NtControlHeight}" />
+    <Setter Property="MinWidth" Value="88" />
+    <Setter Property="FontSize" Value="{StaticResource NtFontSizeBody}" />
+    <Setter Property="FontFeatures" Value="tnum" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ButtonSpinner x:Name="PART_Spinner"
+                       Background="{TemplateBinding Background}"
+                       BorderBrush="{TemplateBinding BorderBrush}"
+                       BorderThickness="{TemplateBinding BorderThickness}"
+                       CornerRadius="{TemplateBinding CornerRadius}"
+                       MinHeight="{TemplateBinding MinHeight}"
+                       Padding="0"
+                       IsTabStop="False"
+                       Focusable="False"
+                       AllowSpin="{TemplateBinding AllowSpin}"
+                       ShowButtonSpinner="{TemplateBinding ShowButtonSpinner}"
+                       ButtonSpinnerLocation="{TemplateBinding ButtonSpinnerLocation}">
+          <TextBox x:Name="PART_TextBox"
+                   Background="Transparent"
+                   BorderThickness="0"
+                   MinHeight="0"
+                   MinWidth="0"
+                   Padding="{TemplateBinding Padding}"
+                   Foreground="{TemplateBinding Foreground}"
+                   FontSize="{TemplateBinding FontSize}"
+                   FontFeatures="{TemplateBinding FontFeatures}"
+                   PlaceholderText="{TemplateBinding PlaceholderText}"
+                   IsReadOnly="{TemplateBinding IsReadOnly}"
+                   Text="{TemplateBinding Text}"
+                   TextAlignment="{TemplateBinding TextAlignment}"
+                   AcceptsReturn="False"
+                   TextWrapping="NoWrap"
+                   HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                   VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                   InnerLeftContent="{TemplateBinding InnerLeftContent}"
+                   InnerRightContent="{TemplateBinding InnerRightContent}" />
+        </ButtonSpinner>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^.Compact">
+      <Setter Property="MinHeight" Value="{StaticResource NtControlHeightCompact}" />
+      <Setter Property="FontSize" Value="{StaticResource NtFontSizeSmall}" />
+    </Style>
+    <Style Selector="^ /template/ TextBox#PART_TextBox:disabled, ^ /template/ TextBox#PART_TextBox[IsReadOnly=True]">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource NtTextDisabledBrush}" />
+    </Style>
+  </ControlTheme>
+
+  <!-- ============================================================ ComboBox -->
+  <ControlTheme x:Key="{x:Type ComboBoxItem}" TargetType="ComboBoxItem">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource NtTextPrimaryBrush}" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="MinHeight" Value="{StaticResource NtControlHeightCompact}" />
+    <Setter Property="CornerRadius" Value="{StaticResource NtRadiusControl}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ContentPresenter x:Name="PART_ContentPresenter"
+                          Background="{TemplateBinding Background}"
+                          CornerRadius="{TemplateBinding CornerRadius}"
+                          Padding="{TemplateBinding Padding}"
+                          Content="{TemplateBinding Content}"
+                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                          Foreground="{TemplateBinding Foreground}"
+                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource NtControlHoverBrush}" />
+    </Style>
+    <Style Selector="^:focus-visible">
+      <Setter Property="Background" Value="{DynamicResource NtControlHoverBrush}" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource NtAccentSubtleBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource NtAccentBrush}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource NtTextDisabledBrush}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type ComboBox}" TargetType="ComboBox">
+    <Setter Property="Background" Value="{DynamicResource NtSurfaceRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource NtBorderBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource NtTextPrimaryBrush}" />
+    <Setter Property="PlaceholderForeground" Value="{DynamicResource NtTextMutedBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource NtRadiusControl}" />
+    <Setter Property="Padding" Value="8,0,4,0" />
+    <Setter Property="MinHeight" Value="{StaticResource NtControlHeight}" />
+    <Setter Property="MinWidth" Value="96" />
+    <Setter Property="MaxDropDownHeight" Value="320" />
+    <Setter Property="FontSize" Value="{StaticResource NtFontSizeBody}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusAdorner" Value="{StaticResource NtFocusAdorner}" />
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid ColumnDefinitions="*,Auto">
+          <Border x:Name="Background"
+                  Grid.ColumnSpan="2"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}">
+            <Border.Transitions>
+              <Transitions>
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.15" Easing="CubicEaseOut" />
+              </Transitions>
+            </Border.Transitions>
+          </Border>
+          <TextBlock x:Name="PlaceholderTextBlock"
+                     Grid.Column="0"
+                     Margin="{TemplateBinding Padding}"
+                     Text="{TemplateBinding PlaceholderText}"
+                     Foreground="{TemplateBinding PlaceholderForeground}"
+                     TextTrimming="CharacterEllipsis"
+                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                     IsVisible="{TemplateBinding SelectionBoxItem, Converter={x:Static ObjectConverters.IsNull}}" />
+          <ContentControl x:Name="ContentPresenter"
+                          Grid.Column="0"
+                          Margin="{TemplateBinding Padding}"
+                          Content="{TemplateBinding SelectionBoxItem}"
+                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                          Foreground="{TemplateBinding Foreground}"
+                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+          <Path x:Name="DropDownGlyph"
+                Grid.Column="1"
+                Margin="4,0,10,0"
+                Width="10" Height="6"
+                VerticalAlignment="Center"
+                Data="M1 1 5 5 9 1"
+                Stroke="{DynamicResource NtTextSecondaryBrush}"
+                StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round" />
+          <Popup x:Name="PART_Popup"
+                 IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
+                 MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
+                 MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                 PlacementTarget="Background"
+                 VerticalOffset="2"
+                 WindowManagerAddShadowHint="False"
+                 IsLightDismissEnabled="True"
+                 InheritsTransform="True">
+            <Border x:Name="PopupBorder"
+                    Margin="8,2,8,14"
+                    Padding="4"
+                    Background="{DynamicResource NtSurfaceRaisedBrush}"
+                    BorderBrush="{DynamicResource NtBorderStrongBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource NtRadiusPanel}"
+                    BoxShadow="{DynamicResource NtPopupShadow}">
+              <ScrollViewer HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                            VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+                <ItemsPresenter x:Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+              </ScrollViewer>
+            </Border>
+          </Popup>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^.Compact">
+      <Setter Property="MinHeight" Value="{StaticResource NtControlHeightCompact}" />
+      <Setter Property="FontSize" Value="{StaticResource NtFontSizeSmall}" />
+    </Style>
+    <Style Selector="^:pointerover">
+      <Setter Property="BorderBrush" Value="{DynamicResource NtBorderStrongBrush}" />
+    </Style>
+    <Style Selector="^:dropdownopen">
+      <Setter Property="BorderBrush" Value="{DynamicResource NtAccentBrush}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Background" Value="{DynamicResource NtSurfaceSunkenBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource NtTextDisabledBrush}" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+    <Style Selector="^:disabled /template/ Path#DropDownGlyph">
+      <Setter Property="Stroke" Value="{DynamicResource NtTextDisabledBrush}" />
+    </Style>
+  </ControlTheme>
+
+  <!-- ============================================================== Slider -->
+  <!-- The thumb is a small fader cap with an accent index line, like the faders of a measuring desk. -->
+  <ControlTheme x:Key="NtSliderThumb" TargetType="Thumb">
+    <Setter Property="Background" Value="{DynamicResource NtSurfaceRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource NtTextMutedBrush}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="3">
+          <Border x:Name="Index"
+                  Width="2"
+                  Margin="0,3"
+                  CornerRadius="1"
+                  HorizontalAlignment="Center"
+                  Background="{DynamicResource NtAccentBrush}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="BorderBrush" Value="{DynamicResource NtAccentBrush}" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="BorderBrush" Value="{DynamicResource NtAccentBrush}" />
+      <Setter Property="Background" Value="{DynamicResource NtControlBrush}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="BorderBrush" Value="{DynamicResource NtBorderStrongBrush}" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+    <Style Selector="^:disabled /template/ Border#Index">
+      <Setter Property="Background" Value="{DynamicResource NtTextDisabledBrush}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type Slider}" TargetType="Slider">
+    <Setter Property="Background" Value="{DynamicResource NtControlBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource NtAccentBrush}" />
+    <Setter Property="MinHeight" Value="{StaticResource NtControlHeightCompact}" />
+    <Setter Property="MinWidth" Value="80" />
+    <Setter Property="FocusAdorner" Value="{StaticResource NtFocusAdorner}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Background="Transparent">
+          <Border Height="4" VerticalAlignment="Center" CornerRadius="2"
+                  Background="{TemplateBinding Background}" />
+          <Track x:Name="PART_Track"
+                 Orientation="Horizontal"
+                 Minimum="{TemplateBinding Minimum}"
+                 Maximum="{TemplateBinding Maximum}"
+                 Value="{TemplateBinding Value, Mode=TwoWay}"
+                 IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+            <Track.DecreaseButton>
+              <RepeatButton x:Name="PART_DecreaseButton"
+                            Theme="{StaticResource NtTrackRepeatButton}"
+                            Height="4" VerticalAlignment="Center" CornerRadius="2"
+                            Background="{TemplateBinding Foreground}" />
+            </Track.DecreaseButton>
+            <Track.IncreaseButton>
+              <RepeatButton x:Name="PART_IncreaseButton"
+                            Theme="{StaticResource NtTrackRepeatButton}"
+                            Background="Transparent" />
+            </Track.IncreaseButton>
+            <Thumb x:Name="SliderThumb" Theme="{StaticResource NtSliderThumb}" Width="12" Height="20" />
+          </Track>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:vertical">
+      <Setter Property="MinHeight" Value="80" />
+      <Setter Property="MinWidth" Value="{StaticResource NtControlHeightCompact}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid Background="Transparent">
+            <Border Width="4" HorizontalAlignment="Center" CornerRadius="2"
+                    Background="{TemplateBinding Background}" />
+            <Track x:Name="PART_Track"
+                   Orientation="Vertical"
+                   Minimum="{TemplateBinding Minimum}"
+                   Maximum="{TemplateBinding Maximum}"
+                   Value="{TemplateBinding Value, Mode=TwoWay}"
+                   IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+              <Track.DecreaseButton>
+                <RepeatButton x:Name="PART_DecreaseButton"
+                              Theme="{StaticResource NtTrackRepeatButton}"
+                              Width="4" HorizontalAlignment="Center" CornerRadius="2"
+                              Background="{TemplateBinding Foreground}" />
+              </Track.DecreaseButton>
+              <Track.IncreaseButton>
+                <RepeatButton x:Name="PART_IncreaseButton"
+                              Theme="{StaticResource NtTrackRepeatButton}"
+                              Background="Transparent" />
+              </Track.IncreaseButton>
+              <Thumb x:Name="SliderThumb" Theme="{StaticResource NtSliderThumb}" Width="20" Height="12" />
+            </Track>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource NtTextDisabledBrush}" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

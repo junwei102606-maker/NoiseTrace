@@ -1,0 +1,244 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System">
+  <!--
+    NoiseTrace design tokens (docs/DESIGN.md sections 2 to 4). Single source of truth for colour, type, space and shape.
+    Views and control themes reference these through DynamicResource; nothing else in the App hard-codes a colour.
+
+    Keys: Nt<Name>Color / Nt<Name>Brush for every colour token; NtFontSize*, NtFontWeight*, NtSpace*, NtRadius*,
+    NtControlHeight*, NtIconSize* for the rest.
+  -->
+
+  <ResourceDictionary.ThemeDictionaries>
+
+    <!-- ================================================================ DARK -->
+    <ResourceDictionary x:Key="Dark">
+      <Color x:Key="NtWindowColor">#0E1114</Color>
+      <Color x:Key="NtSurfaceColor">#14181C</Color>
+      <Color x:Key="NtSurfaceRaisedColor">#1A1F24</Color>
+      <Color x:Key="NtSurfaceSunkenColor">#0B0D10</Color>
+      <Color x:Key="NtControlColor">#222930</Color>
+      <Color x:Key="NtControlHoverColor">#2A323A</Color>
+      <Color x:Key="NtControlPressedColor">#1D2329</Color>
+      <Color x:Key="NtBorderColor">#262E35</Color>
+      <Color x:Key="NtBorderStrongColor">#38424B</Color>
+      <Color x:Key="NtGridLineColor">#1E252B</Color>
+      <Color x:Key="NtTextPrimaryColor">#E7EBEE</Color>
+      <Color x:Key="NtTextSecondaryColor">#A5AFB8</Color>
+      <Color x:Key="NtTextMutedColor">#838E98</Color>
+      <Color x:Key="NtTextDisabledColor">#48525A</Color>
+      <Color x:Key="NtAccentColor">#3FD9C1</Color>
+      <Color x:Key="NtAccentHoverColor">#62E3CF</Color>
+      <Color x:Key="NtAccentPressedColor">#2FB8A3</Color>
+      <Color x:Key="NtAccentSubtleColor">#143B37</Color>
+      <Color x:Key="NtOnAccentColor">#06201C</Color>
+      <Color x:Key="NtVioletColor">#9D8CFF</Color>
+      <Color x:Key="NtVioletSubtleColor">#272447</Color>
+      <Color x:Key="NtAttentionColor">#F2A65A</Color>
+      <Color x:Key="NtAttentionSubtleColor">#3A2A19</Color>
+      <Color x:Key="NtCriticalColor">#F0616D</Color>
+      <Color x:Key="NtCriticalSubtleColor">#3D1C21</Color>
+      <Color x:Key="NtInfoColor">#5AB0F2</Color>
+      <Color x:Key="NtInfoSubtleColor">#162C3F</Color>
+      <!-- Supporting tokens derived from the palette above. -->
+      <Color x:Key="NtOnCriticalColor">#2A0A0E</Color>
+      <Color x:Key="NtScrimColor">#B8070809</Color>
+      <Color x:Key="NtShadowColor">#99000000</Color>
+      <Color x:Key="NtSelectionColor">#553FD9C1</Color>
+      <!-- Chart series palette, in order. -->
+      <Color x:Key="NtSeries1Color">#3FD9C1</Color>
+      <Color x:Key="NtSeries2Color">#9D8CFF</Color>
+      <Color x:Key="NtSeries3Color">#F2B35A</Color>
+      <Color x:Key="NtSeries4Color">#5AB0F2</Color>
+      <Color x:Key="NtSeries5Color">#F27A9B</Color>
+      <Color x:Key="NtSeries6Color">#B5D95A</Color>
+      <Color x:Key="NtSeries7Color">#E08CF0</Color>
+      <Color x:Key="NtSeries8Color">#7FD1E8</Color>
+
+      <SolidColorBrush x:Key="NtWindowBrush" Color="{StaticResource NtWindowColor}" />
+      <SolidColorBrush x:Key="NtSurfaceBrush" Color="{StaticResource NtSurfaceColor}" />
+      <SolidColorBrush x:Key="NtSurfaceRaisedBrush" Color="{StaticResource NtSurfaceRaisedColor}" />
+      <SolidColorBrush x:Key="NtSurfaceSunkenBrush" Color="{StaticResource NtSurfaceSunkenColor}" />
+      <SolidColorBrush x:Key="NtControlBrush" Color="{StaticResource NtControlColor}" />
+      <SolidColorBrush x:Key="NtControlHoverBrush" Color="{StaticResource NtControlHoverColor}" />
+      <SolidColorBrush x:Key="NtControlPressedBrush" Color="{StaticResource NtControlPressedColor}" />
+      <SolidColorBrush x:Key="NtBorderBrush" Color="{StaticResource NtBorderColor}" />
+      <SolidColorBrush x:Key="NtBorderStrongBrush" Color="{StaticResource NtBorderStrongColor}" />
+      <SolidColorBrush x:Key="NtGridLineBrush" Color="{StaticResource NtGridLineColor}" />
+      <SolidColorBrush x:Key="NtTextPrimaryBrush" Color="{StaticResource NtTextPrimaryColor}" />
+      <SolidColorBrush x:Key="NtTextSecondaryBrush" Color="{StaticResource NtTextSecondaryColor}" />
+      <SolidColorBrush x:Key="NtTextMutedBrush" Color="{StaticResource NtTextMutedColor}" />
+      <SolidColorBrush x:Key="NtTextDisabledBrush" Color="{StaticResource NtTextDisabledColor}" />
+      <SolidColorBrush x:Key="NtAccentBrush" Color="{StaticResource NtAccentColor}" />
+      <SolidColorBrush x:Key="NtAccentHoverBrush" Color="{StaticResource NtAccentHoverColor}" />
+      <SolidColorBrush x:Key="NtAccentPressedBrush" Color="{StaticResource NtAccentPressedColor}" />
+      <SolidColorBrush x:Key="NtAccentSubtleBrush" Color="{StaticResource NtAccentSubtleColor}" />
+      <SolidColorBrush x:Key="NtOnAccentBrush" Color="{StaticResource NtOnAccentColor}" />
+      <SolidColorBrush x:Key="NtVioletBrush" Color="{StaticResource NtVioletColor}" />
+      <SolidColorBrush x:Key="NtVioletSubtleBrush" Color="{StaticResource NtVioletSubtleColor}" />
+      <SolidColorBrush x:Key="NtAttentionBrush" Color="{StaticResource NtAttentionColor}" />
+      <SolidColorBrush x:Key="NtAttentionSubtleBrush" Color="{StaticResource NtAttentionSubtleColor}" />
+      <SolidColorBrush x:Key="NtCriticalBrush" Color="{StaticResource NtCriticalColor}" />
+      <SolidColorBrush x:Key="NtCriticalSubtleBrush" Color="{StaticResource NtCriticalSubtleColor}" />
+      <SolidColorBrush x:Key="NtInfoBrush" Color="{StaticResource NtInfoColor}" />
+      <SolidColorBrush x:Key="NtInfoSubtleBrush" Color="{StaticResource NtInfoSubtleColor}" />
+      <SolidColorBrush x:Key="NtOnCriticalBrush" Color="{StaticResource NtOnCriticalColor}" />
+      <SolidColorBrush x:Key="NtScrimBrush" Color="{StaticResource NtScrimColor}" />
+      <SolidColorBrush x:Key="NtSelectionBrush" Color="{StaticResource NtSelectionColor}" />
+      <SolidColorBrush x:Key="NtSeries1Brush" Color="{StaticResource NtSeries1Color}" />
+      <SolidColorBrush x:Key="NtSeries2Brush" Color="{StaticResource NtSeries2Color}" />
+      <SolidColorBrush x:Key="NtSeries3Brush" Color="{StaticResource NtSeries3Color}" />
+      <SolidColorBrush x:Key="NtSeries4Brush" Color="{StaticResource NtSeries4Color}" />
+      <SolidColorBrush x:Key="NtSeries5Brush" Color="{StaticResource NtSeries5Color}" />
+      <SolidColorBrush x:Key="NtSeries6Brush" Color="{StaticResource NtSeries6Color}" />
+      <SolidColorBrush x:Key="NtSeries7Brush" Color="{StaticResource NtSeries7Color}" />
+      <SolidColorBrush x:Key="NtSeries8Brush" Color="{StaticResource NtSeries8Color}" />
+      <BoxShadows x:Key="NtPopupShadow">0 8 24 0 #99000000</BoxShadows>
+
+      <!-- Keep the few Fluent controls we do not restyle on the brand accent. -->
+      <Color x:Key="SystemAccentColor">#3FD9C1</Color>
+      <Color x:Key="SystemAccentColorDark1">#2FB8A3</Color>
+      <Color x:Key="SystemAccentColorLight1">#62E3CF</Color>
+    </ResourceDictionary>
+
+    <!-- =============================================================== LIGHT -->
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="NtWindowColor">#F4F5F7</Color>
+      <Color x:Key="NtSurfaceColor">#FFFFFF</Color>
+      <Color x:Key="NtSurfaceRaisedColor">#F7F8FA</Color>
+      <Color x:Key="NtSurfaceSunkenColor">#ECEEF1</Color>
+      <Color x:Key="NtControlColor">#E7EAED</Color>
+      <Color x:Key="NtControlHoverColor">#DDE1E5</Color>
+      <Color x:Key="NtControlPressedColor">#D2D7DC</Color>
+      <Color x:Key="NtBorderColor">#DCE0E4</Color>
+      <Color x:Key="NtBorderStrongColor">#BEC6CD</Color>
+      <Color x:Key="NtGridLineColor">#E6E9EC</Color>
+      <Color x:Key="NtTextPrimaryColor">#161A1E</Color>
+      <Color x:Key="NtTextSecondaryColor">#4A545E</Color>
+      <Color x:Key="NtTextMutedColor">#626D77</Color>
+      <Color x:Key="NtTextDisabledColor">#AEB6BD</Color>
+      <Color x:Key="NtAccentColor">#09796B</Color>
+      <Color x:Key="NtAccentHoverColor">#086A5E</Color>
+      <Color x:Key="NtAccentPressedColor">#075A50</Color>
+      <Color x:Key="NtAccentSubtleColor">#D8F3EE</Color>
+      <Color x:Key="NtOnAccentColor">#FFFFFF</Color>
+      <Color x:Key="NtVioletColor">#5E4AD4</Color>
+      <Color x:Key="NtVioletSubtleColor">#E7E3FB</Color>
+      <Color x:Key="NtAttentionColor">#9A5A0E</Color>
+      <Color x:Key="NtAttentionSubtleColor">#FAEBD9</Color>
+      <Color x:Key="NtCriticalColor">#B92C3C</Color>
+      <Color x:Key="NtCriticalSubtleColor">#FADDE0</Color>
+      <Color x:Key="NtInfoColor">#1B6BB3</Color>
+      <Color x:Key="NtInfoSubtleColor">#DDECF9</Color>
+      <Color x:Key="NtOnCriticalColor">#FFFFFF</Color>
+      <Color x:Key="NtScrimColor">#73161A1E</Color>
+      <Color x:Key="NtShadowColor">#33161A1E</Color>
+      <Color x:Key="NtSelectionColor">#4009796B</Color>
+      <!-- Chart series palette: the dark hues darkened about 20 %. -->
+      <Color x:Key="NtSeries1Color">#09796B</Color>
+      <Color x:Key="NtSeries2Color">#5E4AD4</Color>
+      <Color x:Key="NtSeries3Color">#C28F48</Color>
+      <Color x:Key="NtSeries4Color">#488DC2</Color>
+      <Color x:Key="NtSeries5Color">#C2627C</Color>
+      <Color x:Key="NtSeries6Color">#91AE48</Color>
+      <Color x:Key="NtSeries7Color">#B370C0</Color>
+      <Color x:Key="NtSeries8Color">#66A7BA</Color>
+
+      <SolidColorBrush x:Key="NtWindowBrush" Color="{StaticResource NtWindowColor}" />
+      <SolidColorBrush x:Key="NtSurfaceBrush" Color="{StaticResource NtSurfaceColor}" />
+      <SolidColorBrush x:Key="NtSurfaceRaisedBrush" Color="{StaticResource NtSurfaceRaisedColor}" />
+      <SolidColorBrush x:Key="NtSurfaceSunkenBrush" Color="{StaticResource NtSurfaceSunkenColor}" />
+      <SolidColorBrush x:Key="NtControlBrush" Color="{StaticResource NtControlColor}" />
+      <SolidColorBrush x:Key="NtControlHoverBrush" Color="{StaticResource NtControlHoverColor}" />
+      <SolidColorBrush x:Key="NtControlPressedBrush" Color="{StaticResource NtControlPressedColor}" />
+      <SolidColorBrush x:Key="NtBorderBrush" Color="{StaticResource NtBorderColor}" />
+      <SolidColorBrush x:Key="NtBorderStrongBrush" Color="{StaticResource NtBorderStrongColor}" />
+      <SolidColorBrush x:Key="NtGridLineBrush" Color="{StaticResource NtGridLineColor}" />
+      <SolidColorBrush x:Key="NtTextPrimaryBrush" Color="{StaticResource NtTextPrimaryColor}" />
+      <SolidColorBrush x:Key="NtTextSecondaryBrush" Color="{StaticResource NtTextSecondaryColor}" />
+      <SolidColorBrush x:Key="NtTextMutedBrush" Color="{StaticResource NtTextMutedColor}" />
+      <SolidColorBrush x:Key="NtTextDisabledBrush" Color="{StaticResource NtTextDisabledColor}" />
+      <SolidColorBrush x:Key="NtAccentBrush" Color="{StaticResource NtAccentColor}" />
+      <SolidColorBrush x:Key="NtAccentHoverBrush" Color="{StaticResource NtAccentHoverColor}" />
+      <SolidColorBrush x:Key="NtAccentPressedBrush" Color="{StaticResource NtAccentPressedColor}" />
+      <SolidColorBrush x:Key="NtAccentSubtleBrush" Color="{StaticResource NtAccentSubtleColor}" />
+      <SolidColorBrush x:Key="NtOnAccentBrush" Color="{StaticResource NtOnAccentColor}" />
+      <SolidColorBrush x:Key="NtVioletBrush" Color="{StaticResource NtVioletColor}" />
+      <SolidColorBrush x:Key="NtVioletSubtleBrush" Color="{StaticResource NtVioletSubtleColor}" />
+      <SolidColorBrush x:Key="NtAttentionBrush" Color="{StaticResource NtAttentionColor}" />
+      <SolidColorBrush x:Key="NtAttentionSubtleBrush" Color="{StaticResource NtAttentionSubtleColor}" />
+      <SolidColorBrush x:Key="NtCriticalBrush" Color="{StaticResource NtCriticalColor}" />
+      <SolidColorBrush x:Key="NtCriticalSubtleBrush" Color="{StaticResource NtCriticalSubtleColor}" />
+      <SolidColorBrush x:Key="NtInfoBrush" Color="{StaticResource NtInfoColor}" />
+      <SolidColorBrush x:Key="NtInfoSubtleBrush" Color="{StaticResource NtInfoSubtleColor}" />
+      <SolidColorBrush x:Key="NtOnCriticalBrush" Color="{StaticResource NtOnCriticalColor}" />
+      <SolidColorBrush x:Key="NtScrimBrush" Color="{StaticResource NtScrimColor}" />
+      <SolidColorBrush x:Key="NtSelectionBrush" Color="{StaticResource NtSelectionColor}" />
+      <SolidColorBrush x:Key="NtSeries1Brush" Color="{StaticResource NtSeries1Color}" />
+      <SolidColorBrush x:Key="NtSeries2Brush" Color="{StaticResource NtSeries2Color}" />
+      <SolidColorBrush x:Key="NtSeries3Brush" Color="{StaticResource NtSeries3Color}" />
+      <SolidColorBrush x:Key="NtSeries4Brush" Color="{StaticResource NtSeries4Color}" />
+      <SolidColorBrush x:Key="NtSeries5Brush" Color="{StaticResource NtSeries5Color}" />
+      <SolidColorBrush x:Key="NtSeries6Brush" Color="{StaticResource NtSeries6Color}" />
+      <SolidColorBrush x:Key="NtSeries7Brush" Color="{StaticResource NtSeries7Color}" />
+      <SolidColorBrush x:Key="NtSeries8Brush" Color="{StaticResource NtSeries8Color}" />
+      <BoxShadows x:Key="NtPopupShadow">0 8 24 0 #33161A1E</BoxShadows>
+
+      <Color x:Key="SystemAccentColor">#09796B</Color>
+      <Color x:Key="SystemAccentColorDark1">#086A5E</Color>
+      <Color x:Key="SystemAccentColorLight1">#09796B</Color>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- ============================================================ TYPOGRAPHY -->
+  <!-- Inter is bundled (Avalonia.Fonts.Inter). The rest of the chain covers missing glyphs, in particular CJK. -->
+  <FontFamily x:Key="NtFontFamily">fonts:Inter#Inter, Segoe UI Variable, Segoe UI, Microsoft YaHei UI, PingFang SC</FontFamily>
+  <!-- Only where a monospace grid is really needed (logs, licence texts, hex). -->
+  <FontFamily x:Key="NtMonoFontFamily">Cascadia Mono, Consolas, Microsoft YaHei UI, monospace</FontFamily>
+
+  <!-- NtFontSizeCaption is raised to 12 at run time for Chinese (DESIGN.md: Chinese never below 12 px). -->
+  <sys:Double x:Key="NtFontSizeCaption">11</sys:Double>
+  <sys:Double x:Key="NtFontSizeSmall">12</sys:Double>
+  <sys:Double x:Key="NtFontSizeBody">13</sys:Double>
+  <sys:Double x:Key="NtFontSizeSubtitle">15</sys:Double>
+  <sys:Double x:Key="NtFontSizeTitle">20</sys:Double>
+  <sys:Double x:Key="NtFontSizeDisplay">28</sys:Double>
+  <!-- Line heights: 1.35 x size, rounded to whole pixels. -->
+  <sys:Double x:Key="NtLineHeightSmall">16</sys:Double>
+  <sys:Double x:Key="NtLineHeightBody">18</sys:Double>
+  <sys:Double x:Key="NtLineHeightSubtitle">20</sys:Double>
+  <!-- Caption letter-spacing (0.4 px); set to 0 at run time for Chinese. -->
+  <sys:Double x:Key="NtCaptionLetterSpacing">0.4</sys:Double>
+
+  <FontWeight x:Key="NtFontWeightRegular">Normal</FontWeight>
+  <FontWeight x:Key="NtFontWeightMedium">Medium</FontWeight>
+  <FontWeight x:Key="NtFontWeightSemibold">SemiBold</FontWeight>
+
+  <!-- ================================================================= SPACE -->
+  <sys:Double x:Key="NtSpace4">4</sys:Double>
+  <sys:Double x:Key="NtSpace8">8</sys:Double>
+  <sys:Double x:Key="NtSpace12">12</sys:Double>
+  <sys:Double x:Key="NtSpace16">16</sys:Double>
+  <sys:Double x:Key="NtSpace24">24</sys:Double>
+  <sys:Double x:Key="NtSpace32">32</sys:Double>
+  <Thickness x:Key="NtPagePadding">24</Thickness>
+  <Thickness x:Key="NtPagePaddingCompact">16</Thickness>
+  <Thickness x:Key="NtPanelPadding">16</Thickness>
+  <sys:Double x:Key="NtPanelGap">12</sys:Double>
+
+  <!-- ================================================================= SHAPE -->
+  <CornerRadius x:Key="NtRadiusControl">4</CornerRadius>
+  <CornerRadius x:Key="NtRadiusPanel">6</CornerRadius>
+  <CornerRadius x:Key="NtRadiusFull">999</CornerRadius>
+  <sys:Double x:Key="NtControlHeightCompact">28</sys:Double>
+  <sys:Double x:Key="NtControlHeight">32</sys:Double>
+  <sys:Double x:Key="NtControlHeightLarge">36</sys:Double>
+  <sys:Double x:Key="NtIconSize">16</sys:Double>
+  <sys:Double x:Key="NtIconSizeNav">20</sys:Double>
+  <sys:Double x:Key="NtIconSizeEmptyState">32</sys:Double>
+
+  <!-- ================================================================ LAYOUT -->
+  <sys:Double x:Key="NtNavRailWidth">208</sys:Double>
+  <sys:Double x:Key="NtNavRailCollapsedWidth">56</sys:Double>
+  <sys:Double x:Key="NtTopBarHeight">48</sys:Double>
+</ResourceDictionary>

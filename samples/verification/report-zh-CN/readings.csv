@@ -1,0 +1,14 @@
+﻿reading,title,data,available_devices,devices_that_say,available_percent,sources,reasons
+CpuLoad,CPU 占用率,with_simulated,3,3,,Windows: 3,
+CpuTemperature,CPU 温度,with_simulated,1,3,,LibreHardwareMonitor: 1,"NeedsElevation: 1, NeedsDriver: 1"
+CpuPower,CPU 功耗,with_simulated,1,1,,LibreHardwareMonitor: 1,
+CpuFanRpm,CPU 风扇转速,with_simulated,1,2,,LibreHardwareMonitor: 1,NotExposedByFirmware: 1
+GpuLoad,显卡占用率,with_simulated,1,1,,NVML: 1,
+GpuTemperature,显卡温度,with_simulated,1,1,,NVML: 1,
+GpuPower,显卡功耗,with_simulated,2,3,,"ADLX: 1, NVML: 1",VendorInterfaceUnavailable: 1
+GpuFanRpm,显卡风扇转速,with_simulated,1,1,,ADLX: 1,
+GpuFanPercent,显卡风扇转速百分比,with_simulated,1,1,,NVML: 1,
+CaseFanRpm,机箱风扇转速,with_simulated,1,1,,LibreHardwareMonitor: 1,
+PumpRpm,水泵转速,with_simulated,0,1,,,NotPresent: 1
+BatteryLevel,电池电量,with_simulated,1,1,,Windows: 1,
+AcOnline,外接电源,with_simulated,1,1,,Windows: 1,

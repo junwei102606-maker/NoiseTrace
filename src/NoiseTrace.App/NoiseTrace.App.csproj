@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>NoiseTrace.App</RootNamespace>
+    <AssemblyName>NoiseTrace</AssemblyName>
+    <Description>NoiseTrace desktop application.</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\noisetrace.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <TieredPGO>true</TieredPGO>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- CS1591: XML docs are required on the shell's public API surface, not on every generated/partial view member. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="NoiseTrace.Notices.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NoiseTrace.App.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Avalonia.Skia" />
+    <!-- Headless platform: used only by the "screenshots" command-line mode (visual QA) and by the UI tests. -->
+    <PackageReference Include="Avalonia.Headless" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Engine\NoiseTrace.Engine.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Analysis\NoiseTrace.Analysis.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Dsp\NoiseTrace.Dsp.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Audio\NoiseTrace.Audio.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Audio.Wasapi\NoiseTrace.Audio.Wasapi.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Hardware\NoiseTrace.Hardware.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Hardware.Windows\NoiseTrace.Hardware.Windows.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Charts\NoiseTrace.Charts.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Storage\NoiseTrace.Storage.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Probe\NoiseTrace.Probe.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Simulation\NoiseTrace.Simulation.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Reporting\NoiseTrace.Reporting.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Verification\NoiseTrace.Verification.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Verification.Engine\NoiseTrace.Verification.Engine.csproj" />
+  </ItemGroup>
+  <!-- Native packages ship 100 MB of debug symbols and libraries ship IntelliSense files; neither belongs in a release. -->
+  <Target Name="DropDebugFilesFromPublish" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb' Or '%(Extension)' == '.xml'" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,242 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:c="using:NoiseTrace.App.Controls">
+  <!-- Control themes of the NoiseTrace components (docs/DESIGN.md section 6). -->
+
+  <ControlTheme x:Key="{x:Type c:Section}" TargetType="c:Section">
+    <Setter Property="Background" Value="{DynamicResource NtSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource NtBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource NtRadiusPanel}" />
+    <Setter Property="Padding" Value="{StaticResource NtPanelPadding}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <DockPanel Margin="{TemplateBinding Padding}">
+            <Grid x:Name="HeaderRow" DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,12" MinHeight="20">
+              <StackPanel Spacing="2" VerticalAlignment="Center">
+                <ContentPresenter x:Name="PART_HeaderPresenter"
+                                  Content="{TemplateBinding Header}"
+                                  ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                  FontSize="{StaticResource NtFontSizeBody}"
+                                  FontWeight="{StaticResource NtFontWeightSemibold}"
+                                  Foreground="{DynamicResource NtTextPrimaryBrush}" />
+                <TextBlock Classes="Small Secondary Wrap"
+                           Text="{TemplateBinding Description}"
+                           IsVisible="{Binding Description, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+              <ContentPresenter Grid.Column="1" Content="{TemplateBinding Actions}" VerticalAlignment="Top" Margin="12,0,0,0" />
+            </Grid>
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+          </DockPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:noheader /template/ Grid#HeaderRow">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <!-- Flush: charts fill the panel to its border. -->
+    <Style Selector="^.Flush">
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="^.Flush /template/ Grid#HeaderRow">
+      <Setter Property="Margin" Value="16,10,10,8" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type c:StatusChip}" TargetType="c:StatusChip">
+    <Setter Property="Background" Value="{DynamicResource NtControlBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource NtTextSecondaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource NtTextMutedBrush}" />
+    <Setter Property="FontSize" Value="{StaticResource NtFontSizeSmall}" />
+    <Setter Property="FontWeight" Value="{StaticResource NtFontWeightMedium}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" CornerRadius="4" Height="22" Padding="8,0">
+          <Grid ColumnDefinitions="Auto,*">
+            <Ellipse Width="6" Height="6" Fill="{TemplateBinding BorderBrush}" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <ContentPresenter Grid.Column="1" x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" VerticalAlignment="Center">
+              <ContentPresenter.Styles>
+                <Style Selector="TextBlock">
+                  <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                </Style>
+              </ContentPresenter.Styles>
+            </ContentPresenter>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:accent">
+      <Setter Property="Background" Value="{DynamicResource NtAccentSubtleBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource NtAccentBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource NtAccentBrush}" />
+    </Style>
+    <Style Selector="^:violet">
+      <Setter Property="Background" Value="{DynamicResource NtVioletSubtleBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource NtVioletBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource NtVioletBrush}" />
+    </Style>
+    <Style Selector="^:attention">
+      <Setter Property="Background" Value="{DynamicResource NtAttentionSubtleBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource NtAttentionBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource NtAttentionBrush}" />
+    </Style>
+    <Style Selector="^:critical">
+      <Setter Property="Background" Value="{DynamicResource NtCriticalSubtleBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource NtCriticalBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource NtCriticalBrush}" />
+    </Style>
+    <Style Selector="^:info">
+      <Setter Property="Background" Value="{DynamicResource NtInfoSubtleBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource NtInfoBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource NtInfoBrush}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type c:InfoBar}" TargetType="c:InfoBar">
+    <Setter Property="Background" Value="{DynamicResource NtSurfaceRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource NtBorderStrongBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource NtTextSecondaryBrush}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" CornerRadius="{StaticResource NtRadiusPanel}" Padding="12,10">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <c:Icon x:Name="Glyph" Data="{StaticResource Icon.info}" Foreground="{TemplateBinding BorderBrush}"
+                    VerticalAlignment="Top" Margin="0,1,10,0" />
+            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+              <TextBlock Classes="BodyStrong Wrap" Text="{TemplateBinding Title}" Foreground="{DynamicResource NtTextPrimaryBrush}"
+                         IsVisible="{Binding Title, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              <TextBlock Classes="Body Wrap" Text="{TemplateBinding Message}" Foreground="{DynamicResource NtTextSecondaryBrush}"
+                         IsVisible="{Binding Message, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+            <ContentPresenter Grid.Column="2" x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                              VerticalAlignment="Center" Margin="12,0,0,0" IsVisible="{Binding Content, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:accent">
+      <Setter Property="Background" Value="{DynamicResource NtAccentSubtleBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource NtAccentBrush}" />
+    </Style>
+    <Style Selector="^:violet">
+      <Setter Property="Background" Value="{DynamicResource NtVioletSubtleBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource NtVioletBrush}" />
+    </Style>
+    <Style Selector="^:info">
+      <Setter Property="Background" Value="{DynamicResource NtInfoSubtleBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource NtInfoBrush}" />
+    </Style>
+    <Style Selector="^:attention">
+      <Setter Property="Background" Value="{DynamicResource NtAttentionSubtleBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource NtAttentionBrush}" />
+    </Style>
+    <Style Selector="^:attention /template/ c|Icon#Glyph">
+      <Setter Property="Data" Value="{StaticResource Icon.alert-triangle}" />
+    </Style>
+    <Style Selector="^:critical">
+      <Setter Property="Background" Value="{DynamicResource NtCriticalSubtleBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource NtCriticalBrush}" />
+    </Style>
+    <Style Selector="^:critical /template/ c|Icon#Glyph">
+      <Setter Property="Data" Value="{StaticResource Icon.alert-octagon}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type c:Readout}" TargetType="c:Readout">
+    <Setter Property="FontSize" Value="{StaticResource NtFontSizeTitle}" />
+    <Setter Property="Foreground" Value="{DynamicResource NtTextPrimaryBrush}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Spacing="2" Background="Transparent" ToolTip.Tip="{TemplateBinding Note}">
+          <TextBlock Classes="Small Secondary" Text="{TemplateBinding Label}" TextTrimming="CharacterEllipsis" />
+          <StackPanel Orientation="Horizontal" Spacing="4">
+            <TextBlock Classes="Numeric" Text="{TemplateBinding DisplayValue}" FontSize="{TemplateBinding FontSize}"
+                       FontWeight="{StaticResource NtFontWeightSemibold}" Foreground="{TemplateBinding Foreground}" />
+            <TextBlock x:Name="UnitText" Classes="Body Secondary" Text="{TemplateBinding Unit}" VerticalAlignment="Bottom" Margin="0,0,0,3" />
+          </StackPanel>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:unavailable">
+      <Setter Property="Foreground" Value="{DynamicResource NtTextMutedBrush}" />
+    </Style>
+    <Style Selector="^:unavailable /template/ TextBlock#UnitText">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^.Display">
+      <Setter Property="FontSize" Value="{StaticResource NtFontSizeDisplay}" />
+    </Style>
+    <Style Selector="^.Display /template/ TextBlock#UnitText">
+      <Setter Property="Margin" Value="0,0,0,5" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type c:EmptyState}" TargetType="c:EmptyState">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel MaxWidth="460" Spacing="8" Margin="24">
+          <c:Icon Data="{TemplateBinding Icon}" Size="{StaticResource NtIconSizeEmptyState}"
+                  Foreground="{DynamicResource NtTextMutedBrush}" HorizontalAlignment="Center" Margin="0,0,0,4" />
+          <TextBlock Classes="Subtitle Wrap" Text="{TemplateBinding Title}" TextAlignment="Center" />
+          <TextBlock Classes="Body Secondary Wrap" Text="{TemplateBinding Message}" TextAlignment="Center" />
+          <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" HorizontalAlignment="Center" Margin="0,8,0,0" />
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type c:SettingRow}" TargetType="c:SettingRow">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid ColumnDefinitions="*,Auto" MinHeight="44">
+          <StackPanel VerticalAlignment="Center" Spacing="2" Margin="0,6,24,6">
+            <TextBlock Classes="Body Wrap" Text="{TemplateBinding Label}" />
+            <TextBlock Classes="Small Secondary Wrap" Text="{TemplateBinding Description}"
+                       IsVisible="{Binding Description, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </StackPanel>
+          <ContentPresenter Grid.Column="1" x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" VerticalAlignment="Center" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type c:StrengthBar}" TargetType="c:StrengthBar">
+    <Setter Property="Fill" Value="{DynamicResource NtAccentBrush}" />
+    <Setter Property="Track" Value="{DynamicResource NtControlBrush}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type c:LevelBar}" TargetType="c:LevelBar">
+    <Setter Property="Fill" Value="{DynamicResource NtAccentBrush}" />
+    <Setter Property="ClipFill" Value="{DynamicResource NtCriticalBrush}" />
+    <Setter Property="Track" Value="{DynamicResource NtControlBrush}" />
+    <Setter Property="Height" Value="6" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type ToolTip}" TargetType="ToolTip">
+    <Setter Property="Background" Value="{DynamicResource NtSurfaceRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource NtBorderStrongBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource NtTextPrimaryBrush}" />
+    <Setter Property="FontSize" Value="{StaticResource NtFontSizeSmall}" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="MaxWidth" Value="340" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"
+                CornerRadius="4" Padding="8,5">
+          <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" TextWrapping="Wrap" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

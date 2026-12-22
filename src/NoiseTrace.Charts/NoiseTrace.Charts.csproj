@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>NoiseTrace.Charts</RootNamespace>
+    <Description>Custom-drawn real-time chart controls for Avalonia: waveform, spectrum, waterfall, timeline, bars, heat map.</Description>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Skia" />
+    <PackageReference Include="SkiaSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NoiseTrace.Charts.Tests" />
+    <InternalsVisibleTo Include="NoiseTrace.ChartGallery" />
+  </ItemGroup>
+</Project>

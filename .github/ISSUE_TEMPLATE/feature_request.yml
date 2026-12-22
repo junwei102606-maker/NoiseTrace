@@ -1,0 +1,16 @@
+name: Feature request / 功能建议
+description: Suggest an improvement / 提出改进建议
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What noise problem are you trying to solve? / 想解决什么异响问题？
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help? / 希望如何改进？
+    validations:
+      required: true

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0E1114">
+  <meta name="robots" content="noindex">
+  <title>NoiseTrace</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <img class="mark" src="icon.svg" alt="" width="32" height="32">
+    <div class="brand">
+      <h1>Noise<span>Trace</span></h1>
+      <p data-i18n="page.subtitle">Phone probe</p>
+    </div>
+    <button id="language" class="ghost compact" type="button"></button>
+  </header>
+
+  <main>
+    <noscript><p class="panel">This page needs JavaScript. 本页面需要启用 JavaScript。</p></noscript>
+
+    <section class="panel status" id="status" data-tone="neutral" aria-live="polite">
+      <p class="status-line"><span class="dot" aria-hidden="true"></span><strong id="status-title"></strong></p>
+      <p id="status-text" class="secondary"></p>
+    </section>
+
+    <section class="panel code" id="code-panel" hidden aria-live="assertive">
+      <h2 data-i18n="code.title"></h2>
+      <p id="code" class="code-digits"></p>
+      <p class="secondary" data-i18n="code.text"></p>
+    </section>
+
+    <section class="panel problem" id="problem" hidden role="alert">
+      <strong id="problem-title"></strong>
+      <p id="problem-text" class="secondary"></p>
+      <p id="problem-detail" class="muted small"></p>
+    </section>
+
+    <section class="panel meter" id="meter-panel">
+      <h2 data-i18n="meter.title"></h2>
+      <p class="reading"><span id="level">—</span> <span class="unit">dBFS</span></p>
+      <div class="track" role="img" id="track">
+        <div class="fill" id="fill"></div>
+        <div class="peak" id="peak"></div>
+      </div>
+      <div class="scale" aria-hidden="true"><span>−90</span><span>−60</span><span>−30</span><span>0</span></div>
+      <p id="meter-note" class="note" hidden></p>
+    </section>
+
+    <button id="start" class="primary" type="button"></button>
+
+    <section class="panel" id="positions-panel" hidden>
+      <h2 data-i18n="positions.title"></h2>
+      <p class="secondary" data-i18n="positions.text"></p>
+      <div id="positions" class="positions"></div>
+      <button id="position-none" class="ghost" type="button" data-i18n="positions.none" hidden></button>
+    </section>
+
+    <section class="panel" id="facts-panel" hidden>
+      <h2 data-i18n="facts.title"></h2>
+      <dl id="facts"></dl>
+      <p id="processing-note" class="note" hidden></p>
+    </section>
+
+    <section class="panel notes">
+      <h2 data-i18n="notes.title"></h2>
+      <ul>
+        <li data-i18n="notes.screen"></li>
+        <li data-i18n="notes.place"></li>
+        <li data-i18n="notes.privacy"></li>
+        <li data-i18n="notes.level"></li>
+      </ul>
+      <details>
+        <summary data-i18n="certificate.title"></summary>
+        <p class="secondary" data-i18n="certificate.text"></p>
+        <p class="secondary" data-i18n="certificate.risk"></p>
+      </details>
+    </section>
+
+    <button id="disconnect" class="ghost" type="button" data-i18n="action.disconnect" hidden></button>
+  </main>
+</body>
+</html>

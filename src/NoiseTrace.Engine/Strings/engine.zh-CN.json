@@ -1,0 +1,71 @@
+{
+  "engine.test.electrical.title": "电流声检测",
+  "engine.test.electrical.description": "啸叫、嘶嘶声或嗡嗡声，似乎会随电脑的工作状态变化。对比电脑空闲与繁忙时的声音。",
+  "engine.test.electrical.idle": "请关闭占用较高的程序，让电脑停在桌面，不要操作。",
+  "engine.test.electrical.load": "请打开占用较高的程序，例如游戏或视频导出，并保持运行。",
+
+  "engine.test.gpu.title": "显卡啸叫排查",
+  "engine.test.gpu.description": "玩游戏时出现的高频声音。同时检查限制帧率后声音是否变化。",
+  "engine.test.gpu.idle": "请关闭游戏，停在桌面。",
+  "engine.test.gpu.uncapped": "请在不限制帧率的情况下打开游戏，进入能听到异响的场景。",
+  "engine.test.gpu.capped": "请在游戏或显卡驱动中把帧率限制为 60，并停留在同一场景。",
+
+  "engine.test.charger.title": "笔记本充电异响排查",
+  "engine.test.charger.description": "充电时出现的滋滋声或嗡嗡声。对比使用电池与连接充电器时的声音。",
+  "engine.test.charger.ac-off": "请拔掉充电器，不要移动麦克风和笔记本。",
+  "engine.test.charger.ac-on": "请重新插上充电器。",
+
+  "engine.test.fan.title": "风扇异响排查",
+  "engine.test.fan.description": "嗡鸣、咔哒声，或音调忽高忽低。在风扇加速和减速的过程中监听。",
+  "engine.test.fan.idle": "请让电脑保持空闲，直到风扇安静下来。",
+  "engine.test.fan.load": "请打开占用较高的程序，让风扇加速。",
+  "engine.test.fan.cooldown": "请关闭占用较高的程序，让风扇慢下来。",
+
+  "engine.test.periodic.title": "周期性异响排查",
+  "engine.test.periodic.description": "反复出现的滴答、咔嗒或敲击声。测量它的规律，并与风扇转速对比。",
+  "engine.test.periodic.steady": "等到能听见异响后，请保持现状，不要操作。",
+
+  "engine.test.game.title": "游戏运行异响排查",
+  "engine.test.game.description": "照常玩游戏即可。NoiseTrace 在后台监听，并与硬件读数对比。",
+  "engine.test.game.idle": "请让电脑停在桌面，不要操作。",
+  "engine.test.game.game": "请打开游戏，像平常一样玩。请戴上耳机，以免录到游戏声音。",
+
+  "engine.test.custom.title": "自定义检测",
+  "engine.test.custom.description": "对比任意两种情况，例如机箱打开与合上。",
+  "engine.test.custom.phase": "请准备好这种情况：{0}",
+
+  "engine.layout.tower": "台式机（塔式）",
+  "engine.layout.sff": "小型台式机",
+  "engine.layout.laptop": "笔记本电脑",
+  "engine.layout.custom": "自定义布局",
+
+  "engine.position.front": "机箱前方",
+  "engine.position.top": "机箱顶部",
+  "engine.position.rear": "机箱后方",
+  "engine.position.side": "机箱侧板",
+  "engine.position.cpu": "处理器散热器外侧",
+  "engine.position.gpu": "显卡外侧",
+  "engine.position.psu": "电源外侧",
+  "engine.position.hingeLeft": "转轴左侧",
+  "engine.position.hingeRight": "转轴右侧",
+  "engine.position.keyboard": "键盘上方",
+  "engine.position.left": "左侧边缘",
+  "engine.position.right": "右侧边缘",
+  "engine.position.frontEdge": "前侧边缘",
+  "engine.position.charger": "充电接口",
+
+  "engine.condition.idle": "空闲",
+  "engine.condition.load": "高负载",
+  "engine.condition.uncapped": "游戏，不限帧率",
+  "engine.condition.capped": "游戏，限制帧率",
+  "engine.condition.ac-off": "使用电池",
+  "engine.condition.ac-on": "连接充电器",
+  "engine.condition.cooldown": "降温中",
+  "engine.condition.steady": "稳定状态",
+  "engine.condition.game": "游戏中",
+
+  "interval.a": "片段 A（{0} 至 {1}）",
+  "interval.b": "片段 B（{0} 至 {1}）",
+  "interval.short": "至少有一个片段不足十秒。片段越长，结果越可靠。",
+  "interval.single": "每个片段只测量了一次。对比只能说明两者有何不同，不能说明原因。"
+}

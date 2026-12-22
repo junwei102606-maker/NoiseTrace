@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>NoiseTrace.Dsp</RootNamespace>
+    <!-- Numeric loops are unusably slow unoptimised; the live pipeline and the tests must keep up in Debug builds too. -->
+    <Optimize>true</Optimize>
+    <Description>FFT, STFT, spectral features, tone and periodicity detection, signal synthesis. Pure managed code.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+  </ItemGroup>
+</Project>

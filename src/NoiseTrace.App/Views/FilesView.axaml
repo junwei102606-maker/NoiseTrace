@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:sv="using:NoiseTrace.App.Services"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.FilesView"
+             x:DataType="vm:FilesViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="12" MaxWidth="1000">
+      <!-- Drop zone. Files can be dropped anywhere on the window; this is the place that says so. -->
+      <c:Section>
+        <StackPanel Spacing="8" Margin="0,16">
+          <c:Icon Data="{StaticResource Icon.folder-open}" Size="32" Foreground="{DynamicResource NtTextMutedBrush}" HorizontalAlignment="Center" />
+          <TextBlock Classes="Title Wrap" Text="{l:T files.title}" TextAlignment="Center" />
+          <TextBlock Classes="Body Secondary Wrap" Text="{l:T files.formats}" TextAlignment="Center" MaxWidth="560" />
+          <Button Classes="Primary Large" Content="{l:T files.choose}" Command="{Binding ChooseCommand}" HorizontalAlignment="Center" Margin="0,8,0,0" />
+          <CheckBox IsChecked="{Binding KeepAudio}" Content="{l:T files.keepAudio}" ToolTip.Tip="{l:T files.keepAudio.hint}" HorizontalAlignment="Center" />
+        </StackPanel>
+      </c:Section>
+
+      <c:Section Header="{l:T files.queue}" IsVisible="{Binding HasJobs}">
+        <ItemsControl ItemsSource="{Binding Jobs}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="sv:FileJob">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16" Margin="0,6">
+                <StackPanel Spacing="4">
+                  <TextBlock Classes="Body" Text="{Binding Name}" ToolTip.Tip="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                  <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress}" IsIndeterminate="{Binding !IsReading}" IsVisible="{Binding IsWorking}" HorizontalAlignment="Stretch" />
+                  <TextBlock Classes="Small Secondary Wrap Numeric" Text="{Binding StateText}" IsVisible="{Binding !IsFailed}" />
+                  <TextBlock Classes="Small Attention Wrap" Text="{Binding StateText}" ToolTip.Tip="{Binding FailureDetails}" IsVisible="{Binding IsFailed}" />
+                </StackPanel>
+                <Button Grid.Column="1" Classes="Compact" VerticalAlignment="Center"
+                        Command="{Binding $parent[UserControl].((vm:FilesViewModel)DataContext).RemoveCommand}" CommandParameter="{Binding}">
+                  <Panel>
+                    <TextBlock Text="{l:T common.cancel}" IsVisible="{Binding IsActive}" />
+                    <TextBlock Text="{l:T files.remove}" IsVisible="{Binding IsFailed}" />
+                  </Panel>
+                </Button>
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </c:Section>
+
+      <c:InfoBar Kind="Info" Title="{l:T files.limits}" Message="{l:T files.limits.text}" />
+
+      <c:Section Header="{l:T files.results}" Classes="Flush" IsVisible="{Binding HasResults}">
+        <ItemsControl ItemsSource="{Binding Results}" Margin="0,0,0,8">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:SessionItem">
+              <Button Classes="Ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="16,8" AutomationProperties.Name="{Binding Name}"
+                      Command="{Binding $parent[UserControl].((vm:FilesViewModel)DataContext).OpenCommand}" CommandParameter="{Binding}">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
+                  <StackPanel Spacing="2">
+                    <TextBlock Classes="Body Primary" Text="{Binding Name}" ToolTip.Tip="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Classes="Small Secondary" Text="{Binding Headline}" IsVisible="{Binding HasHeadline}" ToolTip.Tip="{Binding Headline}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Classes="Small Muted Numeric" Text="{Binding Detail}" />
+                  </StackPanel>
+                  <c:StatusChip Grid.Column="1" Kind="Violet" Content="{l:T session.simulated}" IsVisible="{Binding IsSimulated}" />
+                  <c:Icon Grid.Column="2" Data="{StaticResource Icon.chevron-right}" VerticalAlignment="Center" />
+                </Grid>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </c:Section>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

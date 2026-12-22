@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>NoiseTrace.Probe</RootNamespace>
+    <Description>Phone probe: local HTTPS/WebSocket server, pairing, web client, time alignment.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Audio\NoiseTrace.Audio.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Net.Codecrete.QrCodeGenerator" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <!-- The phone page: plain files, no build step. Served only from memory (see StaticContent in ProbeHost.cs). -->
+  <ItemGroup>
+    <EmbeddedResource Include="wwwroot\*" LogicalName="NoiseTrace.Probe.wwwroot.%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NoiseTrace.Probe.Tests" />
+    <InternalsVisibleTo Include="NoiseTrace.App.Tests" />
+    <InternalsVisibleTo Include="NoiseTrace.Verification.Tests" />
+  </ItemGroup>
+</Project>

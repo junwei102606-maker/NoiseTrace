@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>NoiseTrace.Storage</RootNamespace>
+    <Description>Local session library, .ntsession import/export, settings persistence.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Tests drive the crash simulation and writer pause hooks, which are deliberately not public API. -->
+    <InternalsVisibleTo Include="NoiseTrace.Storage.Tests" />
+  </ItemGroup>
+</Project>

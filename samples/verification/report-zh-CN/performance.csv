@@ -1,0 +1,3 @@
+﻿app_version,data,devices,packages,processor_percent_median,processor_percent_lowest,processor_percent_highest,memory_mb_median,memory_mb_lowest,memory_mb_highest,packages_with_lost_sound,packages_with_interruptions
+0.12.0,with_simulated,3,5,6.8767,5.92,7.9433,264,256,272,0,0
+0.13.0-sample,with_simulated,1,1,9.0583,9.0583,9.0583,280,280,280,0,0

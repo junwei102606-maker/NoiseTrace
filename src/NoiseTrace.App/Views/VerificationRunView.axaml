@@ -1,0 +1,140 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="using:System"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:vw="using:NoiseTrace.App.Views"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.VerificationRunView"
+             x:DataType="vm:VerificationViewModel">
+  <DockPanel>
+    <!-- How far it is -->
+    <StackPanel DockPanel.Dock="Top" Margin="24,20,24,0" MaxWidth="900" Spacing="8">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+        <TextBlock Classes="Subtitle" Text="{Binding RunTitle}" />
+        <TextBlock Grid.Column="1" Classes="Small Secondary Numeric" VerticalAlignment="Center" Text="{Binding StepText}" />
+      </Grid>
+      <ProgressBar Minimum="0" Maximum="100" Value="{Binding Percent}" HorizontalAlignment="Stretch" AutomationProperties.Name="{l:T verifyview.run.progress}" />
+      <TextBlock Classes="Small Secondary Numeric" Text="{Binding LeftText}" HorizontalAlignment="Right" />
+    </StackPanel>
+
+    <!-- Whether the microphone is open, what it costs, and the way out: always in view -->
+    <Border Classes="Footer" DockPanel.Dock="Bottom">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="20" MaxWidth="900">
+        <Panel VerticalAlignment="Center" MinWidth="236">
+          <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="10" IsVisible="{Binding IsMicrophoneOpen}">
+            <c:Icon Data="{StaticResource Icon.mic}" Size="20" Kind="Accent" VerticalAlignment="Center" />
+            <StackPanel Grid.Column="1" Spacing="4">
+              <TextBlock Classes="Small" Text="{l:T verifyview.run.microphone.open}" AutomationProperties.LiveSetting="Polite" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <c:LevelBar Width="116" Level="{Binding Level}" VerticalAlignment="Center" />
+                <TextBlock Classes="Small Secondary Numeric" Text="{Binding LevelText}" />
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+          <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding IsMicrophoneClosed}">
+            <c:Icon Data="{StaticResource Icon.mic-off}" Size="20" Kind="Neutral" VerticalAlignment="Center" />
+            <TextBlock Classes="Small Secondary" Text="{l:T verifyview.run.microphone.closed}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Panel>
+        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+          <TextBlock Classes="Small Secondary Numeric"><Run Text="{l:T overview.cpu}" /><Run Text="  " /><Run Text="{Binding CpuText, Mode=OneWay}" /></TextBlock>
+          <TextBlock Classes="Small Secondary Numeric"><Run Text="{l:T verifyview.pc.memory}" /><Run Text="  " /><Run Text="{Binding MemoryText, Mode=OneWay}" /></TextBlock>
+        </StackPanel>
+        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <Button Content="{Binding PauseText}" Command="{Binding TogglePauseCommand}" IsEnabled="{Binding CanStop}" c:WhenDisabled.Reason="{l:T verifyview.run.stopping}" MinWidth="88" />
+          <Button Classes="Danger" Content="{Binding CancelText}" Command="{Binding CancelCommand}" IsEnabled="{Binding CanStop}" c:WhenDisabled.Reason="{l:T verifyview.run.stopping}" MinWidth="88" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <ScrollViewer>
+      <StackPanel Margin="24,12,24,24" MaxWidth="900" Spacing="12">
+        <!-- What is being checked right now -->
+        <c:Section IsVisible="{Binding HasNoPrompt}">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16" MinHeight="64">
+            <c:Icon Data="{Binding CurrentIcon}" Size="28" Kind="Accent" VerticalAlignment="Center" />
+            <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+              <TextBlock Classes="Subtitle Wrap" Text="{Binding CurrentTitle}" AutomationProperties.LiveSetting="Polite" />
+              <TextBlock Classes="Body Secondary Wrap" Text="{Binding CurrentText}" />
+              <TextBlock Classes="Small Attention Wrap" Text="{l:T verifyview.run.pausing}" IsVisible="{Binding IsPausing}" />
+            </StackPanel>
+          </Grid>
+        </c:Section>
+
+        <!-- What the user has to do. It goes away when the check has noticed it. -->
+        <Border Background="{DynamicResource NtSurfaceBrush}" BorderBrush="{DynamicResource NtAccentBrush}" BorderThickness="1" CornerRadius="6" Padding="20,16" IsVisible="{Binding HasPrompt}">
+          <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="12">
+            <c:StatusChip Kind="Accent" Content="{l:T verifyview.prompt.turn}" IsVisible="{Binding !IsCountdown}" />
+            <TextBlock Classes="Title Wrap" Text="{Binding PromptTitle}" AutomationProperties.LiveSetting="Assertive" />
+            <TextBlock Classes="Subtitle Wrap" FontWeight="Normal" Text="{Binding PromptText}" />
+            <TextBlock Text="{Binding Countdown}" IsVisible="{Binding IsCountdown}" FontSize="48" FontWeight="SemiBold" FontFeatures="tnum" Foreground="{DynamicResource NtAccentBrush}" />
+            <ItemsControl ItemsSource="{Binding Answers}" IsVisible="{Binding Answers.Count}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Spacing="8" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:PromptAnswer">
+                  <Button Classes="Large" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" CommandParameter="{Binding}" AutomationProperties.Name="{Binding Text}"
+                          Command="{Binding $parent[UserControl].((vm:VerificationViewModel)DataContext).AnswerCommand}">
+                    <TextBlock Classes="Body Wrap" Text="{Binding Text}" Margin="0,6" />
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <vw:VerificationDiagnosisView DataContext="{Binding PromptDiagnosis}" IsVisible="{Binding $parent[UserControl].((vm:VerificationViewModel)DataContext).IsFeedback}" />
+            <vw:VerificationFeedbackView DataContext="{Binding Feedback}" IsVisible="{Binding $parent[UserControl].((vm:VerificationViewModel)DataContext).IsFeedback}" />
+            <TextBlock Classes="Body Secondary Wrap" Text="{l:T verifyview.prompt.detects}" IsVisible="{Binding DetectsItself}" />
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+              <Button Classes="Primary Large" Content="{l:T verifyview.prompt.continue}" Command="{Binding ContinueCommand}" IsVisible="{Binding IsInstruction}" MinWidth="120" />
+              <Button Classes="Large" Content="{Binding SkipText}" Command="{Binding SkipCommand}" IsVisible="{Binding CanSkip}" />
+            </StackPanel>
+          </StackPanel>
+          <!-- Beside the request to scan it, so that it is in view without scrolling, also in a low window -->
+          <StackPanel Grid.Column="1" Margin="24,0,0,0" Spacing="6" VerticalAlignment="Top">
+            <StackPanel.IsVisible>
+              <MultiBinding Converter="{x:Static BoolConverters.And}">
+                <Binding Path="ShowsPhone" />
+                <Binding Path="Probe.ShowQr" />
+              </MultiBinding>
+            </StackPanel.IsVisible>
+            <c:QrCode Width="216" Height="216" Modules="{Binding Probe.Pairing?.QrModules}" AutomationProperties.Name="{l:T probe.pair.title}" />
+            <TextBlock Classes="Small Muted Numeric Wrap" MaxWidth="216" Text="{Binding Probe.ExpiresText}" HorizontalAlignment="Center" />
+          </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- The QR code and the four digits, as on the devices page -->
+        <Panel IsVisible="{Binding ShowsPhone}">
+          <vw:ProbeView DataContext="{Binding Probe}" IsPartOfStep="True" />
+        </Panel>
+
+        <c:Section Header="{l:T verifyview.run.done}" IsVisible="{Binding HasDone}">
+          <ItemsControl ItemsSource="{Binding Done}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:CheckRow">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Margin="0,5">
+                  <c:Icon Data="{Binding Icon}" Kind="{Binding Kind}" VerticalAlignment="Top" Margin="0,1,0,0" />
+                  <TextBlock Grid.Column="1" Classes="Body Wrap" Text="{Binding Title}" />
+                  <TextBlock Grid.Column="2" Classes="Small Secondary" Text="{Binding OutcomeText}" VerticalAlignment="Center" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </c:Section>
+        <Expander Header="{Binding UpcomingText}" IsVisible="{Binding HasUpcoming}" HorizontalAlignment="Stretch">
+          <ItemsControl ItemsSource="{Binding Upcoming}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="s:String">
+                <TextBlock Classes="Small Secondary Wrap" Text="{Binding}" Margin="0,3" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Expander>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

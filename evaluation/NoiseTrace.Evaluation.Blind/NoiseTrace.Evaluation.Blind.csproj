@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Independent evaluation cases. Must not reference NoiseTrace.Simulation, NoiseTrace.Analysis or NoiseTrace.Dsp:
+       cases made with the parts under test, or by the simulator they were tuned on, prove nothing. -->
+  <PropertyGroup>
+    <RootNamespace>NoiseTrace.Evaluation.Blind</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NoiseTrace.Evaluation.Cases\NoiseTrace.Evaluation.Cases.csproj" />
+  </ItemGroup>
+</Project>

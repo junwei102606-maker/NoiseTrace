@@ -1,0 +1,139 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:vw="using:NoiseTrace.App.Views"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.VerificationResultView"
+             x:DataType="vm:VerificationResultViewModel">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://NoiseTrace/Views/VerificationTemplates.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <!-- An outcome with its number -->
+      <DataTemplate x:Key="Count" x:DataType="vm:OutcomeCount">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <c:Icon Data="{Binding Icon}" Kind="{Binding Kind}" VerticalAlignment="Center" />
+          <TextBlock Classes="Subtitle Numeric" Text="{Binding Count}" VerticalAlignment="Center" />
+          <TextBlock Classes="Body Secondary" Text="{Binding Text}" VerticalAlignment="Center" />
+        </StackPanel>
+      </DataTemplate>
+      <ItemsPanelTemplate x:Key="CountPanel">
+        <WrapPanel ItemSpacing="24" LineSpacing="6" />
+      </ItemsPanelTemplate>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <ScrollViewer>
+    <StackPanel Margin="24,16,24,24" Spacing="12" MaxWidth="900">
+      <!-- The answer in one sentence -->
+      <c:Section>
+        <StackPanel Spacing="16">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16" IsVisible="{Binding !HasDiagnosis}">
+            <c:Icon Data="{Binding Icon}" Kind="{Binding Kind}" Size="32" VerticalAlignment="Top" />
+            <StackPanel Grid.Column="1" Spacing="4">
+              <TextBlock Classes="Title Wrap" Text="{Binding Headline}" />
+              <TextBlock Classes="Body Secondary Wrap" Text="{Binding Explanation}" IsVisible="{Binding Explanation, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+          </Grid>
+          <c:InfoBar Kind="Violet" Title="{l:T session.simulated}" Message="{l:T verifyview.demo.text}" IsVisible="{Binding IsSimulated}" />
+          <!-- A noise test is about the noise; the checks around it come second -->
+          <StackPanel Spacing="12" IsVisible="{Binding HasDiagnosis}">
+            <vw:VerificationDiagnosisView DataContext="{Binding Diagnosis}" />
+            <TextBlock Classes="Small Secondary Wrap" Text="{Binding ExpectedText}" />
+            <Button Content="{l:T diagnostics.openRecording}" IsVisible="{Binding CanOpenRecording}" HorizontalAlignment="Left"
+                    Command="{Binding $parent[vw:VerificationView].((vm:VerificationViewModel)DataContext).OpenRecordingCommand}" />
+          </StackPanel>
+          <Border Classes="Divider" />
+          <!-- What could not run is not a success and stands apart. -->
+          <c:Tiles MinColumnWidth="330" MaxColumns="2" Spacing="16">
+            <StackPanel Spacing="6" IsVisible="{Binding HasJudged}">
+              <TextBlock Classes="Small Secondary" Text="{l:T verifyview.result.checked}" />
+              <ItemsControl ItemsSource="{Binding Judged}" ItemTemplate="{StaticResource Count}" ItemsPanel="{StaticResource CountPanel}" />
+            </StackPanel>
+            <StackPanel Spacing="6" IsVisible="{Binding HasNotJudged}">
+              <TextBlock Classes="Small Secondary" Text="{l:T verifyview.result.notChecked}" />
+              <ItemsControl ItemsSource="{Binding NotJudged}" ItemTemplate="{StaticResource Count}" ItemsPanel="{StaticResource CountPanel}" />
+            </StackPanel>
+          </c:Tiles>
+        </StackPanel>
+      </c:Section>
+
+      <!-- Noise test: what the user knows about it -->
+      <c:Section Header="{l:T verifyview.feedback}" Description="{l:T verifyview.feedback.hint}" IsVisible="{Binding HasDiagnosis}">
+        <Panel>
+          <vw:VerificationFeedbackView DataContext="{Binding Feedback}" IsVisible="{Binding $parent[UserControl].((vm:VerificationResultViewModel)DataContext).IsAsking}" />
+          <StackPanel Spacing="10" IsVisible="{Binding HasAnswer}">
+            <TextBlock Classes="Body Wrap" Text="{Binding AnswerText}" />
+            <Button Content="{l:T verifyview.feedback.change}" Command="{Binding AskFeedbackCommand}" HorizontalAlignment="Left" />
+          </StackPanel>
+        </Panel>
+      </c:Section>
+
+      <!-- Problems first, each with what to do -->
+      <StackPanel Spacing="12" IsVisible="{Binding HasProblems}">
+        <TextBlock Classes="Subtitle" Text="{l:T verifyview.result.problems}" Margin="0,8,0,0" />
+        <ItemsControl ItemsSource="{Binding Problems}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Spacing="12" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:CheckRow">
+              <c:Section>
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                  <c:Icon Data="{Binding Icon}" Kind="{Binding Kind}" Size="20" VerticalAlignment="Top" />
+                  <StackPanel Grid.Column="1">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                      <TextBlock Classes="BodyStrong Wrap" Text="{Binding Title}" />
+                      <c:StatusChip Grid.Column="1" Kind="{Binding Kind}" Content="{Binding OutcomeText}" VerticalAlignment="Top" />
+                    </Grid>
+                    <TextBlock Classes="Body Wrap" Text="{Binding Summary}" Margin="0,4,0,0" />
+                    <StackPanel IsVisible="{Binding Causes.Count}">
+                      <TextBlock Classes="Heading" Text="{l:T verifyview.causes}" />
+                      <ItemsControl ItemsSource="{Binding Causes}" ItemTemplate="{StaticResource VerifyBullet}" />
+                    </StackPanel>
+                    <StackPanel IsVisible="{Binding Advice.Count}">
+                      <TextBlock Classes="Heading" Text="{l:T verifyview.advice}" />
+                      <ItemsControl ItemsSource="{Binding Advice}" ItemTemplate="{StaticResource VerifyBullet}" />
+                    </StackPanel>
+                    <Button Content="{l:T live.openPrivacy}" IsVisible="{Binding IsMicrophoneAccess}" HorizontalAlignment="Left" Margin="0,8,0,0"
+                            Command="{Binding $parent[vw:VerificationView].((vm:VerificationViewModel)DataContext).Monitor.OpenPrivacySettingsCommand}" />
+                    <Expander Header="{l:T common.details}" IsVisible="{Binding Numbers.Count}" Margin="0,8,0,0" HorizontalAlignment="Stretch">
+                      <ItemsControl ItemsSource="{Binding Numbers}" ItemTemplate="{StaticResource VerifyLine}" />
+                    </Expander>
+                  </StackPanel>
+                </Grid>
+              </c:Section>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+
+      <!-- Everything else is folded -->
+      <c:Section Header="{Binding RestText}">
+        <c:Section.Actions>
+          <ToggleSwitch IsChecked="{Binding ShowsNumbers}" Content="{l:T verifyview.result.numbers}" />
+        </c:Section.Actions>
+        <StackPanel Spacing="8">
+          <Expander Header="{Binding UncheckedText}" IsVisible="{Binding HasUnchecked}" HorizontalAlignment="Stretch">
+            <ItemsControl ItemsSource="{Binding Unchecked}" ItemTemplate="{StaticResource VerifyCheck}" />
+          </Expander>
+          <Expander Header="{Binding PassedText}" IsVisible="{Binding HasPassed}" HorizontalAlignment="Stretch">
+            <ItemsControl ItemsSource="{Binding Passed}" ItemTemplate="{StaticResource VerifyCheck}" />
+          </Expander>
+          <Expander Header="{l:T verifyview.result.system}" HorizontalAlignment="Stretch">
+            <ItemsControl ItemsSource="{Binding System}" ItemTemplate="{StaticResource VerifyLine}" />
+          </Expander>
+        </StackPanel>
+      </c:Section>
+
+      <c:Section Header="{l:T export.hideNotes}" Description="{l:T verifyview.notes.hint}">
+        <TextBox x:Name="NotesBox" Text="{Binding Notes}" MaxLength="2000" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="72" MaxHeight="200" Padding="8,6" VerticalContentAlignment="Top"
+                 PlaceholderText="{l:T verifyview.notes.example}" AutomationProperties.Name="{l:T export.hideNotes}" />
+      </c:Section>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

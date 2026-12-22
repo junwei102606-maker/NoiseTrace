@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.ChartHelp">
+  <Button x:Name="HelpButton" Classes="Icon" ToolTip.Tip="{l:T help.charts}" AutomationProperties.Name="{l:T help.charts}">
+    <c:Icon Data="{StaticResource Icon.circle-help}" />
+    <Button.Flyout>
+      <Flyout Placement="BottomEdgeAlignedLeft">
+        <StackPanel Width="400" Spacing="12" Margin="4">
+          <TextBlock Classes="BodyStrong" Text="{l:T help.charts}" />
+          <StackPanel Spacing="2">
+            <TextBlock Classes="BodyStrong" Text="{l:T help.spectrum}" />
+            <TextBlock Classes="Small Secondary Wrap" Text="{l:T help.spectrum.text}" />
+          </StackPanel>
+          <StackPanel Spacing="2">
+            <TextBlock Classes="BodyStrong" Text="{l:T help.waterfall}" />
+            <TextBlock Classes="Small Secondary Wrap" Text="{l:T help.waterfall.text}" />
+          </StackPanel>
+          <StackPanel Spacing="2">
+            <TextBlock Classes="BodyStrong" Text="{l:T help.timeline}" />
+            <TextBlock Classes="Small Secondary Wrap" Text="{l:T help.timeline.text}" />
+          </StackPanel>
+          <StackPanel Spacing="2">
+            <TextBlock Classes="BodyStrong" Text="{l:T help.level}" />
+            <TextBlock Classes="Small Secondary Wrap" Text="{l:T help.level.text}" />
+          </StackPanel>
+          <TextBlock Classes="Small Muted Wrap" Text="{l:T help.zoom}" />
+        </StackPanel>
+      </Flyout>
+    </Button.Flyout>
+  </Button>
+</UserControl>

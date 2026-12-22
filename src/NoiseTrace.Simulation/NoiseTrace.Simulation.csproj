@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Rendering minutes of sound in tests and Demo Mode must not crawl in Debug builds. -->
+    <Optimize>true</Optimize>
+    <RootNamespace>NoiseTrace.Simulation</RootNamespace>
+    <Description>Deterministic simulator producing coherent audio and telemetry for Demo Mode and tests.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Dsp\NoiseTrace.Dsp.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Audio\NoiseTrace.Audio.csproj" />
+    <ProjectReference Include="..\NoiseTrace.Hardware\NoiseTrace.Hardware.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NoiseTrace.Simulation.Tests" />
+  </ItemGroup>
+</Project>

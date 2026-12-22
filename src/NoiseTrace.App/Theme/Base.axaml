@@ -1,0 +1,82 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:NoiseTrace.App.Controls">
+  <!-- Window defaults and the small class-based styles shared by the pages. -->
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource NtWindowBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource NtTextPrimaryBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource NtFontFamily}" />
+    <Setter Property="FontSize" Value="{StaticResource NtFontSizeBody}" />
+  </Style>
+
+  <!-- Navigation entries -->
+  <Style Selector="Button.Nav">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource NtTextSecondaryBrush}" />
+    <Setter Property="FontWeight" Value="{StaticResource NtFontWeightMedium}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Height" Value="36" />
+    <Setter Property="Padding" Value="9,0" />
+    <Setter Property="FocusAdorner" Value="{StaticResource NtFocusAdornerInset}" />
+  </Style>
+  <Style Selector="Button.Nav:pointerover">
+    <Setter Property="Background" Value="{DynamicResource NtSurfaceRaisedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource NtTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="Button.Nav.Selected">
+    <Setter Property="Background" Value="{DynamicResource NtAccentSubtleBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource NtAccentBrush}" />
+  </Style>
+
+  <!-- Segmented choice: a ListBox with Classes="Segmented" -->
+  <Style Selector="ListBox.Segmented">
+    <Setter Property="Background" Value="{DynamicResource NtControlBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="2" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <StackPanel Orientation="Horizontal" Spacing="2" />
+      </ItemsPanelTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ListBox.Segmented ListBoxItem">
+    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="Height" Value="24" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="FontSize" Value="{StaticResource NtFontSizeSmall}" />
+    <Setter Property="Foreground" Value="{DynamicResource NtTextSecondaryBrush}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="Border.Divider">
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Background" Value="{DynamicResource NtBorderBrush}" />
+  </Style>
+
+  <!-- Icons in the colour of a meaning -->
+  <Style Selector="c|Icon:neutral"><Setter Property="Foreground" Value="{DynamicResource NtTextMutedBrush}" /></Style>
+  <Style Selector="c|Icon:accent"><Setter Property="Foreground" Value="{DynamicResource NtAccentBrush}" /></Style>
+  <Style Selector="c|Icon:violet"><Setter Property="Foreground" Value="{DynamicResource NtVioletBrush}" /></Style>
+  <Style Selector="c|Icon:attention"><Setter Property="Foreground" Value="{DynamicResource NtAttentionBrush}" /></Style>
+  <Style Selector="c|Icon:critical"><Setter Property="Foreground" Value="{DynamicResource NtCriticalBrush}" /></Style>
+  <Style Selector="c|Icon:info"><Setter Property="Foreground" Value="{DynamicResource NtInfoBrush}" /></Style>
+
+  <!-- Panels and menus that open from buttons -->
+  <Style Selector="FlyoutPresenter, MenuFlyoutPresenter">
+    <Setter Property="Background" Value="{DynamicResource NtSurfaceRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource NtBorderStrongBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+  <Style Selector="FlyoutPresenter">
+    <Setter Property="Padding" Value="12" />
+    <Setter Property="MaxHeight" Value="640" />
+  </Style>
+</Styles>

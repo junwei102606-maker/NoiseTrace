@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The locked cases. Must not reference NoiseTrace.Simulation, NoiseTrace.Analysis, NoiseTrace.Dsp or
+       NoiseTrace.Evaluation.Blind: they have their own synthesis, so that nothing learned from the development cases helps.
+       The program only checks the cases themselves, see Check/Program.cs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>NoiseTrace.Evaluation.Locked</RootNamespace>
+    <StartupObject>NoiseTrace.Evaluation.Locked.Check.Program</StartupObject>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NoiseTrace.Evaluation.Cases\NoiseTrace.Evaluation.Cases.csproj" />
+    <PackageReference Include="Concentus" />
+  </ItemGroup>
+</Project>

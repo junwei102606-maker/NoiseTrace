@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>NoiseTrace.Core</RootNamespace>
+    <Description>Shared contracts and domain model for NoiseTrace. No platform or third-party dependencies.</Description>
+  </PropertyGroup>
+</Project>

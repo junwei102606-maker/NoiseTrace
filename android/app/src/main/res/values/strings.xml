@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">NoiseTrace</string>
+
+    <string name="tab_measure">Measure</string>
+    <string name="tab_position">Position</string>
+    <string name="tab_recordings">Recordings</string>
+    <string name="info">Info and settings</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+
+    <!-- PC -->
+    <string name="pc_none_title">No PC connected</string>
+    <string name="pc_none_text">You can measure and record with this phone alone. Connect a PC with NoiseTrace to find out what the noise comes from.</string>
+    <string name="pc_known_title">PC at %1$s</string>
+    <string name="pc_known_text">Switch on the phone connection in NoiseTrace on the PC, then tap Connect.</string>
+    <string name="pc_connecting">Connecting to the PC…</string>
+    <string name="pc_code_title">Compare this code</string>
+    <string name="pc_code_text">If NoiseTrace on your PC shows the same four digits, confirm there. Until then no sound is sent.</string>
+    <string name="pc_connected">Connected to the PC</string>
+    <string name="pc_connected_text">Start the microphone to send sound.</string>
+    <string name="pc_sending">Sending sound to your PC</string>
+    <string name="pc_sending_text">You can switch the screen off. The phone keeps measuring.</string>
+    <string name="pc_reconnecting">Connection lost, trying again</string>
+    <string name="pc_reconnecting_text">The last 10 seconds of sound are kept and sent as soon as the PC is back.</string>
+    <string name="pc_scan">Scan code</string>
+    <string name="pc_new_code">Scan new code</string>
+    <string name="pc_connect">Connect</string>
+    <string name="pc_retry">Try again</string>
+    <string name="pc_disconnect">Disconnect</string>
+
+    <!-- Why a connection ended -->
+    <string name="end_left">Disconnected</string>
+    <string name="end_left_text">Tap Connect to come back. A new code is not needed.</string>
+    <string name="end_disconnected">Disconnected by the PC</string>
+    <string name="end_disconnected_text">The connection was ended in NoiseTrace on the PC.</string>
+    <string name="end_stopping">The phone connection on the PC was switched off</string>
+    <string name="end_stopping_text">Switch it on again in NoiseTrace on the PC, then tap Try again.</string>
+    <string name="end_rejected">Not accepted</string>
+    <string name="end_rejected_text">The code was refused on the PC. Scan the new code to try again.</string>
+    <string name="end_timeout">Nobody confirmed</string>
+    <string name="end_timeout_text">The code was not confirmed on the PC in time. Scan the new code to try again.</string>
+    <string name="end_expired">The code is no longer valid</string>
+    <string name="end_expired_text">Codes work once and only for five minutes. Scan the code that the PC shows now.</string>
+    <string name="end_auth">This code was already used or replaced</string>
+    <string name="end_auth_text">Scan the code that the PC shows now.</string>
+    <string name="end_busy">Another phone is connected</string>
+    <string name="end_busy_text">Disconnect the other phone in NoiseTrace on the PC first.</string>
+    <string name="end_locked">Pairing is locked</string>
+    <string name="end_locked_text">There were too many failed attempts, so the PC switched the phone connection off. Switch it on again there.</string>
+    <string name="end_versions">The versions do not match</string>
+    <string name="end_versions_text">Update this app and NoiseTrace on the PC to the same version.</string>
+    <string name="end_protocol">Connection error</string>
+    <string name="end_protocol_text">The PC and this app did not understand each other. Try again.</string>
+    <string name="end_unknown">The PC does not know this phone any more</string>
+    <string name="end_unknown_text">It was removed from the list on the PC. Scan a new code to pair again.</string>
+    <string name="end_wrong_pc">This is not the paired PC</string>
+    <string name="end_wrong_pc_text">Another device answered at the address of your PC, so nothing was sent. If you have reset the phone connection on your PC, scan a new code there. Otherwise check which network you are in.</string>
+    <string name="end_wrong_date">Check the date of this phone</string>
+    <string name="end_wrong_date_text">The certificate of the PC is not valid on the date this phone shows. Correct date and time in the settings of the phone or the PC.</string>
+    <string name="end_unreachable">The PC cannot be reached</string>
+    <string name="end_unreachable_text">Check these points:\n• The phone connection is switched on in NoiseTrace on the PC.\n• Phone and PC are in the same Wi-Fi, not a guest network.\n• Windows allows NoiseTrace in the firewall.\n• VPN is off on both devices.\nIf the PC has a new address, scan its code again.</string>
+
+    <!-- Scanning -->
+    <string name="scan_title">Connect a PC</string>
+    <string name="scan_step">In NoiseTrace on the PC, open the phone connection, switch it on, and point the camera at the code.</string>
+    <string name="scan_trust">The code also tells this app how to recognise your PC. Other devices cannot pretend to be it.</string>
+    <string name="scan_no_camera">Without the camera, copy the link shown on the PC to this phone and paste it here.</string>
+    <string name="scan_allow_camera">Use camera</string>
+    <string name="scan_paste">Paste link instead</string>
+    <string name="scan_link">Link from the PC</string>
+    <string name="scan_foreign">This is not a code from NoiseTrace.</string>
+    <string name="scan_browser_only">This code comes from an older NoiseTrace that only works with the browser. Update NoiseTrace on the PC to 0.10 or later.</string>
+    <string name="scan_newer">This code comes from a newer NoiseTrace. Update this app.</string>
+    <string name="scan_not_local">This code points to the internet, not to a PC in your network. The app does not connect to it.</string>
+
+    <!-- Microphone -->
+    <string name="mic_start">Start microphone</string>
+    <string name="mic_starting">Starting…</string>
+    <string name="mic_stop">Stop microphone</string>
+    <string name="mic_off">The microphone is off</string>
+    <string name="mic_off_text">Start it to see how loud the noise is and which tones it contains. Nothing is recorded until you tap Record.</string>
+    <string name="mic_interrupted">The microphone is taken</string>
+    <string name="mic_interrupted_text">A call, another app or the microphone switch in the quick settings holds it. Measuring goes on when it is free. This time is marked as a gap.</string>
+    <string name="mic_test_signal">Test signal, not the microphone</string>
+    <string name="mic_clipping">Too loud: the signal is cut off. Move the phone a little further away.</string>
+    <string name="mic_silent">The microphone delivers complete silence. Check the microphone switch in the quick settings.</string>
+    <string name="problem_unavailable">The microphone could not be started</string>
+    <string name="problem_unavailable_text">Another app may be using it. End calls and recordings, then try again.</string>
+    <string name="problem_ended">The microphone stopped</string>
+    <string name="problem_ended_text">The system took it away. Start it again to go on.</string>
+    <string name="problem_storage">The recording was stopped</string>
+    <string name="problem_storage_text">The storage is full or cannot be written. What was recorded until then is kept.</string>
+
+    <!-- Live view -->
+    <string name="level">Loudness</string>
+    <string name="level_hint">0 is the loudest this phone can measure. Not calibrated: compare only with the same phone.</string>
+    <string name="tone">Strongest tone</string>
+    <string name="tone_none">no clear tone</string>
+    <string name="tone_low">Low, like a hum or a fan</string>
+    <string name="tone_mid">Middle range</string>
+    <string name="tone_high">High, like whistling or coil whine</string>
+    <string name="spectrum">Pitch</string>
+    <string name="spectrum_hint">Low tones left, high tones right. Peaks are tones.</string>
+    <string name="waterfall">Over time</string>
+    <string name="waterfall_hint">Newest at the top. A vertical line is a steady tone.</string>
+    <string name="spectrum_description">Pitch diagram. Strongest tone: %1$s.</string>
+    <string name="waterfall_description">Course of the pitches over the last seconds.</string>
+
+    <!-- Recording -->
+    <string name="record">Record</string>
+    <string name="record_stop">Stop recording</string>
+    <string name="recordings_none">No recordings yet</string>
+    <string name="recordings_none_text">Tap Record under Measure. Recordings stay on this phone until you share or delete them.</string>
+    <string name="recording_name">Recording %1$s</string>
+    <string name="recording_play">Play</string>
+    <string name="recording_pause">Stop</string>
+    <string name="recording_play_blocked">Stop the microphone before playing.</string>
+    <string name="recording_rename">Rename</string>
+    <string name="recording_share">Share</string>
+    <string name="recording_export">Save to…</string>
+    <string name="recording_exported">Saved</string>
+    <string name="recording_export_failed">The file could not be saved</string>
+    <string name="recording_delete">Delete</string>
+    <string name="recording_delete_question">Delete “%1$s”? This cannot be undone.</string>
+    <string name="recording_to_pc">Send to PC</string>
+    <string name="recording_sending">Sending to the PC: %1$d %%</string>
+    <string name="recording_sent">Arrived on the PC</string>
+    <string name="recording_test_signal">Test signal</string>
+    <plurals name="recording_gaps">
+        <item quantity="one">%1$d gap (microphone was taken)</item>
+        <item quantity="other">%1$d gaps (microphone was taken)</item>
+    </plurals>
+    <string name="upload_failed">The PC did not get the recording: %1$s</string>
+    <string name="upload_disabled">it does not accept recordings</string>
+    <string name="upload_no_space">not enough free space on the PC</string>
+    <string name="upload_connection">the connection was lost</string>
+    <string name="upload_other">it could not be stored or was damaged on the way</string>
+
+    <!-- Positions -->
+    <string name="position_title">Where is the phone?</string>
+    <string name="position_none">No position chosen</string>
+    <string name="position_text">Choose the place where the phone lies. It is stored with recordings.</string>
+    <string name="position_text_pc">Positions of the acoustic map on your PC. Put the phone down, then tap its place.</string>
+    <string name="position_locked">A recording belongs to one position. Stop it to choose another one.</string>
+    <string name="position_wanted">Next: %1$s</string>
+    <string name="position_next">next</string>
+    <string name="position_measured">measured</string>
+    <string name="position_somewhere">Somewhere else</string>
+    <string name="position_add">Add position</string>
+    <string name="position_add_hint">Tap the place in the drawing where the phone lies.</string>
+    <string name="position_name">Name of the position</string>
+    <string name="position_default_name">Position %1$d</string>
+    <string name="position_remove">Remove</string>
+    <string name="measure_here">Measure here</string>
+    <string name="measure_unavailable">To measure from here, open the acoustic map in NoiseTrace on the PC.</string>
+    <string name="measure_choose">Choose a position first.</string>
+    <string name="measure_need_microphone">Start the microphone first.</string>
+    <string name="measure_settling">Let go of the phone…</string>
+    <string name="measure_running">Measuring. Do not touch the phone.</string>
+
+    <string name="layout_tower">Desktop tower</string>
+    <string name="layout_sff">Small desktop</string>
+    <string name="layout_laptop">Laptop</string>
+    <string name="layout_custom">Own positions</string>
+    <string name="place_front">Front</string>
+    <string name="place_top">Top</string>
+    <string name="place_rear">Back</string>
+    <string name="place_side">Side panel</string>
+    <string name="place_cpu">Outside, at the processor cooler</string>
+    <string name="place_gpu">Outside, at the graphics card</string>
+    <string name="place_psu">Outside, at the power supply</string>
+    <string name="place_hingeLeft">Hinge, left</string>
+    <string name="place_hingeRight">Hinge, right</string>
+    <string name="place_keyboard">Above the keyboard</string>
+    <string name="place_left">Left edge</string>
+    <string name="place_right">Right edge</string>
+    <string name="place_frontEdge">Front edge</string>
+    <string name="place_charger">Charging port</string>
+
+    <!-- Info -->
+    <string name="info_phone">What this phone delivers</string>
+    <string name="info_phone_text">Shown while the microphone is on.</string>
+    <string name="info_source">Microphone path</string>
+    <string name="source_unprocessed">Unprocessed</string>
+    <string name="source_voice">Speech recognition (little processing)</string>
+    <string name="source_mic">Standard (may be processed)</string>
+    <string name="source_test">Test signal</string>
+    <string name="info_rate">Sample rate</string>
+    <string name="info_echo">Echo cancellation</string>
+    <string name="info_noise">Noise suppression</string>
+    <string name="info_gain">Automatic gain</string>
+    <string name="info_on">on</string>
+    <string name="info_off">off</string>
+    <string name="info_unknown">not reported</string>
+    <string name="info_processed">This phone keeps processing the sound. Loudness and quiet noises can be wrong.</string>
+    <string name="info_sent">Sent</string>
+    <string name="info_lost">Lost</string>
+    <string name="info_reconnects">Reconnects</string>
+    <string name="info_pc">Paired PC</string>
+    <string name="info_pc_text">%1$s. This phone recognises it by its key and connects without a new code.</string>
+    <string name="info_pc_none">None. Scan the code in NoiseTrace on the PC to pair one.</string>
+    <string name="info_forget">Forget this PC</string>
+    <string name="info_forget_question">Forget this PC? To connect again you have to scan a new code.</string>
+    <string name="info_privacy">Privacy</string>
+    <string name="info_privacy_text">Sound goes only to the PC you paired, encrypted and directly over your local network. There is no account, no advertising, no usage statistics and no cloud backup. Recordings leave the phone only when you share, save or send them.</string>
+    <string name="info_tips">Good to know</string>
+    <string name="info_tips_text">• Put the phone down with its microphone facing the noise. Holding it adds noise.\n• Compare positions with the same phone and the same distance.\n• Loudness is not calibrated. Tones above about 8 kHz look different on every phone.</string>
+    <string name="info_licences">Software used</string>
+    <string name="info_licences_text">NoiseTrace: MIT License. Contains Kotlin and kotlinx.coroutines (JetBrains), AndroidX with Jetpack Compose and CameraX (The Android Open Source Project) with Dagger and Guava (Google), and ZXing (ZXing authors), under the Apache License 2.0; libyuv as part of CameraX under the BSD 3-Clause License. Icons: Lucide (ISC License).</string>
+    <string name="info_licences_show">Show licence texts</string>
+    <string name="info_version">Version %1$s</string>
+
+    <!-- Permissions -->
+    <string name="permission_continue">Continue</string>
+    <string name="permission_settings">Open settings</string>
+    <string name="permission_denied">You declined this before. You can allow it in the settings of the phone.</string>
+    <string name="permission_mic">Allow the microphone?</string>
+    <string name="permission_mic_text">NoiseTrace needs it to measure the noise. It listens only after you tap Start, and always shows that it does.</string>
+    <string name="permission_camera">Allow the camera?</string>
+    <string name="permission_camera_text">It is used only to read the code on the screen of your PC. No pictures are stored.</string>
+    <string name="permission_notifications">Allow notifications?</string>
+    <string name="permission_notifications_text">While the phone records or sends sound, a notification shows it and lets you stop it, also with the screen off. There are no other notifications.</string>
+    <string name="permission_network">Allow access to nearby devices?</string>
+    <string name="permission_network_text">Android asks this before an app may reach devices in the local network. NoiseTrace connects only to your PC.</string>
+
+    <!-- Notification -->
+    <string name="notification_channel">Recording and sending</string>
+    <string name="notification_recording">Recording sound</string>
+    <string name="notification_sending">Sending sound to your PC</string>
+    <string name="notification_both">Recording and sending sound to your PC</string>
+    <string name="notification_stop">Stop</string>
+
+    <!-- Validation: a guided check of this phone that runs on the PC -->
+    <string name="check_title">Validation</string>
+    <string name="check_hint">Check together with the PC how well this phone works as its microphone.</string>
+    <string name="check_running_hint">A validation is running. Tap to see the current step.</string>
+    <string name="check_idle_title">Check this phone with your PC</string>
+    <string name="check_idle_text">In NoiseTrace on the PC, open Validation, choose “Phone validation” and press Start. This page then leads you through it.</string>
+    <string name="check_idle_unlinked">Connect this phone to your PC first. Then open Validation in NoiseTrace on the PC and choose “Phone validation”.</string>
+    <string name="check_step">Step %1$d of %2$d</string>
+    <string name="check_skip">Skip this step</string>
+    <string name="check_close">Close</string>
+    <string name="check_done">Finished</string>
+    <string name="check_done_text">You can take the phone back. What was found, and what helps, is shown on the PC.</string>
+    <string name="check_passed">Passed</string>
+    <string name="check_attention">Needs attention</string>
+    <string name="check_failed">Failed</string>
+    <string name="check_open">Not checked</string>
+    <string name="check_cancelled">The validation has ended early</string>
+    <string name="check_cancelled_text">It was cancelled on the PC, or the connection was lost.</string>
+    <string name="check_emulator">This is an emulator. Its results say nothing about a real phone.</string>
+    <string name="step_nothing">Nothing to do. Stay in this app.</string>
+    <string name="step_device">Reading what this phone can do</string>
+    <string name="step_microphone">Start the microphone</string>
+    <string name="step_microphone_text">Tap the button and allow the microphone if Android asks. Then lay the phone next to the PC. It stops again when the validation is over.</string>
+    <string name="step_listen">Listening</string>
+    <string name="step_listen_text">Leave the phone where it is.</string>
+    <string name="step_network">Measuring the Wi-Fi</string>
+    <string name="step_still">Listening without a break</string>
+    <string name="step_still_text">Do not touch the phone until the time is over.</string>
+    <string name="step_screen_off">Switch the screen off</string>
+    <string name="step_screen_off_text">Press the power button once and leave the phone alone. The PC tells you when to switch it on again.</string>
+    <string name="step_background">Open another app</string>
+    <string name="step_background_text">Go to the home screen and wait there. The PC tells you when to come back. Do not swipe NoiseTrace away.</string>
+    <string name="step_return">Welcome back</string>
+    <string name="step_return_text">Leave this page open. The next step follows.</string>
+    <string name="step_reconnect">Interrupting the connection</string>
+    <string name="step_reconnect_text">The connection breaks for a moment and comes back by itself.</string>
+    <string name="step_wifi">Switch Wi-Fi off and on</string>
+    <string name="step_wifi_text">Pull down the quick settings, switch Wi-Fi off, wait five seconds and switch it on again. Then come back here.</string>
+    <string name="step_recording">Recording a few seconds</string>
+    <string name="step_recording_text">The phone sends the recording to the PC and deletes it afterwards. Do not touch the phone.</string>
+    <string name="step_positions">Measure at another place</string>
+    <string name="step_positions_text">Lay the phone at this place, then tap Measure here:</string>
+    <string name="step_unknown">The validation is running</string>
+    <string name="step_unknown_text">Follow the hints on the PC.</string>
+    <string name="battery_title">Working with the screen off</string>
+    <string name="battery_text">Some phones stop apps in the background to save battery. If sound goes missing when the screen is off, allow NoiseTrace to use the battery freely.</string>
+    <string name="battery_free">This phone lets NoiseTrace work freely in the background.</string>
+    <string name="battery_restricted">Work in the background is switched off for NoiseTrace on this phone.</string>
+    <string name="battery_open">Battery settings</string>
+    <string name="battery_other">On most phones: Battery, then “Unrestricted”.</string>
+    <string name="battery_xiaomi">On Xiaomi, Redmi and POCO: Battery saver, then “No restrictions”. Also switch on Autostart.</string>
+    <string name="battery_huawei">On Huawei and Honor: Battery, App launch, switch off automatic management and allow background activity.</string>
+    <string name="battery_oppo">On OPPO, realme and OnePlus: Battery usage, then allow background activity.</string>
+    <string name="battery_vivo">On vivo and iQOO: Battery, then allow high power use in the background.</string>
+    <string name="battery_samsung">On Samsung: Battery, then “Unrestricted”.</string>
+</resources>

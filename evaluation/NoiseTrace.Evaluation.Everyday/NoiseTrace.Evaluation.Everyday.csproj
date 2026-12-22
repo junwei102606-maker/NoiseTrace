@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Locked everyday PCs. Library entry point: EverydayCases.Load(). Started as a program it checks its own cases. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>NoiseTrace.Evaluation.Everyday</RootNamespace>
+    <StartupObject>NoiseTrace.Evaluation.Everyday.SelfCheck</StartupObject>
+    <IsPackable>false</IsPackable>
+    <DefineConstants Condition="'$(OlderVersion)' != ''">$(DefineConstants);OLDER</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NoiseTrace.Evaluation.Cases\NoiseTrace.Evaluation.Cases.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,21 @@
+{
+  "charts.paused": "已定格",
+  "charts.noData": "暂无数据",
+  "charts.trace.live": "实时",
+  "charts.trace.peakHold": "峰值保持",
+  "charts.trace.average": "平均",
+  "charts.trace.reference": "参考",
+  "charts.clipping": "声音过大",
+  "charts.level.rms": "平均",
+  "charts.level.peak": "峰值",
+  "charts.bars.difference": "差值",
+  "charts.scatter.trend": "趋势线",
+  "charts.scatter.points": "{0} 个点",
+  "charts.heatmap.estimate": "根据 {0} 个测量点估算，并非处处实测",
+  "charts.heatmap.estimated": "估算值",
+  "charts.heatmap.noField": "至少测量两个位置后，才能估算其间的分布",
+  "charts.selection": "选区",
+  "charts.legend.more": "另有 {0} 项",
+  "charts.notMeasured": "未测量",
+  "charts.band": "关注频段"
+}

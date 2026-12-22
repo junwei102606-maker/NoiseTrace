@@ -1,0 +1,146 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <UserControl.Styles>
+    <Style Selector="ComboBox">
+      <Setter Property="Width" Value="200" />
+    </Style>
+  </UserControl.Styles>
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="vm:Choice">
+      <TextBlock Text="{Binding Text}" />
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <ScrollViewer>
+    <Grid Margin="24">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*" MaxWidth="820" /></Grid.ColumnDefinitions>
+    <StackPanel Spacing="12">
+
+      <c:Section Header="{l:T settings.appearance}">
+        <StackPanel Spacing="4">
+          <c:SettingRow Label="{l:T settings.language}">
+            <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" />
+          </c:SettingRow>
+          <c:SettingRow Label="{l:T settings.theme}">
+            <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" />
+          </c:SettingRow>
+          <c:SettingRow Label="{l:T settings.lowResource}" Description="{l:T settings.lowResource.hint}">
+            <ToggleSwitch IsChecked="{Binding LowResource}" OnContent="" OffContent="" />
+          </c:SettingRow>
+        </StackPanel>
+      </c:Section>
+
+      <c:Section Header="{l:T settings.display}" Description="{l:T settings.display.hint}">
+        <StackPanel Spacing="4">
+          <c:SettingRow Label="{l:T settings.fft}" Description="{l:T settings.fft.hint}">
+            <ComboBox ItemsSource="{Binding FftSizes}" SelectedItem="{Binding FftSize}" />
+          </c:SettingRow>
+          <c:SettingRow Label="{l:T settings.window}" Description="{l:T settings.window.hint}">
+            <ComboBox ItemsSource="{Binding Windows}" SelectedItem="{Binding Window}" />
+          </c:SettingRow>
+          <c:SettingRow Label="{l:T settings.smoothing}" Description="{l:T settings.smoothing.hint}">
+            <ComboBox ItemsSource="{Binding Smoothings}" SelectedItem="{Binding Smoothing}" />
+          </c:SettingRow>
+          <c:SettingRow Label="{l:T settings.scale}" Description="{l:T settings.scale.hint}">
+            <ComboBox ItemsSource="{Binding Scales}" SelectedItem="{Binding Scale}" />
+          </c:SettingRow>
+          <c:SettingRow Label="{l:T settings.colormap}">
+            <ComboBox ItemsSource="{Binding Colormaps}" SelectedItem="{Binding Colormap}" />
+          </c:SettingRow>
+        </StackPanel>
+      </c:Section>
+
+      <c:Section Header="{l:T settings.measurement}">
+        <StackPanel Spacing="4">
+          <c:SettingRow Label="{l:T settings.raw}" Description="{l:T settings.raw.hint}">
+            <ToggleSwitch IsChecked="{Binding PreferRaw}" OnContent="" OffContent="" />
+          </c:SettingRow>
+          <c:SettingRow Label="{l:T settings.rate}" Description="{l:T settings.rate.hint}">
+            <ComboBox ItemsSource="{Binding SampleRates}" SelectedItem="{Binding SampleRate}" />
+          </c:SettingRow>
+          <c:SettingRow Label="{l:T settings.interval}" Description="{l:T settings.interval.hint}">
+            <ComboBox ItemsSource="{Binding Intervals}" SelectedItem="{Binding Interval}" />
+          </c:SettingRow>
+          <c:SettingRow Label="{l:T settings.mains}" Description="{l:T settings.mains.hint}">
+            <ComboBox ItemsSource="{Binding MainsChoices}" SelectedItem="{Binding Mains}" />
+          </c:SettingRow>
+        </StackPanel>
+      </c:Section>
+
+      <c:Section Header="{l:T settings.blades}" Description="{l:T settings.blades.hint}" IsVisible="{Binding HasFans}">
+        <ItemsControl ItemsSource="{Binding Fans}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:FanItem">
+              <c:SettingRow Label="{Binding Name}">
+                <NumericUpDown Width="200" Minimum="2" Maximum="99" Increment="1" FormatString="0" Value="{Binding Blades}" PlaceholderText="{l:T settings.blades.auto}" />
+              </c:SettingRow>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </c:Section>
+
+      <c:Section Header="{l:T settings.privacy}" Description="{l:T settings.privacy.hint}">
+        <StackPanel Spacing="4">
+          <c:SettingRow Label="{l:T settings.saveAudio}" Description="{l:T settings.saveAudio.hint}">
+            <ToggleSwitch IsChecked="{Binding SaveAudio}" OnContent="" OffContent="" />
+          </c:SettingRow>
+          <Border Classes="Divider" Margin="0,8" />
+          <TextBlock Classes="Body" Text="{l:T settings.redact}" />
+          <TextBlock Classes="Small Secondary Wrap" Text="{l:T settings.redact.hint}" Margin="0,0,0,4" />
+          <CheckBox IsChecked="{Binding RedactUsers}" Content="{l:T settings.redact.users}" />
+          <CheckBox IsChecked="{Binding RedactSystem}" Content="{l:T settings.redact.system}" />
+          <CheckBox IsChecked="{Binding RedactHardware}" Content="{l:T settings.redact.hardware}" />
+          <CheckBox IsChecked="{Binding RedactDevices}" Content="{l:T settings.redact.devices}" />
+          <Border Classes="Divider" Margin="0,8" />
+          <c:SettingRow Label="{l:T settings.data}" Description="{Binding DataDirectory}">
+            <Button Content="{l:T common.openFolder}" Command="{Binding OpenDataDirectoryCommand}" />
+          </c:SettingRow>
+        </StackPanel>
+      </c:Section>
+
+      <c:Section Header="{l:T shortcuts.title}">
+        <ItemsControl ItemsSource="{Binding Shortcuts}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ShortcutInfo">
+              <Grid ColumnDefinitions="*,Auto" Height="28">
+                <TextBlock Classes="Body" Text="{Binding Text}" VerticalAlignment="Center" />
+                <Border Grid.Column="1" Background="{DynamicResource NtControlBrush}" CornerRadius="3" Padding="8,2" VerticalAlignment="Center">
+                  <TextBlock Classes="Small Numeric" Text="{Binding Keys}" />
+                </Border>
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </c:Section>
+
+      <c:Section Header="{l:T settings.about}">
+        <StackPanel Spacing="8">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Image Source="/Assets/Brand/logo-mark-128.png" Width="40" Height="40" RenderOptions.BitmapInterpolationMode="HighQuality" />
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Classes="BodyStrong Numeric" Text="{Binding Version}" />
+              <TextBlock Classes="Small Secondary" Text="{Binding Tagline}" />
+            </StackPanel>
+          </StackPanel>
+          <TextBlock Classes="Small Secondary Wrap" Text="{l:T settings.about.text}" />
+          <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+            <Button Content="{l:T settings.notices}" Command="{Binding ToggleNoticesCommand}" />
+            <Button Classes="Danger" Content="{l:T settings.reset}" Command="{Binding ResetCommand}" />
+          </StackPanel>
+          <Border Background="{DynamicResource NtSurfaceSunkenBrush}" CornerRadius="4" Padding="12" Margin="0,4,0,0"
+                  IsVisible="{Binding Notices, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <ScrollViewer MaxHeight="320">
+              <SelectableTextBlock Text="{Binding Notices}" FontFamily="{StaticResource NtMonoFontFamily}" FontSize="12" TextWrapping="Wrap" />
+            </ScrollViewer>
+          </Border>
+        </StackPanel>
+      </c:Section>
+    </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

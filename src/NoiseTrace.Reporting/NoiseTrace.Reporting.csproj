@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>NoiseTrace.Reporting</RootNamespace>
+    <!-- Pixel loops: rendering must stay quick in Debug builds and tests too (same choice as NoiseTrace.Dsp). -->
+    <Optimize>true</Optimize>
+    <Description>HTML, PDF, CSV, JSON and PNG exports with redaction.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,167 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:ch="using:NoiseTrace.Charts"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             xmlns:vw="using:NoiseTrace.App.Views"
+             x:Class="NoiseTrace.App.Views.LiveView"
+             x:DataType="vm:LiveViewModel">
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="vm:Choice">
+      <TextBlock Text="{Binding Text}" ToolTip.Tip="{Binding Text}" TextTrimming="CharacterEllipsis" />
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <Grid RowDefinitions="Auto,Auto,*" Margin="16" RowSpacing="12">
+    <!-- Controls -->
+    <WrapPanel ItemSpacing="8" LineSpacing="8">
+      <ComboBox Width="300" IsVisible="{Binding Monitor.CanChooseMicrophone}" ItemsSource="{Binding Monitor.DeviceChoices}" SelectedItem="{Binding Monitor.SelectedDevice}"
+                AutomationProperties.Name="{l:T live.microphone}" />
+      <Button Classes="Primary" Command="{Binding Monitor.ToggleListeningCommand}" IsVisible="{Binding !Monitor.IsListening}" MinWidth="112">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <c:Icon Data="{StaticResource Icon.mic}" />
+          <TextBlock Text="{l:T live.start}" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+      <Button Command="{Binding Monitor.ToggleListeningCommand}" IsVisible="{Binding Monitor.IsListening}" MinWidth="112">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <c:Icon Data="{StaticResource Icon.stop}" />
+          <TextBlock Text="{l:T live.stop}" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+      <ToggleButton IsChecked="{Binding Monitor.IsPaused}" IsEnabled="{Binding Monitor.IsListening}" ToolTip.Tip="{l:T live.freeze.hint}" c:WhenDisabled.Reason="{Binding Monitor.NoSoundReason}">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <c:Icon Data="{StaticResource Icon.pause}" />
+          <TextBlock Text="{l:T live.freeze}" VerticalAlignment="Center" />
+        </StackPanel>
+      </ToggleButton>
+      <Button Classes="Ghost" Command="{Binding Monitor.OpenFileCommand}" ToolTip.Tip="{l:T live.openFile.hint}">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <c:Icon Data="{StaticResource Icon.folder-open}" />
+          <TextBlock Text="{l:T live.openFile}" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+      <Button Classes="Icon" Click="OnSavePicture" IsEnabled="{Binding Monitor.IsListening}" c:WhenDisabled.Reason="{Binding Monitor.NoSoundReason}" ToolTip.Tip="{l:T chart.saveAll}" AutomationProperties.Name="{l:T chart.saveAll}">
+        <c:Icon Data="{StaticResource Icon.camera}" />
+      </Button>
+      <vw:ChartHelp />
+      <c:StatusChip Kind="{Binding RawKind}" Content="{Binding RawText}" ToolTip.Tip="{Binding RawHint}" IsVisible="{Binding IsRawKnown}" />
+      <TextBlock Classes="Small Muted Numeric" Text="{Binding FormatText}" VerticalAlignment="Center" IsVisible="{Binding FormatText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    </WrapPanel>
+
+    <!-- Capture problem -->
+    <c:InfoBar Grid.Row="1" Kind="{Binding Monitor.IssueKind}" IsVisible="{Binding Monitor.HasIssue}"
+               Title="{Binding Monitor.IssueTitle}" Message="{Binding Monitor.IssueHint}">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="{l:T live.openPrivacy}" Command="{Binding Monitor.OpenPrivacySettingsCommand}" IsVisible="{Binding Monitor.IsPermissionIssue}" />
+        <Button Content="{l:T live.openSound}" Command="{Binding Monitor.OpenSoundSettingsCommand}" IsVisible="{Binding Monitor.IsMicrophoneIssue}" />
+      </StackPanel>
+    </c:InfoBar>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,272" ColumnSpacing="12">
+      <!-- On small screens the charts keep a readable size and the page scrolls. -->
+      <ScrollViewer x:Name="ChartArea" IsVisible="{Binding Monitor.IsListening}">
+      <Grid x:Name="Charts" RowDefinitions="3*,6*,6*,10*" RowSpacing="8" MinHeight="500" Height="{Binding #ChartArea.Viewport.Height}">
+        <c:Section Classes="Flush" Padding="0,4">
+          <ch:WaveformView AutomationProperties.Name="{l:T live.waveform}" Source="{Binding Monitor.Samples}" IsPaused="{Binding Monitor.IsPaused}"
+                           WindowSeconds="5" PlotMarginLeft="56" PlotMarginRight="64" />
+        </c:Section>
+        <c:Section Grid.Row="1" Classes="Flush" Padding="0,8,0,4">
+          <ch:SpectrumView AutomationProperties.Name="{l:T live.spectrum}" Source="{Binding Monitor.Spectrum}"
+                           IsPaused="{Binding Monitor.IsPaused}"
+                           FrequencyScale="{Binding FrequencyScale}"
+                           MaxFrequency="{Binding Monitor.NyquistHz}"
+                           FloorDb="{Binding FloorDb}" CeilingDb="{Binding CeilingDb}"
+                           ViewMinHz="{Binding ViewMinHz, Mode=TwoWay}" ViewMaxHz="{Binding ViewMaxHz, Mode=TwoWay}"
+                           ShowPeakHold="{Binding PeakHold}" PeakLabelCount="4" />
+        </c:Section>
+        <c:Section Grid.Row="2" Classes="Flush" Padding="0,8,0,4">
+          <ch:WaterfallView AutomationProperties.Name="{l:T live.waterfall}" Source="{Binding Monitor.Spectrum}"
+                            IsPaused="{Binding Monitor.IsPaused}"
+                            FrequencyScale="{Binding FrequencyScale}"
+                            MaxFrequency="{Binding Monitor.NyquistHz}"
+                            FloorDb="{Binding FloorDb}" CeilingDb="{Binding CeilingDb}"
+                            ViewMinHz="{Binding ViewMinHz, Mode=TwoWay}" ViewMaxHz="{Binding ViewMaxHz, Mode=TwoWay}"
+                            ColorMap="{Binding ColorMapKind}" WindowSeconds="60" PlotMarginLeft="56" PlotMarginRight="64" />
+        </c:Section>
+        <c:Section Grid.Row="3" Classes="Flush" Padding="0,8,0,4">
+          <ch:TimelineView AutomationProperties.Name="{l:T help.timeline}" Tracks="{Binding Tracks}" FollowLive="True" TimeLabels="RelativeToEnd" WindowSeconds="60" IsPaused="{Binding Monitor.IsPaused}"
+                           PlotMarginLeft="56" PlotMarginRight="64" />
+        </c:Section>
+      </Grid>
+      </ScrollViewer>
+      <c:Section IsVisible="{Binding !Monitor.IsListening}">
+        <c:EmptyState Icon="{StaticResource Icon.mic}" Title="{l:T live.empty.title}" Message="{l:T live.empty.text}">
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+          <Button Classes="Primary Large" Content="{l:T live.start}" Command="{Binding Monitor.ToggleListeningCommand}" />
+          <Button Classes="Large" Content="{l:T live.usePhone}" Command="{Binding UsePhoneCommand}" />
+          <Button Classes="Large" Content="{l:T demo.enter}" Command="{Binding Demo.EnterCommand}" />
+        </StackPanel>
+        </c:EmptyState>
+      </c:Section>
+
+      <ScrollViewer Grid.Column="1">
+        <StackPanel Spacing="12">
+          <c:Section Header="{l:T live.level}">
+            <StackPanel Spacing="10">
+              <Grid ColumnDefinitions="*,*">
+                <c:Readout Classes="Display" Label="{l:T live.level.rms}" Value="{Binding LevelValue}" Unit="dBFS" />
+                <c:Readout Grid.Column="1" Label="{l:T live.level.peak}" Value="{Binding PeakValue}" Unit="dBFS" VerticalAlignment="Bottom" HorizontalAlignment="Right" />
+              </Grid>
+              <c:LevelBar Level="{Binding Monitor.Level.FastRmsDb}" Peak="{Binding Monitor.Level.PeakHoldDb}" IsClipping="{Binding IsClipping}" />
+              <TextBlock Classes="Small Secondary Wrap" Text="{Binding LevelNote}" />
+              <TextBlock Classes="Small Muted Wrap" Text="{Binding VolumeText}" IsVisible="{Binding VolumeText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </StackPanel>
+          </c:Section>
+          <c:Section Header="{l:T live.tones}" IsVisible="{Binding HasTones}">
+            <ItemsControl ItemsSource="{Binding Tones}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:LiveTone">
+                  <Grid ColumnDefinitions="60,*,Auto" ColumnSpacing="10" Margin="0,3">
+                    <TextBlock Classes="BodyStrong Numeric" Text="{Binding Frequency}" />
+                    <StackPanel Grid.Column="1">
+                      <TextBlock Classes="Small Wrap" Text="{Binding Pitch}" />
+                      <TextBlock Classes="Small Muted Wrap" Text="{Binding Behaviour}" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="2" Classes="Small Secondary Numeric" Text="{Binding Level}" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </c:Section>
+          <c:Section Header="{l:T live.health}" IsVisible="{Binding HasHealthNotes}">
+            <ItemsControl ItemsSource="{Binding HealthNotes}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:HealthNote">
+                  <StackPanel Spacing="4" Margin="0,0,0,10">
+                    <c:StatusChip Kind="{Binding Kind}" Content="{Binding Title}" />
+                    <TextBlock Classes="Small Secondary Wrap" Text="{Binding Message}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </c:Section>
+          <c:Section Header="{l:T live.hardware}">
+            <Panel>
+              <TextBlock Classes="Small Secondary Wrap" Text="{l:T live.hardware.loading}" IsVisible="{Binding !Monitor.IsHardwareReady}" />
+              <TextBlock Classes="Small Secondary Wrap" Text="{l:T live.hardware.none}" IsVisible="{Binding HasNoReadings}" />
+              <ItemsControl ItemsSource="{Binding Tiles}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <UniformGrid Columns="2" RowSpacing="14" ColumnSpacing="12" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:SensorItem">
+                    <c:Readout Label="{Binding ListName}" Value="{Binding Value}" Unit="{Binding Unit}" Note="{Binding Hint}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Panel>
+          </c:Section>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</UserControl>

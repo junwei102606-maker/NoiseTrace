@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>NoiseTrace.Statistics</RootNamespace>
+    <!-- Surrogate tests are numeric loops; unoptimised they would make Debug builds and the calibration tests crawl. -->
+    <Optimize>true</Optimize>
+    <Description>Dependency-free statistics for time series: correlation, surrogate tests, effect sizes, change points.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NoiseTrace.Statistics.Tests" />
+  </ItemGroup>
+</Project>

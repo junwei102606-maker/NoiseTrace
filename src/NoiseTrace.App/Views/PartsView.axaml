@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:vw="using:NoiseTrace.App.Views"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:ch="using:NoiseTrace.Charts"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.PartsView"
+             x:DataType="vm:PartsViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="12" Margin="0,0,12,0">
+      <c:Section Header="{l:T intervals.title}" Description="{l:T intervals.hint}">
+        <StackPanel Spacing="12">
+          <ch:TimelineView AutomationProperties.Name="{l:T help.timeline}" x:Name="Timeline" Height="150" Tracks="{Binding Tracks}" Segments="{Binding Segments}" Markers="{Binding Session.Markers}"
+                           FullRange="{Binding Session.FullRangeOrNull}"
+                           ViewStart="{Binding Session.ViewStart, Mode=TwoWay}" ViewEnd="{Binding Session.ViewEnd, Mode=TwoWay}" CursorTime="{Binding Session.CursorTime, Mode=TwoWay}"
+                           PlotMarginLeft="64" PlotMarginRight="16" />
+          <WrapPanel ItemSpacing="20" LineSpacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <RadioButton GroupName="Part" Content="{l:T intervals.a}" IsChecked="{Binding IsAActive}" ToolTip.Tip="{l:T intervals.choose}" VerticalAlignment="Center" />
+              <TextBox x:Name="StartA" Width="76" Text="{Binding StartA}" PlaceholderText="0:00" AutomationProperties.Name="{l:T intervals.startA}" />
+              <TextBlock Classes="Body Secondary" Text="{l:T intervals.to}" VerticalAlignment="Center" />
+              <TextBox x:Name="EndA" Width="76" Text="{Binding EndA}" PlaceholderText="0:10" AutomationProperties.Name="{l:T intervals.endA}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <RadioButton GroupName="Part" Content="{l:T intervals.b}" IsChecked="{Binding IsBActive}" ToolTip.Tip="{l:T intervals.choose}" VerticalAlignment="Center" />
+              <TextBox x:Name="StartB" Width="76" Text="{Binding StartB}" PlaceholderText="0:20" AutomationProperties.Name="{l:T intervals.startB}" />
+              <TextBlock Classes="Body Secondary" Text="{l:T intervals.to}" VerticalAlignment="Center" />
+              <TextBox x:Name="EndB" Width="76" Text="{Binding EndB}" PlaceholderText="0:30" AutomationProperties.Name="{l:T intervals.endB}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="{l:T compare.swap}" Command="{Binding SwapCommand}" c:WhenDisabled.Reason="{l:T intervals.none}" />
+              <Button Content="{l:T intervals.clear}" Command="{Binding ClearCommand}" c:WhenDisabled.Reason="{l:T intervals.none}" />
+            </StackPanel>
+          </WrapPanel>
+          <TextBlock Classes="Small Attention Wrap" Text="{Binding Problem}" IsVisible="{Binding Problem, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <TextBlock Classes="Small Muted Wrap" Text="{l:T intervals.kept}" IsVisible="{Binding HasResult}" />
+        </StackPanel>
+      </c:Section>
+
+      <ContentControl Content="{Binding Result}" HorizontalContentAlignment="Stretch" IsVisible="{Binding HasResult}">
+        <ContentControl.ContentTemplate>
+          <DataTemplate x:DataType="vm:ComparisonResult">
+            <vw:ComparisonView />
+          </DataTemplate>
+        </ContentControl.ContentTemplate>
+      </ContentControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

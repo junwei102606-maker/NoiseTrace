@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>NoiseTrace.Audio</RootNamespace>
+    <Description>Platform-neutral audio sources, WAV and Ogg files.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Decoders for Ogg files, which Windows does not open: Opus and Vorbis. -->
+    <PackageReference Include="Concentus" />
+    <PackageReference Include="NVorbis" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NoiseTrace.Core\NoiseTrace.Core.csproj" />
+  </ItemGroup>
+</Project>

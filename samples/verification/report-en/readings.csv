@@ -1,0 +1,14 @@
+﻿reading,title,data,available_devices,devices_that_say,available_percent,sources,reasons
+CpuLoad,CPU load,with_simulated,3,3,,Windows: 3,
+CpuTemperature,CPU temperature,with_simulated,1,3,,LibreHardwareMonitor: 1,"NeedsElevation: 1, NeedsDriver: 1"
+CpuPower,CPU power,with_simulated,1,1,,LibreHardwareMonitor: 1,
+CpuFanRpm,CPU fan speed,with_simulated,1,2,,LibreHardwareMonitor: 1,NotExposedByFirmware: 1
+GpuLoad,GPU load,with_simulated,1,1,,NVML: 1,
+GpuTemperature,GPU temperature,with_simulated,1,1,,NVML: 1,
+GpuPower,GPU power,with_simulated,2,3,,"ADLX: 1, NVML: 1",VendorInterfaceUnavailable: 1
+GpuFanRpm,GPU fan speed,with_simulated,1,1,,ADLX: 1,
+GpuFanPercent,GPU fan level,with_simulated,1,1,,NVML: 1,
+CaseFanRpm,Case fan speed,with_simulated,1,1,,LibreHardwareMonitor: 1,
+PumpRpm,Pump speed,with_simulated,0,1,,,NotPresent: 1
+BatteryLevel,Battery level,with_simulated,1,1,,Windows: 1,
+AcOnline,AC power,with_simulated,1,1,,Windows: 1,

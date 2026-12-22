@@ -1,0 +1,60 @@
+﻿check,measurement,title,unit,app_version,data,devices,median,lowest,highest
+system.hardware,graphics_cards,显卡数量,,0.12.0,with_simulated,3,1,1,1
+system.hardware,graphics_cards,显卡数量,,0.13.0-sample,with_simulated,1,1,1,1
+system.hardware,logical_processors,处理器线程数,,0.12.0,with_simulated,3,16,6,16
+system.hardware,logical_processors,处理器线程数,,0.13.0-sample,with_simulated,1,16,16,16
+system.hardware,memory_total,内存容量,GB,0.12.0,with_simulated,3,16,16,32
+system.hardware,memory_total,内存容量,GB,0.13.0-sample,with_simulated,1,32,32,32
+audio.buffer,blocks_dropped,NoiseTrace 丢弃的声音块,,0.12.0,with_simulated,1,0,0,0
+audio.buffer,blocks_dropped,NoiseTrace 丢弃的声音块,,0.13.0-sample,with_simulated,1,0,0,0
+audio.buffer,delay_max,最长处理延迟,ms,0.12.0,with_simulated,1,24,24,24
+audio.buffer,delay_max,最长处理延迟,ms,0.13.0-sample,with_simulated,1,24,24,24
+audio.capture,latency,麦克风延迟,ms,0.12.0,with_simulated,1,10,10,10
+audio.capture,latency,麦克风延迟,ms,0.13.0-sample,with_simulated,1,10,10,10
+audio.capture,open_time,收到第一段声音的时间,ms,0.12.0,with_simulated,1,180,180,180
+audio.capture,open_time,收到第一段声音的时间,ms,0.13.0-sample,with_simulated,1,180,180,180
+audio.clock,clock_difference,时钟差异,ppm,0.12.0,with_simulated,1,19,19,19
+audio.clock,clock_difference,时钟差异,ppm,0.13.0-sample,with_simulated,1,19,19,19
+audio.clock,clock_uncertainty,时钟差异的误差（±）,ppm,0.12.0,with_simulated,1,3,3,3
+audio.clock,clock_uncertainty,时钟差异的误差（±）,ppm,0.13.0-sample,with_simulated,1,3,3,3
+audio.continuous,lost_share,缺失的比例,%,0.12.0,with_simulated,1,0,0,0
+audio.continuous,lost_share,缺失的比例,%,0.13.0-sample,with_simulated,1,0,0,0
+audio.continuous,recorded,录制时长,s,0.12.0,with_simulated,1,600,600,600
+audio.continuous,recorded,录制时长,s,0.13.0-sample,with_simulated,1,600,600,600
+audio.devices,microphones,可用的麦克风,,0.12.0,with_simulated,3,1,0,1
+audio.devices,microphones,可用的麦克风,,0.13.0-sample,with_simulated,1,1,1,1
+audio.quality,bandwidth,能收到的最高频率,Hz,0.12.0,with_simulated,1,20500,20500,20500
+audio.quality,bandwidth,能收到的最高频率,Hz,0.13.0-sample,with_simulated,1,20500,20500,20500
+audio.quality,level,典型音量,dBFS,0.12.0,with_simulated,1,-52,-52,-52
+audio.quality,level,典型音量,dBFS,0.13.0-sample,with_simulated,1,-52,-52,-52
+audio.quality,noise_floor,最安静时的音量,dBFS,0.12.0,with_simulated,1,-61,-61,-61
+audio.quality,noise_floor,最安静时的音量,dBFS,0.13.0-sample,with_simulated,1,-61,-61,-61
+audio.samplerates,rates_tested,尝试的采样率,,0.12.0,with_simulated,1,2,2,2
+audio.samplerates,rates_tested,尝试的采样率,,0.13.0-sample,with_simulated,1,2,2,2
+audio.samplerates,rates_working,可用的采样率,,0.12.0,with_simulated,1,2,2,2
+audio.samplerates,rates_working,可用的采样率,,0.13.0-sample,with_simulated,1,2,2,2
+audio.sync,reading_delay,读数延迟,s,0.12.0,with_simulated,1,0.6,0.6,0.6
+audio.sync,reading_delay,读数延迟,s,0.13.0-sample,with_simulated,1,0.6,0.6,0.6
+signal.spectrum,frequency_error,音高的最大误差,%,0.12.0,with_simulated,3,0.02,0.02,0.02
+signal.spectrum,frequency_error,音高的最大误差,%,0.13.0-sample,with_simulated,1,0.02,0.02,0.02
+sensors.refresh,reading_interval,读数间隔,s,0.12.0,with_simulated,3,1,1,1
+sensors.refresh,reading_interval,读数间隔,s,0.13.0-sample,with_simulated,1,1,1,1
+performance.basic,memory_own,NoiseTrace 占用的内存,MB,0.12.0,with_simulated,3,230,230,230
+performance.basic,memory_own,NoiseTrace 占用的内存,MB,0.13.0-sample,with_simulated,1,230,230,230
+performance.basic,speed,相对实时的速度,x,0.12.0,with_simulated,3,144,54,144
+performance.basic,speed,相对实时的速度,x,0.13.0-sample,with_simulated,1,144,144,144
+performance.load,cpu_own,NoiseTrace 占用单个核心的比例,%,0.12.0,with_simulated,1,5,5,5
+performance.load,cpu_own,NoiseTrace 占用单个核心的比例,%,0.13.0-sample,with_simulated,1,5,5,5
+performance.load,memory_growth,内存增长,MB,0.12.0,with_simulated,1,3,3,3
+performance.load,memory_growth,内存增长,MB,0.13.0-sample,with_simulated,1,3,3,3
+performance.memory,memory_growth,内存增长,MB,0.12.0,with_simulated,1,1,1,1
+performance.memory,memory_growth,内存增长,MB,0.13.0-sample,with_simulated,1,1,1,1
+storage.disk,disk_speed,写入速度,MB/s,0.12.0,with_simulated,1,850,850,850
+storage.disk,disk_speed,写入速度,MB/s,0.13.0-sample,with_simulated,1,850,850,850
+storage.session,report_time,生成报告用时,ms,0.12.0,with_simulated,3,320,320,320
+storage.session,report_time,生成报告用时,ms,0.13.0-sample,with_simulated,1,320,320,320
+storage.session,store_time,保存用时,ms,0.12.0,with_simulated,3,41,41,41
+storage.session,store_time,保存用时,ms,0.13.0-sample,with_simulated,1,41,41,41
+noise.analysis,noise_tones,找到的音,,0.12.0,with_simulated,2,0.5,0,1
+noise.record,noise_seconds,录音时长,s,0.12.0,with_simulated,2,150,150,150
+noise.record,noise_steps,已录步骤,,0.12.0,with_simulated,2,6,6,6

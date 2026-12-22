@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Developer tool, not shipped. Shows every chart control fed by synthetic data.
+
+      NoiseTrace.ChartGallery                 interactive window
+      NoiseTrace.ChartGallery -render <dir>   writes one PNG per control and theme, then exits  (use double dashes)
+      NoiseTrace.ChartGallery -run <seconds>  opens the window, scrolls through it, prints statistics, exits
+      NoiseTrace.ChartGallery -bench          prints per-frame render time and allocations      (use double dashes)
+
+    Add -only <name,name> to restrict any of these to some samples, and -zh for Chinese chart texts.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>NoiseTrace.ChartGallery</RootNamespace>
+    <AssemblyName>NoiseTrace.ChartGallery</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <Description>Developer gallery for the NoiseTrace chart controls (synthetic data).</Description>
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\NoiseTrace.Charts\NoiseTrace.Charts.csproj" />
+  </ItemGroup>
+</Project>

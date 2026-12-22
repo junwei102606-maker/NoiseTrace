@@ -1,0 +1,186 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="using:System"
+             xmlns:vm="using:NoiseTrace.App.ViewModels"
+             xmlns:c="using:NoiseTrace.App.Controls"
+             xmlns:l="using:NoiseTrace.App.Localization"
+             x:Class="NoiseTrace.App.Views.ReportView"
+             x:DataType="vm:ReportViewModel">
+  <UserControl.Resources>
+    <DataTemplate x:Key="Bullet" x:DataType="s:String">
+      <Grid ColumnDefinitions="14,*" Margin="0,2">
+        <Ellipse Width="4" Height="4" Fill="{DynamicResource NtTextMutedBrush}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="2,7,0,0" />
+        <TextBlock Grid.Column="1" Classes="Body Secondary Wrap" Text="{Binding}" />
+      </Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="TextBlock.Heading">
+      <Setter Property="FontSize" Value="{StaticResource NtFontSizeSmall}" />
+      <Setter Property="FontWeight" Value="{StaticResource NtFontWeightSemibold}" />
+      <Setter Property="Foreground" Value="{DynamicResource NtTextSecondaryBrush}" />
+      <Setter Property="Margin" Value="0,10,0,4" />
+    </Style>
+  </UserControl.Styles>
+
+  <StackPanel Spacing="12">
+    <c:Section>
+      <StackPanel Spacing="10">
+        <TextBlock Classes="Title Wrap" Text="{Binding Headline}" />
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" IsVisible="{Binding HasState}">
+          <c:StatusChip Kind="{Binding StateKind}" Content="{Binding StateText}" VerticalAlignment="Top" />
+          <TextBlock Grid.Column="1" Classes="Body Secondary Wrap" Text="{Binding StateReason}" VerticalAlignment="Center" />
+        </Grid>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock Classes="Small Secondary" Text="{l:T report.confidence}" VerticalAlignment="Center" />
+          <c:StrengthBar Level="{Binding ConfidenceLevel}" />
+          <TextBlock Classes="Small" Text="{Binding ConfidenceText}" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Classes="Small Secondary Wrap" Text="{Binding ConfidenceMeaning}" />
+        <StackPanel IsVisible="{Binding Why.Count}">
+          <TextBlock Classes="Heading" Text="{l:T report.why}" />
+          <ItemsControl ItemsSource="{Binding Why}" ItemTemplate="{StaticResource Bullet}" />
+        </StackPanel>
+        <StackPanel IsVisible="{Binding Caution.Count}">
+          <TextBlock Classes="Heading" Text="{l:T report.caution}" />
+          <ItemsControl ItemsSource="{Binding Caution}" ItemTemplate="{StaticResource Bullet}" />
+        </StackPanel>
+        <StackPanel IsVisible="{Binding Next.Count}">
+          <TextBlock Classes="Heading" Text="{l:T report.next}" />
+          <ItemsControl ItemsSource="{Binding Next}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:Step">
+                <Grid ColumnDefinitions="22,*" Margin="0,2">
+                  <TextBlock Classes="BodyStrong Numeric" Text="{Binding Number, StringFormat={}{0}.}" />
+                  <TextBlock Grid.Column="1" Classes="Body Wrap" Text="{Binding Text}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+        <c:InfoBar Kind="Attention" Title="{l:T report.quality}" IsVisible="{Binding HasQualityNotes}" />
+        <ItemsControl ItemsSource="{Binding QualityNotes}" ItemTemplate="{StaticResource Bullet}" IsVisible="{Binding HasQualityNotes}" />
+      </StackPanel>
+    </c:Section>
+
+    <ItemsControl ItemsSource="{Binding Findings}">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Spacing="12" />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:FindingItem">
+          <c:Section>
+            <StackPanel>
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <StackPanel Spacing="6">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <c:StatusChip Kind="{Binding Kind}" Content="{Binding KindText}" />
+                    <TextBlock Classes="Small Secondary" Text="{Binding StateText}" IsVisible="{Binding HasState}" VerticalAlignment="Center" />
+                  </StackPanel>
+                  <TextBlock Classes="Subtitle Wrap" Text="{Binding Title}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+                  <TextBlock Classes="Small Secondary" Text="{l:T report.confidence}" VerticalAlignment="Center" />
+                  <c:StrengthBar Level="{Binding ConfidenceLevel}" />
+                  <TextBlock Classes="Small" Text="{Binding ConfidenceText}" VerticalAlignment="Center" />
+                </StackPanel>
+              </Grid>
+              <TextBlock Classes="Body Wrap" Text="{Binding Summary}" Margin="0,8,0,0" />
+              <TextBlock Classes="Body Secondary Wrap" Text="{Binding Interpretation}" Margin="0,6,0,0"
+                         IsVisible="{Binding Interpretation, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+              <StackPanel IsVisible="{Binding HasSources}">
+                <TextBlock Classes="Heading" Text="{l:T report.sources}" />
+                <ItemsControl ItemsSource="{Binding Sources}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SourceRow">
+                      <StackPanel Margin="0,4">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                          <TextBlock Classes="BodyStrong" Text="{Binding Name}" VerticalAlignment="Center" />
+                          <c:StrengthBar Level="{Binding Level}" />
+                          <TextBlock Classes="Small Secondary" Text="{Binding LevelText}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <ItemsControl ItemsSource="{Binding Reasons}" ItemTemplate="{StaticResource Bullet}" />
+                        <StackPanel IsVisible="{Binding Against.Count}">
+                          <TextBlock Classes="Small Muted" Text="{l:T report.against}" Margin="0,4,0,0" />
+                          <ItemsControl ItemsSource="{Binding Against}" ItemTemplate="{StaticResource Bullet}" />
+                        </StackPanel>
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+
+              <StackPanel IsVisible="{Binding HasNextSteps}">
+                <TextBlock Classes="Heading" Text="{l:T report.nextSteps}" />
+                <ItemsControl ItemsSource="{Binding NextSteps}" ItemTemplate="{StaticResource Bullet}" />
+              </StackPanel>
+
+              <Button Classes="Compact" Margin="0,12,0,0" Content="{l:T report.showInCharts}" HorizontalAlignment="Left" IsVisible="{Binding $parent[UserControl].((vm:ReportViewModel)DataContext).CanShowInCharts}"
+                      Command="{Binding $parent[UserControl].((vm:ReportViewModel)DataContext).ShowInChartsCommand}" CommandParameter="{Binding}" />
+              <Expander Header="{l:T report.details}" IsVisible="{Binding HasDetails}" Margin="0,12,0,0" HorizontalAlignment="Stretch">
+                <StackPanel>
+                  <ItemsControl ItemsSource="{Binding Evidence}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:EvidenceRow">
+                        <Grid ColumnDefinitions="2*,3*,Auto" ColumnSpacing="12" Margin="0,3">
+                          <TextBlock Classes="Body Secondary Wrap" Text="{Binding Label}" />
+                          <TextBlock Grid.Column="1" Classes="Body Numeric Wrap" Text="{Binding Value}" />
+                          <c:StrengthBar Grid.Column="2" Level="{Binding Level}" IsVisible="{Binding HasLevel}" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <StackPanel IsVisible="{Binding NotExcluded.Count}">
+                    <TextBlock Classes="Heading" Text="{l:T report.notExcluded}" />
+                    <ItemsControl ItemsSource="{Binding NotExcluded}" ItemTemplate="{StaticResource Bullet}" />
+                  </StackPanel>
+                  <StackPanel IsVisible="{Binding Limitations.Count}">
+                    <TextBlock Classes="Heading" Text="{l:T report.limitations}" />
+                    <ItemsControl ItemsSource="{Binding Limitations}" ItemTemplate="{StaticResource Bullet}" />
+                  </StackPanel>
+                </StackPanel>
+              </Expander>
+            </StackPanel>
+          </c:Section>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <c:Section Header="{l:T report.comparisons}" IsVisible="{Binding HasComparisons}">
+      <ItemsControl ItemsSource="{Binding Comparisons}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:ComparisonRow">
+            <Grid ColumnDefinitions="5*,90,6*" ColumnSpacing="12" Margin="0,6">
+              <TextBlock Classes="Body Wrap" Text="{Binding Title}" />
+              <TextBlock Grid.Column="1" Classes="BodyStrong Numeric" Text="{Binding Delta}" />
+              <TextBlock Grid.Column="2" Classes="Small Secondary Wrap Numeric" Text="{Binding Detail}" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </c:Section>
+
+    <c:Section Header="{l:T report.associations}" Description="{l:T report.associations.hint}" IsVisible="{Binding HasAssociations}">
+      <ItemsControl ItemsSource="{Binding Associations}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:AssociationRow">
+            <Grid ColumnDefinitions="5*,4*,60,4*,6*" ColumnSpacing="12" Margin="0,5">
+              <TextBlock Classes="Body Wrap" Text="{Binding Feature}" />
+              <TextBlock Grid.Column="1" Classes="Body Wrap" Text="{Binding Sensor}" />
+              <c:StrengthBar Grid.Column="2" Level="{Binding Level}" HorizontalAlignment="Left" />
+              <TextBlock Grid.Column="3" Classes="Small Secondary Wrap" Text="{Binding LevelText}" />
+              <TextBlock Grid.Column="4" Classes="Small Muted Wrap Numeric" Text="{Binding Detail}" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </c:Section>
+
+    <c:Section Header="{l:T report.general}">
+      <ItemsControl ItemsSource="{Binding Limitations}" ItemTemplate="{StaticResource Bullet}" />
+    </c:Section>
+  </StackPanel>
+</UserControl>
